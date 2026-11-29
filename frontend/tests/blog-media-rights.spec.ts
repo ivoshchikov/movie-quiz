@@ -12,11 +12,12 @@ const articles: Record<string, number> = {
   "august-2025-new-movies-guide": 7, "why-2-39-1-feels-more-cinematic": 0,
   "thanksgiving-movies-by-mood": 7, "best-thriller-movies-2026": 0,
   "december-2026-movie-releases": 0, "dune-part-three-what-to-watch-first": 0,
-  "mystery-miniseries-complete-story": 0,
+  "mystery-miniseries-complete-story": 0, "avengers-doomsday-what-to-watch-first": 0,
 };
 
 const lastDates: Record<string, string> = {
-  "december-2026-movie-releases": "2026-11-25",
+  "december-2026-movie-releases": "2026-11-29",
+  "avengers-doomsday-what-to-watch-first": "2026-11-29",
   "dune-part-three-what-to-watch-first": "2026-11-25",
   "completed-miniseries-to-watch": "2026-11-27",
   "mystery-miniseries-complete-story": "2026-11-27",

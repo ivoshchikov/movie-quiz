@@ -1,0 +1,14 @@
+{
+  "/blog-assets/avengers-doomsday-guide.webp": {
+    "basis": "original_generated_artwork",
+    "article": "avengers-doomsday-what-to-watch-first",
+    "provenance": "docs/blog/avengers-doomsday-what-to-watch-first.md",
+    "sha256": "9879e7291c9dc6e01d6f89a315c39643ce5b82ba479a8daa2ed71da8cfe860b6"
+  },
+  "/blog-assets/avengers-doomsday-guide-640.webp": {
+    "basis": "original_generated_artwork",
+    "article": "avengers-doomsday-what-to-watch-first",
+    "provenance": "docs/blog/avengers-doomsday-what-to-watch-first.md",
+    "sha256": "efed9d5b39120f231c4dd824ee916849038b221724285fd3e3d777af1b0fea33"
+  }
+}
