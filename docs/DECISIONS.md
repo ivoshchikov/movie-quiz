@@ -1,6 +1,6 @@
 ## ADS-06 — Isolate two opt-in Adsterra placements
 
-30 November 2026. Prepare a review branch for one 300 × 250 Display unit after the Classic result actions and a Native unit after the article game CTA. Use independent build settings, a separate advertising preference and an opaque sandbox with its own CSP. Keep unknown vendor and jurisdiction signals closed. Only an explicit owner release decision may activate production. See [Adsterra placements](ADSTERRA.md).
+30 November 2026. Prepare a review branch for one 300 × 250 Display unit beside the Classic result on wide screens and immediately below its card on smaller screens. The owner moved Native to after the second body paragraph during review. Use independent build settings, a separate advertising preference and an opaque sandbox with its own CSP. Keep unknown vendor and jurisdiction signals closed. Only an explicit owner release decision may activate production. See [Adsterra placements](ADSTERRA.md).
 
 ## BLOG-VOICE — Original selection and a consistent house voice
 

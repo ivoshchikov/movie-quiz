@@ -7,7 +7,7 @@ import "../blog-article.css";
 import NotFound from "../components/NotFound";
 import { articleToQuiz } from "../analytics/attempts";
 import ExternalLink from "../blog/components/ExternalLink";
-import { AdSlot } from "../ads/AdSlot";
+import ArticleBody from "../components/ArticleBody";
 
 export default function BlogPostPage() {
   const { slug = "" } = useParams();
@@ -44,7 +44,7 @@ export default function BlogPostPage() {
         <details><summary>On this page</summary><ol>{post.contents.map(item => <li key={item.id}><a href={`#${item.id}`}>{item.label}</a></li>)}</ol></details>
       </nav>}
       <GalleryProvider key={post.slug}>
-        <div className="hq-article-prose">{post.content()}</div>
+        <ArticleBody>{post.content()}</ArticleBody>
       </GalleryProvider>
       {!!post.sources?.length && <section className="hq-article-sources" aria-labelledby="sources">
         <h2 id="sources" tabIndex={-1}>Sources</h2>
@@ -64,7 +64,6 @@ export default function BlogPostPage() {
         <div className="hq-article-actions"><Link to="/" className="hq-primary" onClick={() => articleToQuiz(post.slug, "games")}>Choose a game</Link></div>
         <nav className="hq-article-actions" aria-label="Picture quizzes"><Link to="/movie-quiz" className="hq-text-action" onClick={() => articleToQuiz(post.slug, "normal")}>Movie stills quiz</Link><Link to="/actor-quiz" className="hq-text-action" onClick={() => articleToQuiz(post.slug, "normal")}>Actor photo quiz</Link><Link to="/tv-series-quiz" className="hq-text-action" onClick={() => articleToQuiz(post.slug, "normal")}>TV series quiz</Link></nav>
       </section>
-      <AdSlot placement="native" />
       <Link to={backToBlog} className="hq-article-back">← Back to blog</Link>
     </article>
   </>;

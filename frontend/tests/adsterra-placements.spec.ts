@@ -85,20 +85,29 @@ for (const { width, height, theme } of widths) {
     await checkViewport(page, display);
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     const replay = page.getByRole("link", { name: "Play again", exact: true });
-    await checkOrder(replay, display);
-    await checkOrder(page.getByRole("link", { name: "Choose another game", exact: true }), display);
+    const card = await page.locator(".hq-result-card").boundingBox();
+    const displayBounds = await display.boundingBox();
+    if (width >= 960) {
+      expect(displayBounds!.x).toBeGreaterThanOrEqual(card!.x + card!.width + 20);
+      expect(displayBounds!.y).toBe(card!.y);
+    } else {
+      await checkOrder(page.locator(".hq-result-card"), display);
+    }
     const creative = await display.locator("[data-ad-creative]").boundingBox();
     expect(creative).toMatchObject({ width: 300, height: 250 });
-    expect(Math.abs(creative!.x + 150 - width / 2)).toBeLessThan(2);
+    if (width < 960) expect(Math.abs(creative!.x + 150 - width / 2)).toBeLessThan(2);
     // A loader can report no fill after the result is already on screen.
     await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
     const actions = page.locator(".hq-result-actions");
-    const actionsTop = () => actions.evaluate(el => el.getBoundingClientRect().top);
-    const originalTop = await actionsTop();
+    const actionsPosition = () => actions.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return { top: rect.top, left: rect.left };
+    });
+    const originalPosition = await actionsPosition();
     await display.evaluate(el => { el.style.display = "none"; });
-    expect(await actionsTop()).toBe(originalTop);
+    expect(await actionsPosition()).toEqual(originalPosition);
     await display.evaluate(el => { el.style.removeProperty("display"); });
-    expect(await actionsTop()).toBe(originalTop);
+    expect(await actionsPosition()).toEqual(originalPosition);
     await screenshot(page, page.locator(".hq-result-card"), "display", width);
     await replay.press("Enter");
     await expect(answer).toBeEnabled();
@@ -109,15 +118,41 @@ for (const { width, height, theme } of widths) {
     const native = slot(page, "native");
     await checkViewport(page, native);
     await checkOrder(page.locator(".hq-article-more"), cta);
-    await checkOrder(cta, native);
+    await checkOrder(page.locator(".hq-article-prose p").nth(1), native);
+    await checkOrder(native, page.locator(".hq-article-more"));
     await checkOrder(native, page.locator(".hq-article-back").last());
-    await screenshot(page, cta, "native", width);
+    await screenshot(page, page.locator(".hq-article-header"), "native", width);
     await cta.getByRole("link", { name: "Choose a game" }).press("Enter");
     await expect(page.getByRole("button", { name: "Play Movies", exact: true })).toBeVisible();
     await expect(page.locator("[data-ad-placement]")).toHaveCount(0);
     expect(requests).toEqual({ network: [], errors: [] });
   });
 }
+
+test("every article has one Native immediately after its second body paragraph", async ({ page, baseURL }) => {
+  test.setTimeout(60_000);
+  const requests = await isolate(page, baseURL!);
+  await mockQuizApi(page);
+  await page.goto("/blog");
+  const cards = page.locator(".hq-blog-card-link");
+  await expect(cards.first()).toBeAttached();
+  const paths = await cards.evaluateAll(links => links.map(link => link.getAttribute("href")!));
+  for (const path of paths) {
+    await page.goto(path);
+    await expect(slot(page, "native")).toHaveCount(1);
+    const position = await page.locator(".hq-article-ad").evaluate(container => {
+      const paragraphs = Array.from(document.querySelectorAll(".hq-article-prose p"))
+        .filter(paragraph => !container.contains(paragraph));
+      return {
+        immediatelyAfterSecond: paragraphs[1]?.nextElementSibling === container,
+        precedingParagraphs: paragraphs.filter(paragraph =>
+          paragraph.compareDocumentPosition(container) & Node.DOCUMENT_POSITION_FOLLOWING).length,
+      };
+    });
+    expect(position, path).toEqual({ immediatelyAfterSecond: true, precedingParagraphs: 2 });
+  }
+  expect(requests).toEqual({ network: [], errors: [] });
+});
 
 test("article navigation and browser history preserve editorial metadata and one mock slot", async ({ page, baseURL }) => {
   const requests = await isolate(page, baseURL!);

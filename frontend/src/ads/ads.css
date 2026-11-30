@@ -11,8 +11,8 @@
 .hq-ad-slot[data-ad-placement="native"] {
   width: 100%;
   margin: 28px 0 22px;
-  padding-top: 16px;
-  border-top: 1px solid var(--hq-border);
+  padding-block: 16px;
+  border-block: 1px solid var(--hq-border);
 }
 .hq-ad-slot .hq-ad-label {
   margin: 0 0 6px;

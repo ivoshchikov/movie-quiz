@@ -1,6 +1,6 @@
 ## Adsterra review candidate — 30 November 2026
 
-Classic results and blog article footers support independently configured Display and Native placements. Both default to off on the production origin. Preview hosts use local samples. The Worker isolates the supplied tags and their CSP from the game. Live activation is pending owner approval and provider verification. See [Adsterra placements and acceptance](ADSTERRA.md).
+Classic results and blog articles support independently configured Display and Native placements. The owner requested a higher position on 30 November. Display sits to the right of the result on screens from 960 px and below its card on smaller screens. Native follows the second paragraph of the article body. Both default to off on the production origin. Preview hosts use local samples. The Worker isolates the supplied tags and their CSP from the game. Live activation is pending owner approval and provider verification. See [Adsterra placements and acceptance](ADSTERRA.md).
 
 ## Original blog editorial approach — 21 November 2026
 
