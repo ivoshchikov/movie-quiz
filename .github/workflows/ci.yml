@@ -47,6 +47,9 @@ jobs:
       - name: Check isolated paused AdSense diagnostic
         run: npm run test:privacy-sdk-check
 
+      - name: Check isolated Adsterra frames with local provider fixtures
+        run: npm run test:ad-frame
+
       - name: Check Cloudflare HTTP routing and legacy social cards
         run: npm run test:cloudflare
 

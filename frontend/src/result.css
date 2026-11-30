@@ -1,5 +1,5 @@
 .hq-result-main {
-  flex: 1; display: flex; align-items: center; justify-content: center;
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
   min-width: 0; padding: 36px 20px 48px;
 }
 .hq-result-card {
@@ -44,7 +44,8 @@
 .hq-result-empty p { color: var(--hq-muted); font-size: 14px; }
 .hq-result-empty .hq-primary { margin-top: 9px; }
 @media (max-width: 620px) {
-  .hq-result-main { padding: 24px 16px; }
+  /* Keep the fixed 300px placement inside the available width, including at 320px. */
+  .hq-result-main { padding: 24px clamp(0px, calc((100% - 300px) / 2), 16px); }
   .hq-result-card { padding: 25px 20px 18px; }
   .hq-result-actions { flex-direction: column; }
   .hq-result-actions > a { flex: auto; min-height: 48px; }

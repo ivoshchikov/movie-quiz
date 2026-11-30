@@ -1,3 +1,7 @@
+## ADS-06 — Isolate two opt-in Adsterra placements
+
+30 November 2026. Prepare a review branch for one 300 × 250 Display unit after the Classic result actions and a Native unit after the article game CTA. Use independent build settings, a separate advertising preference and an opaque sandbox with its own CSP. Keep unknown vendor and jurisdiction signals closed. Only an explicit owner release decision may activate production. See [Adsterra placements](ADSTERRA.md).
+
 ## BLOG-VOICE — Original selection and a consistent house voice
 
 21 November 2026. The owner explicitly prioritised authorial selection and writing, asked for a distinctive style and commissioned a review and revision of every blog article.

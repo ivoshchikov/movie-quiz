@@ -42,9 +42,9 @@ test('public documents are readable in the first HTML response with a single can
   }
 });
 
-test('privacy text distinguishes prior consent, actual cleanup and advertising preparation', () => {
+test('privacy text distinguishes prior consent, actual cleanup and the separate advertising choice', () => {
   const html = fs.readFileSync('dist/privacy.html','utf8');
-  for (const wording of ['Optional analytics is off until you give permission', '35-day retention window', 'no automatic deletion simply because an account is inactive', 'Third-party advertising is not currently enabled']) assert.ok(html.includes(wording),wording);
+  for (const wording of ['Optional analytics is off until you give permission', '35-day retention window', 'no automatic deletion simply because an account is inactive', 'We ask for separate permission before contacting Adsterra']) assert.ok(html.includes(wording),wording);
   assert.ok(html.includes('href="/?privacy=settings"'));
   assert.ok(html.includes('Turn off analytics'));
   assert.ok(html.includes('This policy page does not load the CMP or Google Analytics'));

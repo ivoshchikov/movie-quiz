@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
 import { publicContact, publicContactHref, publicDocumentMetadata, publicSiteDetails } from "../publicDocuments";
 import type { PublicDocument } from "../publicDocuments";
-import { getConsent, getServerConsent, subscribeConsent, withdrawAnalytics } from "../privacy/consent";
+import { getConsent, getServerConsent, saveAdvertisingChoice, subscribeConsent, withdrawAnalytics } from "../privacy/consent";
 import "../public-documents.css";
 
 type Section = { id: string; title: string; content: ReactNode };
@@ -28,6 +28,14 @@ function AnalyticsChoices() {
     </div>
     <p className="hq-info-small">Privacy settings opens the consent controls on the home page. This policy page does not load the CMP or Google Analytics. Turning off analytics applies immediately to this browser and informs other open tabs; it does not erase earlier server measurements.</p>
     {consent.status === "unavailable" && <p>When privacy controls are unavailable, optional analytics stays off.</p>}
+  </div>;
+}
+
+function AdvertisingOptOut() {
+  const consent = useSyncExternalStore(subscribeConsent, getConsent, getServerConsent);
+  return <div className="hq-info-actions">
+    <button type="button" className="hq-secondary" onClick={() => saveAdvertisingChoice(false)}>Turn off advertising</button>
+    {consent.advertisingChoice === "declined" && <span role="status">Advertising is off in this browser.</span>}
   </div>;
 }
 
@@ -75,7 +83,7 @@ function privacySections(): Section[] {
           <tr><th scope="row">Sign-in</th><td>Supabase session and refresh information to keep you signed in.</td><td>Until expiry, sign-out or removal, depending on the session and browser.</td></tr>
           <tr><th scope="row">Game continuity</th><td>Game references, local results, Daily progress and device-local favourites.</td><td>Until the game replaces or clears it, or you clear browser data.</td></tr>
           <tr><th scope="row">Interface choices</th><td>Theme, return navigation and scroll position.</td><td>For the tab session or until browser data is cleared, depending on the setting.</td></tr>
-          <tr><th scope="row">Privacy choices</th><td>Consent records from Google Privacy &amp; messaging, analytics preferences and opt-out instructions. These remember your decision and do not require analytics permission.</td><td>Our separate analytics choice outside Europe lasts 180 days, unless changed or cleared. Google applies the lifetime of its consent records and requests a new choice when needed. A legacy opt-out remains until you change it or clear storage.</td></tr>
+          <tr><th scope="row">Privacy choices</th><td>Consent records from Google Privacy &amp; messaging, analytics preferences, your separate Adsterra choice and opt-out instructions. These remember your decision and do not require analytics permission.</td><td>Our analytics and Adsterra choices each last up to 180 days in this browser, unless changed or cleared. Google applies the lifetime of its consent records and requests a new choice when needed. A legacy opt-out remains until you change it or clear storage.</td></tr>
           <tr><th scope="row">Audience measurement</th><td>A random first-party visitor identifier, short-lived event deduplication and Google Analytics identifiers or cookies.</td><td>First-party identifiers remain until cleared; session data expires or is replaced. Google applies its cookie and retention settings.</td></tr>
         </tbody>
       </table></div>
@@ -83,7 +91,7 @@ function privacySections(): Section[] {
     </> },
     { id: "analytics-choices", title: "Your analytics choices", content: <>
       <AnalyticsChoices />
-      <p>In the EEA, UK and Switzerland, Google Privacy &amp; messaging presents the applicable purposes and vendor choices through the IAB Transparency and Consent Framework. Our own counters require consent to device storage and content measurement; Google Analytics also requires audience analysis and Google's explicit analytics consent signal. Advertising choices do not override our current decision to keep all advertising off.</p>
+      <p>In the EEA, UK and Switzerland, Google Privacy &amp; messaging presents the applicable purposes and vendor choices through the IAB Transparency and Consent Framework. Our own counters require consent to device storage and content measurement; Google Analytics also requires audience analysis and Google's explicit analytics consent signal. These measurement choices do not grant advertising permission.</p>
       <p>Outside that European consent flow, we ask separately for site audience counters and Google Analytics. Neither is preselected. An inapplicable regional rule is not treated as permission. We conservatively keep optional analytics off when the browser sends Global Privacy Control. Google provides a Do Not Sell or Share link in supported US states.</p>
       <p>Use Privacy settings to change or withdraw your choice. Opening it stops optional measurement immediately. If a game is already running, the full controls wait until it ends so a consent window cannot cover the game while its timer runs. We do not replay events from before consent or during refusal.</p>
       <p>This control applies to this browser and device. If you clear site data or use another browser, make the choice again. Essential hosting, security, sign-in and gameplay processing is separate from optional audience measurement.</p>
@@ -119,8 +127,11 @@ function privacySections(): Section[] {
       <p>You can complain to your local supervisory authority. In Cyprus this is the <a href="https://www.gov.cy/dataprotection/en/information-for-the-public/lodge-a-complaint/" target="_blank" rel="noopener noreferrer">Office of the Commissioner for Personal Data Protection</a>.</p>
     </> },
     { id: "advertising", title: "Advertising", content: <>
-      <p>Third-party advertising is not currently enabled on Hard Quiz. We are preparing the site for a possible Google AdSense launch. That preparation does not mean ads or personalised advertising are already active.</p>
-      <p>Before enabling advertising, we will update this policy and the relevant consent controls to explain the actual providers, purposes and choices. Advertising services can use cookies, web beacons, IP addresses and other identifiers to deliver, measure or personalise ads where permitted and, where required, with consent.</p>
+      <p>Where available, Hard Quiz can show an Adsterra banner after a completed Classic game and below the game invitation in an article. We ask for separate permission before contacting Adsterra. You can decline and keep playing or reading.</p>
+      <p>Adsterra and its advertising partners may receive your IP address, browser and device details, ad requests and interactions. They may use cookies or similar identifiers to select, deliver and measure advertising. See <a href="https://adsterra.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Adsterra’s privacy policy</a>.</p>
+      <p>Choose Adsterra advertising in Privacy settings to opt in where available. Global Privacy Control, an unknown privacy status or an applicable regional consent framework keeps these placements off. Google Analytics choices do not authorize Adsterra.</p>
+      <p>Turning advertising off removes the ad from the page and stops new ad loads. It cannot recall data already sent or erase cookies previously set by another site. You can manage third-party cookies in your browser.</p>
+      <AdvertisingOptOut />
     </> },
     { id: "security-and-children", title: "Security and children's data", content: <>
       <p>We use access controls and service-provider security features to protect data, but no online service can guarantee absolute security. Keep your sign-in links and account access private.</p>

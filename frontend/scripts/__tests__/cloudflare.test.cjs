@@ -5,7 +5,7 @@ const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { setTimeout: delay } = require('node:timers/promises');
 const { checkArtifact } = require('../check-cloudflare-artifact.cjs');
-const { contentSecurityPolicy } = require('../../security-policy.json');
+const { contentSecurityPolicy, adFrameContentSecurityPolicy } = require('../../security-policy.json');
 
 const origin = 'http://127.0.0.1:8787';
 const profile = process.env.CLOUDFLARE_TEST_PROFILE || 'staging';
@@ -99,6 +99,52 @@ test('the isolated consent check has its own restrictive policy without changing
   assert.equal((await get('/api/privacy/adsense-check/')).status, 404);
   assert.equal((await get('/')).headers.get('content-security-policy'), contentSecurityPolicy);
   if (production) assert.equal(response.headers.get('strict-transport-security'), 'max-age=63072000');
+});
+
+test('article and result HTTP responses keep advertising scripts outside the main document', async () => {
+  for (const route of ['/result', '/play', '/blog/why-2-39-1-feels-more-cinematic']) {
+    const response = await get(route);
+    assert.equal(response.status, 200, route);
+    assert.equal(response.headers.get('content-security-policy'), contentSecurityPolicy, route);
+    assert.doesNotMatch(contentSecurityPolicy, /bauval\.org/);
+    assert.doesNotMatch(await response.text(), /<script[^>]+src=["'][^"']*bauval\.org/i, route);
+  }
+  for (const placement of ['display', 'native']) {
+    const route = '/api/ads/frame/' + placement;
+    const preview = await getWithHost(route, 'build-hard-quiz.example.workers.dev');
+    assert.equal(preview.status, 404);
+    assert.equal(preview.headers.get('cache-control'), 'no-store');
+    assert.match(preview.headers.get('x-robots-tag'), /noindex/);
+    assert.equal(await preview.text(), '');
+    assert.equal((await get(route, { method: 'POST' })).status, 405);
+  }
+});
+
+// Wrangler's loopback URL is HTTP. Dispatch the canonical HTTPS URL inside
+// workerd as well to exercise the live origin check without contacting the site.
+test('canonical HTTPS helper responses enforce the isolated policy in workerd', async () => {
+  const { Miniflare } = require('miniflare');
+  const { buildSync } = require('esbuild');
+  const script = buildSync({ entryPoints: ['worker/index.ts'], bundle: true, format: 'esm', write: false }).outputFiles[0].text;
+  const runtime = new Miniflare({ cf: false, workers: [{ config: {
+    name: 'hard-quiz-review', compatibilityDate: '2025-04-01',
+    manifest: { mainModule: 'worker.mjs', modules: { 'worker.mjs': { type: 'esm', contents: script } } },
+    env: { DEPLOYMENT_PROFILE: { type: 'text', value: profile } },
+  } }] });
+  try {
+    for (const placement of ['display', 'native']) {
+      const url = 'https://hard-quiz.com/api/ads/frame/' + placement;
+      const response = await runtime.dispatchFetch(url);
+      assert.equal(response.status, production ? 200 : 404);
+      assert.equal(response.headers.get('content-security-policy'), production ? adFrameContentSecurityPolicy : contentSecurityPolicy);
+      assert.equal(response.headers.get('cache-control'), 'no-store');
+      assert.match(response.headers.get('x-robots-tag'), /noindex/);
+      assert.doesNotMatch(await response.text(), /<script[^>]+src=/i);
+      const head = await runtime.dispatchFetch(url, { method: 'HEAD' });
+      assert.equal(head.status, response.status);
+      assert.equal(await head.text(), '');
+    }
+  } finally { await runtime.dispose(); }
 });
 
 test('all legacy HTML URLs redirect permanently and retain query parameters', async () => {

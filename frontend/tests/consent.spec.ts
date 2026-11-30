@@ -27,7 +27,7 @@ test("first visit has no optional network or identifiers and refusal still allow
   await gameFixture(page);
   await page.goto("/?analytics=on");
   await expect(page.getByRole("dialog")).toBeVisible();
-  await page.getByRole("button", { name: "Keep analytics off" }).click();
+  await page.getByRole("button", { name: "Keep optional services off" }).click();
   await page.getByRole("button", { name: "Play Movies" }).click();
   await expect(page.getByRole("button", { name: gameAnswers[0], exact: true })).toBeEnabled();
   await page.getByRole("button", { name: gameAnswers[0], exact: true }).click();
@@ -104,7 +104,7 @@ test("withdrawal synchronously stops in-flight counters, deletes only optional s
   expect(await page.evaluate(() => localStorage.getItem("quiz-game-preserved"))).toBe("necessary");
   expect(await page.evaluate(() => (window as unknown as Record<string, boolean>)["ga-disable-G-QUIZFIXTURE"])).toBe(true);
   const before = sent.length;
-  await page.getByRole("button", { name: "Keep analytics off" }).click();
+  await page.getByRole("button", { name: "Keep optional services off" }).click();
   await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Blog", exact: true }).click();
   expect(sent).toHaveLength(before); release();
 });
@@ -123,10 +123,12 @@ test("outside Europe a regional exemption still needs opt-in, with independent p
 
 test("outside Europe rejection is remembered and can be changed through Privacy settings", async ({ page }) => {
   const sent = await fixture(page, { region: "other" }); await page.goto("/");
-  await page.getByRole("button", { name: "Reject analytics" }).click();
+  await page.getByRole("button", { name: "Reject all" }).click();
   await page.reload(); await expect(page.getByRole("dialog")).toHaveCount(0); expect(sent).toEqual([]);
   await page.getByRole("button", { name: "Privacy settings", exact: true }).click();
-  await page.getByRole("button", { name: "Accept analytics" }).click();
+  await page.getByRole("checkbox", { name: /Site audience counters/ }).check();
+  await page.getByRole("checkbox", { name: /Google Analytics/ }).check();
+  await page.getByRole("button", { name: "Save choices" }).click();
   await expect(gaScripts(page)).toHaveCount(1); await expect.poll(() => sent.length).toBe(2);
 });
 
@@ -165,7 +167,7 @@ test("another tab's withdrawal immediately disables this tab without a game rese
   await expect.poll(() => page.evaluate(() => (window as unknown as Record<string, boolean>)["ga-disable-G-QUIZFIXTURE"])).toBe(true);
   expect(await optionalKeys(page)).toEqual([]);
   const before = sent.length;
-  await page.getByRole("button", { name: "Keep analytics off" }).click();
+  await page.getByRole("button", { name: "Keep optional services off" }).click();
   await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Blog", exact: true }).click();
   expect(sent).toHaveLength(before); await other.close();
 });
@@ -177,7 +179,10 @@ test("a blocked preference store permits an explicit document-only choice and re
     Storage.prototype.getItem = function(key) { if (key.startsWith("hq_privacy")) throw new DOMException("Denied"); return originalGet.call(this, key); };
     Storage.prototype.setItem = function(key, value) { if (key.startsWith("hq_privacy")) throw new DOMException("Denied"); return originalSet.call(this, key, value); };
   });
-  await page.goto("/"); await page.getByRole("button", { name: "Accept analytics" }).click();
+  await page.goto("/");
+  await page.getByRole("checkbox", { name: /Site audience counters/ }).check();
+  await page.getByRole("checkbox", { name: /Google Analytics/ }).check();
+  await page.getByRole("button", { name: "Save choices" }).click();
   await expect(gaScripts(page)).toHaveCount(1); await page.reload();
   await expect(page.getByRole("dialog")).toBeVisible(); expect(await gaScripts(page).count()).toBe(0);
 });

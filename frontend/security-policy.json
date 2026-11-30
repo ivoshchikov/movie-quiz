@@ -1,3 +1,4 @@
 {
-  "contentSecurityPolicy": "script-src-elem 'self' 'unsafe-inline' https://www.googletagmanager.com https://fundingchoicesmessages.google.com https://www.gstatic.com"
+  "contentSecurityPolicy": "script-src-elem 'self' 'unsafe-inline' https://www.googletagmanager.com https://fundingchoicesmessages.google.com https://www.gstatic.com",
+  "adFrameContentSecurityPolicy": "default-src 'none'; script-src 'unsafe-inline' https://bauval.org; style-src 'unsafe-inline'; img-src data: https://bauval.org; frame-src about: https://bauval.org; connect-src https://bauval.org; base-uri 'none'; form-action 'none'; frame-ancestors https://hard-quiz.com"
 }

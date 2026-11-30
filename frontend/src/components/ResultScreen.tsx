@@ -11,6 +11,7 @@ import Seo from "./Seo";
 import SiteIcon from "./SiteIcon";
 import "../result.css";
 import { formatQuizDuration } from "../utils/format";
+import { AdSlot } from "../ads/AdSlot";
 
 function ResultCard({ result }: { result: GameResult }) {
   const { user, session } = useAuth();
@@ -102,6 +103,7 @@ function ResultCard({ result }: { result: GameResult }) {
         <button className="hq-inline-action" onClick={openLogin}>Log in</button>
       </aside>}
     </section>
+    <AdSlot placement="display" />
   </>;
 }
 

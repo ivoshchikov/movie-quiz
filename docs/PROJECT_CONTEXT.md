@@ -1,3 +1,7 @@
+## Adsterra review candidate — 30 November 2026
+
+Classic results and blog article footers support independently configured Display and Native placements. Both default to off on the production origin. Preview hosts use local samples. The Worker isolates the supplied tags and their CSP from the game. Live activation is pending owner approval and provider verification. See [Adsterra placements and acceptance](ADSTERRA.md).
+
 ## Original blog editorial approach — 21 November 2026
 
 The owner made an original approach to selection and writing the first editorial priority. The Hard Quiz house voice notices a supported film detail, explains its consequence and helps the reader choose between actual alternatives. Each article needs its own organising question; a genre keyword or a target count is insufficient. The voice is an observant enthusiast with a clear position and occasional dry humour, with no fictional critic, personal-screening claim or invented biography.
