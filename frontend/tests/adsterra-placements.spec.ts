@@ -90,6 +90,15 @@ for (const { width, height, theme } of widths) {
     const creative = await display.locator("[data-ad-creative]").boundingBox();
     expect(creative).toMatchObject({ width: 300, height: 250 });
     expect(Math.abs(creative!.x + 150 - width / 2)).toBeLessThan(2);
+    // A loader can report no fill after the result is already on screen.
+    await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+    const actions = page.locator(".hq-result-actions");
+    const actionsTop = () => actions.evaluate(el => el.getBoundingClientRect().top);
+    const originalTop = await actionsTop();
+    await display.evaluate(el => { el.style.display = "none"; });
+    expect(await actionsTop()).toBe(originalTop);
+    await display.evaluate(el => { el.style.removeProperty("display"); });
+    expect(await actionsTop()).toBe(originalTop);
     await screenshot(page, page.locator(".hq-result-card"), "display", width);
     await replay.press("Enter");
     await expect(answer).toBeEnabled();
