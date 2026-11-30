@@ -26,7 +26,7 @@ CDNs. It applies to both Cloudflare static-asset profiles and Worker error
 responses. This keeps an indirect provider request from loading an ad SDK. The
 existing inline theme/prerender scripts remain allowed; image, authentication,
 game and measurement connections are not changed by this script-only policy.
-The separate Adsterra placements use the consent checks below.
+The separate Adsterra placements use the consent checks below. Their two exact direct loader URLs are now allowed by this script policy, but are not requested before advertising permission. Other advertising CDNs remain excluded.
 
 ## Permission decisions
 
@@ -59,7 +59,7 @@ The Adsterra checkbox in Privacy settings starts unchecked. The first-party
 version for up to 180 days. Reading old analytics settings never grants
 advertising. The controls at `/privacy#advertising` also allow immediate
 withdrawal. The site observes changes in other tabs, GPC, CMP changes and expiry.
-Opening the privacy dialog pauses live placements.
+Opening the privacy dialog stops the slot and, if a direct provider tag has run, reloads the document with the controls reopened. Removing a tag alone does not dispose of its JavaScript runtime.
 
 For a live request the bridge requires all of the following:
 
@@ -77,9 +77,7 @@ the deployed CMP. A missing GPP API or callback never qualifies. The site does
 not create or edit a TC or GPP string.
 
 Preview illustrations make no advertising requests and show by default. An
-explicit refusal or GPC hides them. Removing a provider frame stops subsequent
-slot loads; revocation cannot recall requests already sent, third-party cookies
-or previous processing. Use the provider's own tools and browser controls for
+explicit refusal or GPC hides them. Direct loading initializes at most one advertising code per document. Leaving its route or losing permission removes the slot and reloads the document to dispose of provider code, including a pending loader. Router history state is retained. Revocation cannot recall requests already sent, provider unload processing, third-party cookies or previous processing. Use the provider's own tools and browser controls for
 data already received.
 
 - [Google Privacy & messaging callbacks and TCF/GPP APIs](https://developers.google.com/funding-choices/fc-api-docs)

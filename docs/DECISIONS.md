@@ -1,6 +1,6 @@
-## ADS-06 — Isolate two opt-in Adsterra placements
+## ADS-06 — Prepare direct opt-in Adsterra placements
 
-30 November 2026. Prepare a review branch for one 300 × 250 Display unit beside the Classic result on wide screens and immediately below its card on smaller screens. The owner moved Native to after the second body paragraph during review. Use independent build settings, a separate advertising preference and an opaque sandbox with its own CSP. Keep unknown vendor and jurisdiction signals closed. Only an explicit owner release decision may activate production. See [Adsterra placements](ADSTERRA.md).
+30 November 2026. Prepare one Display 300 × 250 beside Classic results from 960 px and below on smaller screens, and one Native after the second article paragraph. The provider reply supplied by the owner prohibits wrapping ad code in a publisher iframe, superseding the earlier sandbox candidate. Use the exact supplied tags directly, one initialization per document, and fresh documents for subsequent navigation/disposal while retaining router state. Keep independent build settings, separate advertising permission, unresolved regional delivery off and production disabled by default. Consent questions were referred to legal@adsterra.com; no message has been sent. Owner approval and completed provider/release verification are still required for production activation. See [Adsterra placements](ADSTERRA.md).
 
 ## BLOG-VOICE — Original selection and a consistent house voice
 

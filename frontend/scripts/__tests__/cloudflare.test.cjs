@@ -5,7 +5,7 @@ const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { setTimeout: delay } = require('node:timers/promises');
 const { checkArtifact } = require('../check-cloudflare-artifact.cjs');
-const { contentSecurityPolicy, adFrameContentSecurityPolicy } = require('../../security-policy.json');
+const { contentSecurityPolicy } = require('../../security-policy.json');
 
 const origin = 'http://127.0.0.1:8787';
 const profile = process.env.CLOUDFLARE_TEST_PROFILE || 'staging';
@@ -101,50 +101,47 @@ test('the isolated consent check has its own restrictive policy without changing
   if (production) assert.equal(response.headers.get('strict-transport-security'), 'max-age=63072000');
 });
 
-test('article and result HTTP responses keep advertising scripts outside the main document', async () => {
+test('article and result responses allow only the supplied direct tags without embedding a provider', async () => {
   for (const route of ['/result', '/play', '/blog/why-2-39-1-feels-more-cinematic']) {
     const response = await get(route);
     assert.equal(response.status, 200, route);
     assert.equal(response.headers.get('content-security-policy'), contentSecurityPolicy, route);
-    assert.doesNotMatch(contentSecurityPolicy, /bauval\.org/);
     assert.doesNotMatch(await response.text(), /<script[^>]+src=["'][^"']*bauval\.org/i, route);
   }
+  assert.ok(contentSecurityPolicy.includes('https://bauval.org/22/765d9f8b9fbe57d4b01acd9ad1312507'));
+  assert.ok(contentSecurityPolicy.includes('https://bauval.org/21/118dc0c5f92c45c50e59ea6cd105a6d7'));
+  assert.doesNotMatch(contentSecurityPolicy, /unsafe-eval|https:\/\/bauval\.org(?:\s|$)/);
   for (const placement of ['display', 'native']) {
     const route = '/api/ads/frame/' + placement;
-    const preview = await getWithHost(route, 'build-hard-quiz.example.workers.dev');
-    assert.equal(preview.status, 404);
-    assert.equal(preview.headers.get('cache-control'), 'no-store');
-    assert.match(preview.headers.get('x-robots-tag'), /noindex/);
-    assert.equal(await preview.text(), '');
+    for (const response of [await get(route), await getWithHost(route, 'build-hard-quiz.example.workers.dev')]) {
+      assert.equal(response.status, 404);
+      assert.equal(response.headers.get('cache-control'), 'no-store');
+      assert.match(response.headers.get('x-robots-tag'), /noindex/);
+      assert.doesNotMatch(await response.text(), /bauval|hq-ad-activate|srcdoc/);
+    }
     assert.equal((await get(route, { method: 'POST' })).status, 405);
   }
 });
 
-// Wrangler's loopback URL is HTTP. Dispatch the canonical HTTPS URL inside
-// workerd as well to exercise the live origin check without contacting the site.
-test('canonical HTTPS helper responses enforce the isolated policy in workerd', async () => {
-  const { Miniflare } = require('miniflare');
+// Check the canonical HTTPS origin as well: the retired helpers must not become
+// executable endpoints merely because production has the correct hostname.
+test('retired iframe helpers return 404 at the canonical HTTPS origin', async () => {
   const { buildSync } = require('esbuild');
-  const script = buildSync({ entryPoints: ['worker/index.ts'], bundle: true, format: 'esm', write: false }).outputFiles[0].text;
-  const runtime = new Miniflare({ cf: false, workers: [{ config: {
-    name: 'hard-quiz-review', compatibilityDate: '2025-04-01',
-    manifest: { mainModule: 'worker.mjs', modules: { 'worker.mjs': { type: 'esm', contents: script } } },
-    env: { DEPLOYMENT_PROFILE: { type: 'text', value: profile } },
-  } }] });
-  try {
-    for (const placement of ['display', 'native']) {
-      const url = 'https://hard-quiz.com/api/ads/frame/' + placement;
-      const response = await runtime.dispatchFetch(url);
-      assert.equal(response.status, production ? 200 : 404);
-      assert.equal(response.headers.get('content-security-policy'), production ? adFrameContentSecurityPolicy : contentSecurityPolicy);
+  const compiled = { exports: {} };
+  const script = buildSync({ entryPoints: ['worker/index.ts'], bundle: true,
+    platform: 'browser', format: 'cjs', write: false }).outputFiles[0].text;
+  new Function('module', 'exports', script)(compiled, compiled.exports);
+  const env = { DEPLOYMENT_PROFILE: profile, ASSETS: { fetch: () => new Response('Page not found', { status: 404 }) } };
+  for (const placement of ['display', 'native']) {
+    const url = 'https://hard-quiz.com/api/ads/frame/' + placement;
+    for (const method of ['GET', 'HEAD']) {
+      const response = await compiled.exports.default.fetch(new Request(url, { method }), env);
+      assert.equal(response.status, 404);
+      assert.equal(response.headers.get('content-security-policy'), contentSecurityPolicy);
       assert.equal(response.headers.get('cache-control'), 'no-store');
-      assert.match(response.headers.get('x-robots-tag'), /noindex/);
-      assert.doesNotMatch(await response.text(), /<script[^>]+src=/i);
-      const head = await runtime.dispatchFetch(url, { method: 'HEAD' });
-      assert.equal(head.status, response.status);
-      assert.equal(await head.text(), '');
+      assert.doesNotMatch(await response.text(), /bauval|srcdoc|hq-ad-activate/);
     }
-  } finally { await runtime.dispose(); }
+  }
 });
 
 test('all legacy HTML URLs redirect permanently and retain query parameters', async () => {

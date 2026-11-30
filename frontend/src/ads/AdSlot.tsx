@@ -1,10 +1,29 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { getConsent, getServerConsent, subscribeConsent } from '../privacy/consent';
 import { getAdMode } from './config';
+import { adProductionOrigin, adsterraPlacements } from './placement';
 import type { AdPlacement } from './config';
 import './ads.css';
 
-const sandboxPermissions = 'allow-scripts allow-popups allow-popups-to-escape-sandbox';
+// Removing a script element cannot unload the provider's JavaScript. Use at most
+// one placement per document, and dispose of that runtime with a fresh document
+// when navigating or withdrawing permission.
+let documentUsed = false;
+let documentLeaving = false;
+
+function leaveAdvertisingDocument() {
+  if (!documentUsed || documentLeaving) return;
+  documentLeaving = true;
+  const consent = getConsent();
+  if (consent.settings || consent.deferred) {
+    const url = new URL(window.location.href);
+    url.searchParams.set('privacy', 'settings');
+    window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash);
+  }
+  // React Router stores Play again's selection and the result in history.state.
+  // Reload retains it. A new document also stops pending script execution.
+  window.location.reload();
+}
 
 function LiveSlot({ placement }: { placement: AdPlacement }) {
   const mount = useRef<HTMLDivElement>(null);
@@ -13,74 +32,101 @@ function LiveSlot({ placement }: { placement: AdPlacement }) {
   useEffect(() => {
     const container = mount.current;
     if (!container) return;
-    let frame: HTMLIFrameElement | undefined;
     let started = false;
     let stopped = false;
-    let observer: IntersectionObserver | undefined;
-    let timer: number | undefined;
-    let deferred: number | undefined;
+    let loader: HTMLScriptElement | undefined;
+    let emptyTimer: number | undefined;
+    let observer: MutationObserver | undefined;
+    let inspectCreative: (() => void) | undefined;
+    let previousOptions: unknown;
+    let options: unknown;
+    const globals = window as Window & { atOptions?: unknown };
 
-    const stop = () => {
-      stopped = true;
-      observer?.disconnect();
-      window.clearTimeout(timer);
+    const removeSlot = () => {
       window.clearTimeout(deferred);
-      window.removeEventListener('message', onMessage);
-      frame?.removeEventListener('error', empty);
-      frame?.remove();
-      unsubscribe();
-    };
-    const empty = () => {
-      stop();
-      setUnavailable(true);
-    };
-    const onMessage = (event: MessageEvent) => {
-      if (stopped || !frame || event.source !== frame.contentWindow || event.origin !== 'null'
-        || !getConsent().advertising || !event.data) return;
-      if (event.data.type === 'hq-ad-ready' && !started) {
-        started = true;
-        // The iframe has an opaque sandbox origin. Address this specific window;
-        // the receiving helper independently checks the parent and its exact origin.
-        frame.contentWindow?.postMessage('hq-ad-activate', '*');
-      } else if (started && event.data.type === 'hq-ad-empty') {
-        empty();
-      } else if (started && event.data.type === 'hq-ad-size') {
-        const height = event.data.height;
-        if (!Number.isInteger(height) || height < 1 || height > 4096) return;
-        window.clearTimeout(timer);
-        if (placement === 'native') container.style.height = height + 'px';
+      window.clearTimeout(emptyTimer);
+      observer?.disconnect();
+      if (inspectCreative) container.removeEventListener('load', inspectCreative, true);
+      if (loader) loader.onerror = null;
+      container.replaceChildren();
+      if (options && globals.atOptions === options) {
+        if (previousOptions === undefined) delete globals.atOptions;
+        else globals.atOptions = previousOptions;
       }
     };
+    const empty = () => {
+      if (stopped) return;
+      removeSlot();
+      setUnavailable(true);
+    };
     const attach = () => {
-      if (stopped || frame || !getConsent().advertising) return;
-      const iframe = document.createElement('iframe');
-      iframe.title = placement === 'display' ? 'Display advertisement' : 'Native advertisement';
-      iframe.setAttribute('sandbox', sandboxPermissions);
-      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-      iframe.src = '/api/ads/frame/' + placement;
-      iframe.addEventListener('error', empty, { once: true });
-      frame = iframe;
-      window.addEventListener('message', onMessage);
-      container.replaceChildren(iframe);
-      // A blocked document or missing creative never leaves an indefinite hole.
-      // No re-request or refresh occurs after this deadline.
-      timer = window.setTimeout(empty, 60000);
+      if (stopped || !container.isConnected || !getConsent().advertising) return;
+      if (placement === 'display' && window.innerWidth < 300) {
+        setUnavailable(true);
+        return;
+      }
+      if (window !== window.top || window.location.origin !== adProductionOrigin || documentUsed || documentLeaving) {
+        setUnavailable(true);
+        return;
+      }
+      documentUsed = started = true;
+      const config = adsterraPlacements[placement];
+      if (placement === 'native') {
+        const nativeContainer = document.createElement('div');
+        nativeContainer.id = 'container-' + config.key;
+        container.appendChild(nativeContainer);
+      } else {
+        previousOptions = globals.atOptions;
+        options = { key: config.key, format: 'iframe', height: 250, width: 300, params: {} };
+        globals.atOptions = options;
+      }
+      loader = document.createElement('script');
+      loader.src = config.src;
+      loader.async = placement === 'native';
+      loader.setAttribute('data-cfasync', 'false');
+      loader.onerror = empty;
+
+      // DOM evidence only prevents collapsing a rendered creative. It does not
+      // establish fill within a provider frame or a counted impression.
+      const inspect = () => {
+        const rendered = Array.from(container.querySelectorAll('iframe, img, a[href]')).some(element => {
+          const box = element.getBoundingClientRect();
+          if (box.width < 20 || box.height < 15 || getComputedStyle(element).visibility === 'hidden') return false;
+          if (element instanceof HTMLImageElement) return element.complete && element.naturalWidth > 1;
+          return true;
+        });
+        if (rendered) {
+          window.clearTimeout(emptyTimer);
+          observer?.disconnect();
+          container.removeEventListener('load', inspect, true);
+        }
+      };
+      inspectCreative = inspect;
+      container.addEventListener('load', inspect, true);
+      observer = new MutationObserver(inspect);
+      observer.observe(container, { subtree: true, childList: true, attributes: true });
+      emptyTimer = window.setTimeout(empty, 60000);
+      // Exact supplied tag in the top-level page. No publisher iframe,
+      // document.write interception, proxy, modified URL or automatic refresh.
+      container.appendChild(loader);
     };
-    const deferAttach = () => {
-      observer?.disconnect();
-      // A StrictMode probe can clean up before the browser issues any request.
-      deferred = window.setTimeout(attach, 0);
+
+    // One task lets StrictMode finish its setup/cleanup probe before requesting
+    // a script. There is no viewport, idle or artificial loading delay.
+    const deferred = window.setTimeout(attach, 0);
+    const unsubscribe = subscribeConsent(() => {
+      if (!getConsent().advertising) {
+        stopped = true;
+        removeSlot();
+        if (started) leaveAdvertisingDocument();
+      }
+    });
+    return () => {
+      stopped = true;
+      removeSlot();
+      unsubscribe();
+      if (started) leaveAdvertisingDocument();
     };
-    if ('IntersectionObserver' in window) {
-      observer = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) deferAttach();
-      }, { rootMargin: '150px' });
-      observer.observe(container);
-    } else {
-      deferAttach();
-    }
-    const unsubscribe = subscribeConsent(() => { if (!getConsent().advertising) stop(); });
-    return stop;
   }, [placement]);
 
   if (unavailable) return null;

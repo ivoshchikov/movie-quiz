@@ -1,6 +1,6 @@
 ## Adsterra review candidate — 30 November 2026
 
-Classic results and blog articles support independently configured Display and Native placements. The owner requested a higher position on 30 November. Display sits to the right of the result on screens from 960 px and below its card on smaller screens. Native follows the second paragraph of the article body. Both default to off on the production origin. Preview hosts use local samples. The Worker isolates the supplied tags and their CSP from the game. Live activation is pending owner approval and provider verification. See [Adsterra placements and acceptance](ADSTERRA.md).
+One Display 300 × 250 placement is beside the Classic result from 960 px and below its card on smaller screens. One Native placement follows the second article paragraph. Both default to off on production; preview uses local samples. Publisher support prohibited a publisher iframe wrapper. The candidate now loads the exact tags directly, initializes at most one code per document, and uses a fresh document after navigation or loss of permission while retaining router state. Old advertising helper endpoints were removed. The site CSP allows only the two exact loader URLs. European and applicable GPP delivery remain off pending the provider consent flow. No production release, real creative fill, counted impression or legal compliance has been established. See [Adsterra placements and release checks](ADSTERRA.md).
 
 ## Original blog editorial approach — 21 November 2026
 

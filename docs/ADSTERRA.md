@@ -1,43 +1,68 @@
 # Adsterra placements
 
+## Release status — 30 November 2026
+
+This is an unmerged review candidate. Production has not been updated and both formats still default to **off** there. Do not enable live delivery before completing the provider, account, consent and release checks below.
+
+Publisher support, in the reply supplied by the owner on 30 November, explicitly prohibited wrapping its advertising code in a publisher iframe. The earlier sandbox implementation has been removed. Its former `/api/ads/frame/display` and `/api/ads/frame/native` URLs return 404, including on the canonical production origin. No exception to that instruction is assumed.
+
 ## Where ads can appear
 
 | Placement | Location | Build setting |
 | --- | --- | --- |
-| Display 300 × 250 | Beside the Classic result on screens from 960 px, directly below its card on smaller screens | `VITE_ADSTERRA_DISPLAY_MODE` |
-| Native | One per blog article, immediately after the second body paragraph | `VITE_ADSTERRA_NATIVE_MODE` |
+| Display 300 × 250 | Beside the Classic result from 960 px, directly below its card on smaller screens | `VITE_ADSTERRA_DISPLAY_MODE` |
+| Native | Once in an article, immediately after its second body paragraph | `VITE_ADSTERRA_NATIVE_MODE` |
 
-Each setting accepts `off`, `mock` or `live`. Set one to `off` to disable it independently. Vite reads the values at build time. Rebuild and release through the existing Cloudflare workflow for a production setting to take effect. Unset means off on the canonical production origin and mock on other hosts. Explicit live is limited to `https://hard-quiz.com` and becomes mock elsewhere. Invalid values disable the format. A mock is a labelled layout sample with zero provider requests.
+Each setting accepts `off`, `mock` or `live`. Vite reads it at build time; changing it requires a rebuild and release through the existing Cloudflare workflow. Unset means off on the canonical production origin and mock on other hosts. Live is limited to `https://hard-quiz.com` and becomes mock elsewhere. Invalid values disable the format. Mock is a labelled local layout sample with no provider requests. Each format can be disabled independently.
 
-## Client and Worker
+## Direct loading and document lifecycle
 
-The result and article own the lifetime of their placement. Native is attached after the second rendered paragraph inside the article body, including paragraphs supplied by article components. It is remounted with the article and the insertion point is removed on unmount. A shorter article with one paragraph places it after that paragraph. Mounting reserves space and an intersection observer waits for the slot to approach the viewport. The Display creative is exactly 300 × 250 CSS pixels. The Classic result actions stay anchored when a placement appears or collapses. A reserved right-hand column holds Display on wide screens. Smaller screens stack it immediately under the result card. Native can report a rendered height. A loader error collapses the slot. A silent block or an empty loader response gets up to 60 seconds. An already rendered cross-origin iframe can conceal a no-fill response from the parent. Leaving the page or losing permission removes the frame. There is no automatic refresh or retry. The site cannot recall a completed request or erase a cookie created by another origin.
+The supplied script is appended directly to the placement in the top-level page, after advertising permission is ready. Display first sets the supplied `atOptions`; Native first creates the supplied `container-118dc0c5f92c45c50e59ea6cd105a6d7` element. The original keys, URLs and `data-cfasync="false"` remain. The application does not intercept `document.write`, rewrite the provider response, proxy it or create a publisher iframe. It does not change the provider's own creative iframe, including the supplied Display `format: 'iframe'`. There is no viewport/idle delay, automatic refresh or retry. One queued task prevents React StrictMode's initial probe from causing duplicate requests.
 
-The main document keeps its existing HTTP script policy. The production Worker serves only two exact helper documents, `/api/ads/frame/display` and `/api/ads/frame/native`, and only at the canonical HTTPS origin. Each helper is non-indexable, uncacheable and sandboxed without same-origin access. A direct visit loads no advertising. A handshake between the owning app and that specific frame authorizes a single sandboxed creative document. Display's global options and its synchronous script live together there, allowing parser-time document writes inside the creative. The Native container exists before its asynchronous script runs. Both use the supplied URLs and placement keys. Both advertising scripts request low network priority. No provider preconnect, prefetch or site-wide script is included.
+At most one advertising code is initialized per document. A second placement cannot start in that same document. Navigating away after initialization reloads the destination document. React Router's existing `history.state` is retained, including Play again's category and difficulty. No additional provider code is run just because of a rerender. This document boundary is necessary because removing a script tag does not remove the provider's event listeners, timers or globals.
 
-The creative policy in `frontend/security-policy.json` starts with `default-src 'none'`. The supplied loader host is the only external source currently permitted there. A creative served by another origin can consequently be blocked. Confirm the provider’s necessary origins by directive before widening that policy. The layout signal only controls reserved space. It cannot verify fill, billing or the count in the publisher dashboard.
+Loss of permission removes the slot and reloads the current document to dispose of the provider runtime, including a script that is still downloading. If Privacy settings caused the change, the fresh document reopens those controls. Requests already sent and any provider unload processing cannot be recalled; this mechanism is not a provider consent/revocation API. Cookies set by third parties cannot be erased by this application.
 
-## Permissions and account checks
+Display reserves 300 × 250 without scaling, clipping or CSS changes to the creative. Native reserves a minimum height and expands with its own content; the application does not force its rows, columns or iframe dimensions. A script error collapses the slot. If no visible creative element appears, the slot collapses after 60 seconds without retrying. A visible provider frame may still contain no fill; its presence and the script's load event do not prove inventory or a counted impression.
 
-Advertising has its own unselected, versioned provider preference in Privacy settings. Earlier analytics grants do not authorize ads. Live also requires a ready Google CMP decision outside TCF applicability, a ready GPP signal explicitly indicating no applicable section, and no Global Privacy Control opt-out. Unknown, European TCF and applicable GPP states keep ads off until a verified vendor and purpose mapping or supported publisher consent flow exists. A mock may appear on first preview to show placement, and an explicit rejection hides it. See [consent management](CONSENT_MANAGEMENT.md).
+The site's script CSP now permits only the two exact supplied Adsterra loader URLs in addition to the existing application/Google sources. No wildcard or `unsafe-eval` was added. Other provider script origins remain blocked until verified as necessary. This changes the main page's script allowlist; it does not itself start a request or establish complete compatibility with downstream creatives.
 
-Before enabling either live setting:
+## Provider inspection and limits
 
-1. In Adsterra **Websites → hard-quiz.com**, confirm both exact placements are active for this domain. Open **Native Banner → Get code** to configure the creative layout and colours. Request three items across on desktop and a single column on mobile. Verify whether this one placement supports both layouts at their respective widths. The site draws the outer label, rule and reserved space. The creative document uses a light canvas with dark default text in all site themes.
-2. Confirm support for sandboxed operation and the required CSP origins. Check the provider’s consent instructions and onward vendors against the current Google CMP configuration. Ask for documentation if a compatible mapping is missing. The published tag URLs each returned HTTP 200 with an empty body in one non-executing inspection on 30 November 2026. This did not establish tag internals, display inventory or a counted impression.
-3. Leave the existing Google line in `/ads.txt`. Adsterra’s publisher help says its advertisers do not require an entry. Add a record only if the account or support supplies exact seller data.
-4. After owner approval, release through the existing Cloudflare process. Verify the public response headers and check organic network delivery and placement reports. Never click the site's own ads or manufacture repeated views for acceptance.
+On 30 November both exact supplied loader URLs returned JavaScript in a non-executing download. Each downloaded response was then exercised separately in an empty top-level fixture document with **all onward network requests blocked**. In the observed paths neither called `document.write` or replaced the page. Display created its own 300 × 250 iframe; Native found its expected container and attempted to request data. These observations support preparing direct loading. They do not guarantee every future loader version or every response path.
 
-**Message for Adsterra publisher support**
+No creative inventory or impression endpoint was allowed through in this inspection. No ad was clicked. Successful fixture execution is not a claim of delivery, credited impressions, account approval or legal compliance. Do not commit downloaded vendor scripts, generated visitor identifiers or full tracking request URLs.
 
-> We are integrating two placements on hard-quiz.com, a React single-page quiz. Can Display placement 765d9f8b9fbe57d4b01acd9ad1312507 run once in a fresh parser-loaded sandboxed frame after a Classic game? Its parent cannot grant same-origin access. If the synchronous tag requires a different environment, please provide the official JSAsync tag and your supported SPA mount, dispose and no-fill handling.
+## Consent and account checks before live release
+
+Advertising still requires its own unchecked, versioned provider preference, settled non-European Google CMP state, a ready GPP no-applicable-section signal and no Global Privacy Control opt-out. Old analytics preferences do not grant advertising. Unknown signals, European TCF applicability and applicable GPP sections keep delivery off. See [consent management](CONSENT_MANAGEMENT.md).
+
+1. In **Adsterra → Websites → hard-quiz.com**, confirm the two existing placements are active. Do not create duplicate codes to hide one with CSS. Request the provider's responsive Native settings if the desired three desktop columns and one mobile column need account-side configuration.
+2. Obtain the supported consent flow for these exact tags. Support directed this question to **legal@adsterra.com**. Ask how consent and withdrawal are communicated, the relevant entities and partners, and vendor IDs only where applicable. A Google analytics choice is not evidence of Adsterra consent. Keep affected regions off until this is resolved.
+3. Validate real downstream delivery in an authorized controlled check, including script CSP failures and supported interactions. The observed top-level fixture alone does not establish creative compatibility. Do not click the owner's advertisements or manufacture repeated views.
+4. Keep the existing Google line in `/ads.txt`. Adsterra's publisher help does not require its own entry; add one only if the account or support supplies exact seller data.
+5. After the owner separately authorizes release of the completed candidate, merge and publish through Cloudflare, verify the live revision and HTTP headers, then check organic delivery against the placement reports.
+
+### Draft question for Adsterra Data Protection
+
+Recipient: legal@adsterra.com. This is a draft; no email has been sent.
+
+> Subject: Consent integration for Adsterra banners on hard-quiz.com
 >
-> For Native placement 118dc0c5f92c45c50e59ea6cd105a6d7, please confirm support for the same sandbox, one mount per article, low network priority, and the dashboard settings for three columns on desktop and one on mobile. Please provide the required CSP origins by directive for both formats, a test placement or approved diagnostic that does not count impressions, and your supported consent mechanism including the legal vendor identity, GVL/Google ATP IDs where applicable, purposes and onward vendors, or the explicit publisher opt-in procedure.
+> Hello,
+>
+> Publisher support referred us to you. We are preparing direct top-level integration on hard-quiz.com for Display placement 765d9f8b9fbe57d4b01acd9ad1312507 and Native placement 118dc0c5f92c45c50e59ea6cd105a6d7. Advertising is not live yet.
+>
+> What consent mechanism do these exact tags support for EEA/UK/Swiss visitors? Do they read IAB TCF signals, accept explicit parameters, or rely on a different publisher opt-in procedure? Please provide the implementation instructions, required purposes and applicable vendor identifiers, if any.
+>
+> Please also identify the relevant Adsterra entity, partner/disclosure information for the publisher's privacy notice, and the supported way to communicate withdrawal and applicable US privacy opt-outs. We already have Google Privacy & messaging, but do not assume that its analytics consent authorizes Adsterra.
+>
+> Thank you.
 
-Provider references: [Installing banners and ads.txt guidance](https://help-publishers.adsterra.com/en/articles/5210780-adding-ads-to-a-static-html-site), [sync vs JSAsync](https://adsterra.com/blog/how-to-add-ads-to-wix-website-with-ad-codes/), [Native layout options](https://adsterra.com/blog/turn-a-profit-with-native-banners/), [Adsterra privacy policy](https://adsterra.com/privacy-policy-managed/), [Google Additional Consent](https://support.google.com/adsense/answer/9681920?hl=en).
+## Verification
 
-## Checking the change
+Use fixture Supabase endpoints and local provider stand-ins for automated tests. `npm run test:ad-loader` checks direct top-level loading, StrictMode, the exact configuration/container, natural Native height, document disposal, history state, withdrawal/settings reopening, failure without refresh/retry and no provider traffic in off/mock. The focused application suite includes `tests/adsterra-placements.spec.ts`, `tests/adsterra-consent.spec.ts` and `tests/consent.spec.ts`. Use `npm run test:cloudflare` and `npm run test:cloudflare:production` with freshly prepared matching artifacts for HTTP headers and retired endpoints.
 
-Use only the fixture Supabase endpoint for browser and build tests. The existing build and CI instructions apply. The focused browser suite is `npx playwright test tests/adsterra-placements.spec.ts tests/adsterra-consent.spec.ts tests/consent.spec.ts`. Run `npm run test:ad-frame` for loader lifecycle coverage with local stand-ins and `npm run test:cloudflare` / `npm run test:cloudflare:production` on the corresponding prepared artifacts for HTTP headers. Account-side creative appearance, click-through behavior and credited impressions require separate publisher verification.
+Compare placement reports against matched traffic/device periods. Existing consented `quiz_start`/`quiz_end` events with `game_mode=normal` describe Classic; a later distinct run in the same analytics session is a replay proxy, not a Play again click event. Article views, `article_to_quiz_click` and the linked start's `cta_id` describe the blog path. Provider and consented analytics populations differ. See [analytics event definitions](ANALYTICS.md).
 
-Compare Adsterra impressions and revenue by placement against comparable periods and device mixes. Use existing consented `quiz_start` and `quiz_end` events filtered to `game_mode=normal` for Classic. A subsequent distinct Classic run after an end in the same analytics session is a replay proxy. The site has no dedicated Play again click event. For the blog use article views, `article_to_quiz_click` and a linked start with the same `cta_id`. Provider impressions and consented analytics cover different populations. Record sample sizes and use longer matched intervals at low volume. See [analytics event definitions](ANALYTICS.md).
+Provider references: [Installing banners and ads.txt](https://help-publishers.adsterra.com/en/articles/5210780-adding-ads-to-a-static-html-site), [sync and JSAsync alternatives](https://adsterra.com/blog/how-to-add-ads-to-wix-website-with-ad-codes/), [Native settings](https://adsterra.com/blog/turn-a-profit-with-native-banners/), [privacy policy](https://adsterra.com/privacy-policy-managed/). The Stack Overflow links supplied by support are examples, not specifications for our exact loader versions.

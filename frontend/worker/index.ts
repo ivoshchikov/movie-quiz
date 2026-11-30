@@ -1,6 +1,5 @@
 import legacyCards from '../.cache/og-legacy.json';
 import { contentSecurityPolicy } from '../security-policy.json';
-import { adFrameRequest } from './ad-frame';
 import { privacySdkCheck } from './privacy-sdk-check';
 
 interface Env {
@@ -16,9 +15,6 @@ export default {
     if (env.DEPLOYMENT_PROFILE === 'production') headers.set('Strict-Transport-Security', 'max-age=63072000');
     if (!['GET', 'HEAD'].includes(request.method)) {
       return new Response(null, { status: 405, headers: { ...Object.fromEntries(headers), Allow: 'GET, HEAD' } });
-    }
-    if (url.pathname === '/api/ads/frame/display' || url.pathname === '/api/ads/frame/native') {
-      return adFrameRequest(request, headers, env.DEPLOYMENT_PROFILE === 'production');
     }
     if (url.pathname === '/api/privacy/adsense-check') return privacySdkCheck(request, headers);
     const isPost = url.pathname === '/api/og/post';

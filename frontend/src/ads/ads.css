@@ -21,9 +21,9 @@
   line-height: 1.5;
 }
 .hq-ad-space { width: 100%; }
-[data-ad-placement="display"] > .hq-ad-space { width: 300px; height: 250px; }
-[data-ad-placement="native"] > .hq-ad-space { height: 220px; }
-.hq-ad-space > iframe { display: block; width: 100%; height: 100%; border: 0; }
+[data-ad-placement="display"] > .hq-ad-space { width: 300px; min-height: 250px; }
+[data-ad-placement="native"] > .hq-ad-space { min-height: 220px; }
+[data-ad-placement="native"][data-ad-mode="live"] > .hq-ad-space { text-align: initial; }
 .hq-ad-preview {
   display: grid;
   place-content: center;
@@ -36,8 +36,8 @@
   font-size: 0.875rem;
 }
 @media (max-width: 620px) {
-  [data-ad-placement="native"] > .hq-ad-space { height: 300px; }
+  [data-ad-placement="native"] > .hq-ad-space { min-height: 300px; }
 }
 @media (max-width: 299px) {
-  .hq-ad-slot[data-ad-placement="display"] { display: none; }
+  .hq-ad-slot[data-ad-placement="display"][data-ad-mode="mock"] { display: none; }
 }

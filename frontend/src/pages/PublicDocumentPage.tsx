@@ -127,10 +127,10 @@ function privacySections(): Section[] {
       <p>You can complain to your local supervisory authority. In Cyprus this is the <a href="https://www.gov.cy/dataprotection/en/information-for-the-public/lodge-a-complaint/" target="_blank" rel="noopener noreferrer">Office of the Commissioner for Personal Data Protection</a>.</p>
     </> },
     { id: "advertising", title: "Advertising", content: <>
-      <p>Where available, Hard Quiz can show an Adsterra banner after a completed Classic game and below the game invitation in an article. We ask for separate permission before contacting Adsterra. You can decline and keep playing or reading.</p>
+      <p>Where available, Hard Quiz can show an Adsterra banner beside or below a completed Classic result and after the opening paragraphs of an article. We ask for separate permission before contacting Adsterra. You can decline and keep playing or reading.</p>
       <p>Adsterra and its advertising partners may receive your IP address, browser and device details, ad requests and interactions. They may use cookies or similar identifiers to select, deliver and measure advertising. See <a href="https://adsterra.com/privacy-policy/" target="_blank" rel="noopener noreferrer">Adsterra’s privacy policy</a>.</p>
       <p>Choose Adsterra advertising in Privacy settings to opt in where available. Global Privacy Control, an unknown privacy status or an applicable regional consent framework keeps these placements off. Google Analytics choices do not authorize Adsterra.</p>
-      <p>Turning advertising off removes the ad from the page and stops new ad loads. It cannot recall data already sent or erase cookies previously set by another site. You can manage third-party cookies in your browser.</p>
+      <p>Turning advertising off removes the ad and reloads the page if needed to stop the advertising code. This cannot undo data already sent to advertising partners, including requests made while the page closes, or erase their cookies. You can manage third-party cookies in your browser.</p>
       <AdvertisingOptOut />
     </> },
     { id: "security-and-children", title: "Security and children's data", content: <>
