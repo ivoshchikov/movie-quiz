@@ -33,7 +33,7 @@ test("a first regional exemption leaves the diagnostic result accessible and man
   await expect.poll(() => read(page)).toMatchObject({ native: { gdprApplies: false }, bridge: { region: "other" } });
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await page.getByRole("button", { name: "Privacy settings", exact: true }).click();
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Privacy choices", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Reject all" }).click();
   await expect(page.getByRole("dialog")).toHaveCount(0); expect(sent).toEqual([]);
 });

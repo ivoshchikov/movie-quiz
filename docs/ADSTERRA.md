@@ -1,5 +1,9 @@
 # Adsterra placements
 
+## Consent interface — 1 December 2026
+
+The footer's `Accept all` action explicitly covers the named audience counters, Google Analytics and Adsterra in one click, storing each purpose separately. `Reject all` is equally direct. Optional `Customize` retains independent unchecked controls. Earlier analytics-only choices never grant Adsterra permission. The controls occupy normal footer space and do not cover content, lock scrolling, steal focus or show a second advertising prompt. Automatic Google messages are suppressed; its native choices are available only on an explicit settings request. All existing regional/CMP/GPP/GPC restrictions remain. See [consent management](CONSENT_MANAGEMENT.md).
+
 ## Limited production rollout — 1 December 2026
 
 The owner requested real advertising on production while the Data Protection reply is pending. Release the existing direct-loading candidate with the two production **build** settings set to `live`, preserving every existing consent and regional gate. This is a limited rollout, not approval of unverified vendor consent handling in all regions. The source defaults remain off, and each placement remains independently switchable. Actual merge, build, deployment revision and observations are recorded in PR #99.
@@ -37,7 +41,7 @@ No creative inventory or impression endpoint was allowed through in this inspect
 
 ## Consent restrictions and release checks
 
-Advertising still requires its own unchecked, versioned provider preference, settled non-European Google CMP state, a ready GPP no-applicable-section signal and no Global Privacy Control opt-out. Old analytics preferences do not grant advertising. Unknown signals, European TCF applicability and applicable GPP sections keep delivery off. See [consent management](CONSENT_MANAGEMENT.md).
+Advertising still requires its own explicit, versioned provider preference, settled non-European Google CMP state, a ready GPP no-applicable-section signal and no Global Privacy Control opt-out. Old analytics preferences do not grant advertising. Unknown signals, European TCF applicability and applicable GPP sections keep delivery off. See [consent management](CONSENT_MANAGEMENT.md).
 
 1. In **Adsterra → Websites → hard-quiz.com**, confirm the two existing placements are active. Do not create duplicate codes to hide one with CSS. Request the provider's responsive Native settings if the desired three desktop columns and one mobile column need account-side configuration.
 2. Before extending the limited rollout to additional regional flows, obtain the supported consent mechanism for these exact tags. Support directed this question to **legal@adsterra.com**. Ask how consent and withdrawal are communicated, the relevant entities and partners, and vendor IDs only where applicable. A Google analytics choice is not evidence of Adsterra consent. Keep affected regions off until this is resolved.

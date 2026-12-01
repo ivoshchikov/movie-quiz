@@ -114,7 +114,8 @@ test('opening privacy disposes of direct Native and keeps the controls available
   await page.goto(origin + article);
   await expect.poll(() => observed.loaders.length).toBe(1);
   await page.getByRole('button', { name: 'Privacy settings', exact: true }).click();
-  await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Privacy choices', exact: true })).toBeVisible();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect.poll(() => observed.documents.length).toBe(2);
   await expect(page).toHaveURL(origin + article + '?privacy=settings');
   await expect(page.locator('[data-ad-placement]')).toHaveCount(0);

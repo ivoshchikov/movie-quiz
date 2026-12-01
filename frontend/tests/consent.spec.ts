@@ -18,6 +18,7 @@ async function emit(page: Page, consent: Record<string, boolean>, mode = 1, patc
     }, mode);
   }, { consent, mode, patch });
 }
+const choices = (page: Page) => page.getByRole("region", { name: "Privacy choices", exact: true });
 const gaScripts = (page: Page) => page.locator('script[src*="googletagmanager.com/gtag/js"]');
 async function eventNames(page: Page) { return page.evaluate(() => (window.dataLayer || []).map(x => Array.from(x as IArguments)).filter(x => x[0] === "event").map(x => x[1])); }
 async function optionalKeys(page: Page) { return page.evaluate(() => [...Object.keys(localStorage), ...Object.keys(sessionStorage)].filter(k => k.startsWith("hq_visitor") && k !== "hq_visitor_owner_browser" || k.startsWith("hq:analytics:v2:"))); }
@@ -26,8 +27,8 @@ test("first visit has no optional network or identifiers and refusal still allow
   const sent = await fixture(page);
   await gameFixture(page);
   await page.goto("/?analytics=on");
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await page.getByRole("button", { name: "Keep optional services off" }).click();
+  await expect(choices(page)).toBeVisible();
+  await page.getByRole("button", { name: "Reject all" }).click();
   await page.getByRole("button", { name: "Play Movies" }).click();
   await expect(page.getByRole("button", { name: gameAnswers[0], exact: true })).toBeEnabled();
   await page.getByRole("button", { name: gameAnswers[0], exact: true }).click();
@@ -104,19 +105,20 @@ test("withdrawal synchronously stops in-flight counters, deletes only optional s
   expect(await page.evaluate(() => localStorage.getItem("quiz-game-preserved"))).toBe("necessary");
   expect(await page.evaluate(() => (window as unknown as Record<string, boolean>)["ga-disable-G-QUIZFIXTURE"])).toBe(true);
   const before = sent.length;
-  await page.getByRole("button", { name: "Keep optional services off" }).click();
+  await page.getByRole("button", { name: "Reject all" }).click();
   await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Blog", exact: true }).click();
   expect(sent).toHaveLength(before); release();
 });
 
 test("outside Europe a regional exemption still needs opt-in, with independent purposes and a returning choice", async ({ page }) => {
   const sent = await fixture(page, { region: "other" }); await page.goto("/");
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(choices(page)).toBeVisible();
   expect(sent).toEqual([]); expect(await gaScripts(page).count()).toBe(0);
+  await page.getByText("Customize", { exact: true }).click();
   await page.getByRole("checkbox", { name: /Site audience counters/ }).check();
   await page.getByRole("button", { name: "Save choices", exact: true }).click();
   await expect.poll(() => sent.length).toBe(2); expect(await gaScripts(page).count()).toBe(0);
-  await page.reload(); await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.reload(); await expect(choices(page)).toHaveCount(0);
   await expect.poll(() => sent.length).toBe(3); // One new page view; heartbeat remains throttled.
   expect(await gaScripts(page).count()).toBe(0);
 });
@@ -124,8 +126,9 @@ test("outside Europe a regional exemption still needs opt-in, with independent p
 test("outside Europe rejection is remembered and can be changed through Privacy settings", async ({ page }) => {
   const sent = await fixture(page, { region: "other" }); await page.goto("/");
   await page.getByRole("button", { name: "Reject all" }).click();
-  await page.reload(); await expect(page.getByRole("dialog")).toHaveCount(0); expect(sent).toEqual([]);
+  await page.reload(); await expect(choices(page)).toHaveCount(0); expect(sent).toEqual([]);
   await page.getByRole("button", { name: "Privacy settings", exact: true }).click();
+  await page.getByText("Customize", { exact: true }).click();
   await page.getByRole("checkbox", { name: /Site audience counters/ }).check();
   await page.getByRole("checkbox", { name: /Google Analytics/ }).check();
   await page.getByRole("button", { name: "Save choices" }).click();
@@ -136,7 +139,7 @@ test("missing or malformed CMP stays closed for measurement, including saved per
   const sent = await fixture(page, { granted: true });
   await page.route("https://fundingchoicesmessages.google.com/**", route => route.abort("failed"));
   await page.goto("/?analytics=on");
-  await expect(page.getByText(/Privacy controls could not be loaded/)).toBeVisible();
+  await expect(page.getByText(/Optional services stay off while privacy controls are unavailable/)).toBeVisible();
   expect(sent).toEqual([]); expect(await gaScripts(page).count()).toBe(0); expect(await optionalKeys(page)).toEqual([]);
 });
 
@@ -167,7 +170,7 @@ test("another tab's withdrawal immediately disables this tab without a game rese
   await expect.poll(() => page.evaluate(() => (window as unknown as Record<string, boolean>)["ga-disable-G-QUIZFIXTURE"])).toBe(true);
   expect(await optionalKeys(page)).toEqual([]);
   const before = sent.length;
-  await page.getByRole("button", { name: "Keep optional services off" }).click();
+  await expect(choices(page)).toHaveCount(0);
   await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Blog", exact: true }).click();
   expect(sent).toHaveLength(before); await other.close();
 });
@@ -180,14 +183,15 @@ test("a blocked preference store permits an explicit document-only choice and re
     Storage.prototype.setItem = function(key, value) { if (key.startsWith("hq_privacy")) throw new DOMException("Denied"); return originalSet.call(this, key, value); };
   });
   await page.goto("/");
+  await page.getByText("Customize", { exact: true }).click();
   await page.getByRole("checkbox", { name: /Site audience counters/ }).check();
   await page.getByRole("checkbox", { name: /Google Analytics/ }).check();
   await page.getByRole("button", { name: "Save choices" }).click();
   await expect(gaScripts(page)).toHaveCount(1); await page.reload();
-  await expect(page.getByRole("dialog")).toBeVisible(); expect(await gaScripts(page).count()).toBe(0);
+  await expect(choices(page)).toBeVisible(); expect(await gaScripts(page).count()).toBe(0);
 });
 
-test("late CMP messages and manual settings wait for the running game without resetting it", async ({ page }) => {
+test("automatic CMP messages stay suppressed while requested settings wait for the game without resetting it", async ({ page }) => {
   await fixture(page, { granted: true }); await gameFixture(page); await page.goto("/");
   await page.getByRole("button", { name: "Play Movies" }).click();
   await expect(page.getByRole("button", { name: gameAnswers[0], exact: true })).toBeEnabled();
@@ -195,9 +199,10 @@ test("late CMP messages and manual settings wait for the running game without re
   await expect(page.getByRole("button", { name: "Privacy settings", exact: true })).toBeInViewport();
   await page.getByRole("button", { name: "Privacy settings", exact: true }).click();
   await expect(page.getByRole("status").filter({ hasText: "Analytics is off. Privacy choices will open after this game." })).toBeAttached();
+  await expect(choices(page)).toHaveCount(0);
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(page.getByRole("button", { name: gameAnswers[0], exact: true })).toBeEnabled();
-  expect(await page.evaluate(() => (window as unknown as { __consentFixture: { proceeds: boolean[] } }).__consentFixture.proceeds)).toEqual([]);
+  expect(await page.evaluate(() => (window as unknown as { __consentFixture: { proceeds: boolean[] } }).__consentFixture.proceeds)).toEqual([false]);
   let releaseResult = () => {};
   const resultChunk = new Promise<void>(resolve => { releaseResult = resolve; });
   await page.route(/\/(?:src\/components\/ResultScreen\.tsx|assets\/ResultScreen-[^/]+\.js)(?:\?.*)?$/, async route => {
@@ -210,7 +215,7 @@ test("late CMP messages and manual settings wait for the running game without re
     await expect(page).toHaveURL(/\/result$/);
     await expect(page.getByText("Loading your result…", { exact: true })).toBeVisible();
     await expect.poll(() => page.evaluate(() =>
-      (window as unknown as { __consentFixture: { proceeds: boolean[] } }).__consentFixture.proceeds)).toEqual([true]);
+      (window as unknown as { __consentFixture: { proceeds: boolean[] } }).__consentFixture.proceeds)).toEqual([false]);
   } finally {
     releaseResult();
   }
@@ -227,10 +232,10 @@ test("a fresh policy document never loads CMP or analytics even with a saved gra
 for (const theme of ["light", "dark", "christmas"]) for (const width of [320, 390, 1440]) test(`privacy controls fit and support keyboard access in ${theme} at ${width}px`, async ({ page }, info) => {
   await fixture(page, { region: "other" }); await page.setViewportSize({ width, height: 840 }); await page.goto("/");
   await page.evaluate(theme => localStorage.setItem("hard-quiz-theme", theme), theme); await page.reload();
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(choices(page)).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-  const panel = page.getByRole("dialog");
-  const contrast = await panel.locator(".hq-privacy-panel").evaluate(element => {
+  const panel = choices(page);
+  const contrast = await panel.evaluate(element => {
     const style = getComputedStyle(element);
     const luminance = (color: string) => color.match(/[\d.]+/g)!.slice(0,3).map(Number).map(v=>v/255).map(v=>v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4).reduce((s,v,i)=>s+v*[0.2126,0.7152,0.0722][i],0);
     const text=luminance(style.color), background=luminance(style.backgroundColor);
@@ -239,6 +244,101 @@ for (const theme of ["light", "dark", "christmas"]) for (const width of [320, 39
   expect(contrast).toBeGreaterThanOrEqual(4.5);
   for (const button of await panel.getByRole("button").all()) expect((await button.boundingBox())!.height).toBeGreaterThanOrEqual(44);
   await page.screenshot({ path: info.outputPath(`privacy-${theme}-${width}.png`), fullPage: true });
-  await page.keyboard.press("Escape"); await expect(page.getByRole("dialog")).toHaveCount(0);
+  await panel.getByRole("button", { name: "Reject all" }).focus();
+  await page.keyboard.press("Escape"); await expect(choices(page)).toHaveCount(0);
+  expect(await gaScripts(page).count()).toBe(0);
+});
+
+
+test("one Accept all click records each optional purpose; one Reject all click withdraws them", async ({ page }) => {
+  const sent = await fixture(page, { region: "other" });
+  await page.goto("/");
+  await expect(choices(page)).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("checkbox")).toHaveCount(0);
+  expect(await eventNames(page)).toEqual([]);
+  await choices(page).getByRole("button", { name: "Accept all", exact: true }).click();
+  await expect(choices(page)).toHaveCount(0);
+  await expect(gaScripts(page)).toHaveCount(1);
+  await expect.poll(() => sent.length).toBe(2);
+  expect(await page.evaluate(() => ({
+    analytics: JSON.parse(localStorage.getItem("hq_privacy_v1")!),
+    advertising: JSON.parse(localStorage.getItem("hq_adsterra_consent_v1")!),
+  }))).toMatchObject({ analytics: { version: 1, measurement: true, analytics: true }, advertising: { version: 1, allowed: true } });
+  await page.reload();
+  await expect(choices(page)).toHaveCount(0);
+  await page.getByRole("button", { name: "Privacy settings", exact: true }).click();
+  await choices(page).getByRole("button", { name: "Reject all", exact: true }).click();
+  await expect(choices(page)).toHaveCount(0);
+  expect(await optionalKeys(page)).toEqual([]);
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem("hq_adsterra_consent_v1")!).allowed)).toBe(false);
+  await page.reload();
+  await expect(choices(page)).toHaveCount(0);
+  expect(await gaScripts(page).count()).toBe(0);
+});
+
+for (const region of ["europe", "other"] as const) test(`reading stays unobstructed before choice and on a CMP message in ${region}`, async ({ page }) => {
+  await fixture(page, { region });
+  await page.goto("/blog/why-2-39-1-feels-more-cinematic");
+  await expect(page.locator(".hq-article-prose")).toBeVisible();
+  await page.locator(".hq-article-prose").click();
+  const before = await page.evaluate(() => ({ top: scrollY, focused: document.activeElement?.tagName }));
+  await page.evaluate(() => (window as unknown as { __consentFixture: { message: () => void } }).__consentFixture.message());
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  expect(await page.evaluate(() => ({ top: scrollY, focused: document.activeElement?.tagName }))).toEqual(before);
+  expect(await page.evaluate(() => (window as unknown as { __consentFixture: { proceeds: boolean[] } }).__consentFixture.proceeds)).toEqual([false]);
+  if (region === "other") {
+    expect(await choices(page).evaluate(element => {
+      const main = document.querySelector("main")!.getBoundingClientRect();
+      return { position: getComputedStyle(element).position, afterContent: element.getBoundingClientRect().top >= main.bottom };
+    })).toEqual({ position: "static", afterContent: true });
+    await choices(page).getByRole("button", { name: "Reject all", exact: true }).click();
+  } else {
+    await expect(choices(page)).toHaveCount(0);
+  }
+  await page.locator(".hq-article-cta").getByRole("link", { name: "Choose a game" }).click();
+  await expect(page.getByRole("button", { name: "Play Movies", exact: true })).toBeEnabled();
+});
+
+test("a refusal during CMP loading is remembered when a late regional decision arrives", async ({ page }) => {
+  const sent = await fixture(page, { region: "other", delayed: true });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Privacy settings", exact: true }).click();
+  await choices(page).getByRole("button", { name: "Reject all", exact: true }).click();
+  await page.evaluate(() => (window as unknown as { __consentFixture: { start: () => void } }).__consentFixture.start());
+  await expect(choices(page)).toHaveCount(0);
+  expect(sent).toEqual([]);
+  expect(await gaScripts(page).count()).toBe(0);
+  await page.reload();
+  await page.evaluate(() => (window as unknown as { __consentFixture: { start: () => void } }).__consentFixture.start());
+  await expect(choices(page)).toHaveCount(0);
+  expect(sent).toEqual([]);
+});
+
+test("native Google messaging is allowed only for a requested review", async ({ page }) => {
+  await fixture(page);
+  await page.goto("/");
+  const message = () => page.evaluate(() => (window as unknown as { __consentFixture: { message: () => void } }).__consentFixture.message());
+  await expect(page.getByRole("button", { name: "Play Movies", exact: true })).toBeEnabled();
+  await message();
+  await page.getByRole("button", { name: "Privacy settings", exact: true }).click();
+  await page.getByRole("button", { name: "Manage Google privacy choices", exact: true }).click();
+  await message();
+  await emit(page, {}, 2);
+  await message();
+  expect(await page.evaluate(() => (window as unknown as { __consentFixture: { proceeds: boolean[] } }).__consentFixture.proceeds)).toEqual([false, true, false]);
+  expect(await gaScripts(page).count()).toBe(0);
+});
+
+for (const privacySignal of ["legacy-opt-out", "gpc"] as const) test(`a returning ${privacySignal} does not trigger a new footer request`, async ({ page }) => {
+  await fixture(page, { region: "other", granted: true });
+  await page.addInitScript(signal => {
+    if (signal === "gpc") Object.defineProperty(navigator, "globalPrivacyControl", { configurable: true, get: () => true });
+    else localStorage.setItem("hq_analytics_opt_out", "1");
+  }, privacySignal);
+  await page.goto("/");
+  await expect.poll(() => page.evaluate(async () => (await import("/src/privacy/consent.ts")).getConsent().region)).toBe("other");
+  await expect(choices(page)).toHaveCount(0);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   expect(await gaScripts(page).count()).toBe(0);
 });
