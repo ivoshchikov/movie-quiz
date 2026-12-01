@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { allowEuropeanChoiceAgain, consentHostAllowed, dismissPrivacySettings, getConsent, getServerConsent, openPrivacySettings,
   rejectOptionalServices, saveAdvertisingChoice, saveOutsideEuropeChoice, subscribeConsent } from "./consent";
 import type { ConsentState } from "./consent";
@@ -26,6 +26,14 @@ export function GamePrivacyControls() {
 }
 
 function ChoicePanel({ consent }: { consent: ConsentState }) {
+  useEffect(() => {
+    // Policy links and an advertising-runtime reload carry an explicit settings
+    // request. Do not leave those requested controls below the visible page.
+    const query = new URLSearchParams(location.search);
+    if (query.get("privacy") === "settings" || query.get("analytics") === "on") {
+      document.getElementById("hq-privacy-choices")?.focus();
+    }
+  }, []);
   const [measurement, setMeasurement] = useState(false);
   const [analytics, setAnalytics] = useState(false);
   const [advertising, setAdvertising] = useState(consent.advertisingChoice === "accepted");

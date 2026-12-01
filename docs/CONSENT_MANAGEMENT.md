@@ -111,7 +111,7 @@ complete that native flow; returning valid permission is still evaluated.
 
 The site's controls live in normal document flow inside the footer, without a
 modal, backdrop, scroll lock, focus trap or automatic focus/scroll change. Only
-an explicit footer settings action moves focus to them. CMP failure, delayed
+an explicit settings action or settings URL moves focus to them. CMP failure, delayed
 callbacks and another tab's withdrawal do not open new notices. Settings requested
 from a running game wait until it ends; optional measurement is already off during
 the wait. No automatic Google message resumes over the result. Events observed
