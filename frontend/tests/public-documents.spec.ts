@@ -50,7 +50,10 @@ test('the privacy page stays unmeasured and its settings link opens choices with
   expect(await page.locator('#hq-google-cmp, script[src*="googletagmanager"]').count()).toBe(0);
   await page.locator('.hq-info-choice').getByRole('link',{name:'Privacy settings',exact:true}).click();
   await expect(page).toHaveURL(/\/\?privacy=settings$/);
-  await expect(page.getByRole('dialog')).toBeVisible();
+  await expect(page.getByRole('region',{name:'Privacy choices',exact:true})).toBeVisible();
+  await expect(page.getByRole('region',{name:'Privacy choices',exact:true})).toBeInViewport();
+  await expect(page.getByRole('region',{name:'Privacy choices',exact:true})).toBeFocused();
+  await expect(page.getByRole('dialog')).toHaveCount(0);
   expect(optional).toBe(0);
 });
 

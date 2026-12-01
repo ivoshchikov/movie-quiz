@@ -41,7 +41,8 @@ const broadcastKey = "hq_privacy_reset";
 const lifetime = 180 * 24 * 60 * 60 * 1000;
 let adPreferencesStarted = false, gppSubscribed = false, gppCleared = false;
 let started = false, apiReady = false, modeReady = false, gameActive = false;
-let tc: TcfData | null = null, pendingMessage: Message | null = null;
+let tc: TcfData | null = null;
+let googleChoicesRequested = false;
 let timeout: number | undefined;
 let memoryOptOut = false;
 let directivesApplied = false;
@@ -128,10 +129,10 @@ function evaluateChoice() {
     if (awaitingMode) return;
   } else {
     // Google has confirmed the regional decision. Outside Europe, request our own
-    // separate opt-in for measurement; an inapplicable TCF/Consent Mode is not an opt-in.
+    // separate opt-in in the footer; an inapplicable TCF/Consent Mode is not an opt-in.
     const choice = storedChoice();
     publish({ status: "ready", region: "other", measurement: choice?.measurement === true,
-      analytics: choice?.analytics === true, settings: state.settings || !choice && !isPrivacyDiagnostics(location.pathname, location.search) });
+      analytics: choice?.analytics === true, settings: state.settings || !choice && !optedOut() && !isPrivacyDiagnostics(location.pathname, location.search) });
   }
   if (timeout) window.clearTimeout(timeout);
 }
@@ -189,10 +190,9 @@ export function initializeConsent() {
   const fc = window.googlefc = window.googlefc || { callbackQueue: [] };
   fc.callbackQueue = fc.callbackQueue || [];
   fc.controlledMessagingFunction = message => {
-    if (gameActive || /\/(?:play)$/.test(location.pathname) || isPrivacyDocument()) {
-      pendingMessage = message; publish({ deferred: true }); return;
-    }
-    message.proceed(true);
+    // Never interrupt an article or game with automatic Google messaging. The
+    // native controls may open only after an explicit request in Privacy settings.
+    message.proceed(googleChoicesRequested && !gameActive && !/\/(?:play)$/.test(location.pathname) && !isPrivacyDocument());
   };
   fc.callbackQueue.push({ CONSENT_API_READY: () => {
     apiReady = true;
@@ -201,6 +201,7 @@ export function initializeConsent() {
     window.__tcfapi("addEventListener", 0, (data, success) => {
       if (!success || !data || data.cmpStatus === "error") { tc = null; fail("tcf-callback-error"); return; }
       tc = data;
+      if (data.eventStatus === "useractioncomplete") googleChoicesRequested = false;
       if (data.eventStatus === "cmpuishown") publish({ measurement: false, analytics: false });
       evaluateChoice();
     });
@@ -212,7 +213,8 @@ export function initializeConsent() {
     if ([broadcastKey, preferenceKey, optOutKey].includes(event.key || "") || event.key === null) {
       tc = null;
       documentChoice = null;
-      publish({ status: "unavailable", region: "unknown", measurement: false, analytics: false, settings: true });
+      // Revalidate silently. A different tab must not open controls over content.
+      publish({ status: "unavailable", region: "unknown", measurement: false, analytics: false });
     }
   });
   timeout = window.setTimeout(() => fail("timeout"), 12000);
@@ -234,13 +236,20 @@ export function initializeConsent() {
 
 export function setConsentGameActive(value: boolean) {
   gameActive = value;
-  if (!value && pendingMessage && !isPrivacyDocument()) {
-    const message = pendingMessage; pendingMessage = null;
-    publish({ deferred: false }); message.proceed(true);
-  }
-  if (!value && state.deferred && !pendingMessage) { publish({ deferred: false }); openPrivacySettings(); }
+  if (!value && state.deferred) { publish({ deferred: false }); openPrivacySettings(); }
 }
 export function dismissPrivacySettings() { publish({ settings: false }); }
+export function rejectOptionalServices() {
+  // Denial needs no regional grant. Remember it even while the CMP is loading,
+  // so a late callback cannot ask the same visitor again.
+  saveAdvertisingChoice(false);
+  withdrawAnalytics();
+  documentChoice = { measurement: false, analytics: false };
+  try {
+    localStorage.setItem(preferenceKey, JSON.stringify({ version: 1, at: Date.now(), ...documentChoice }));
+  } catch { /* The explicit denial still applies to this document. */ }
+  publish({ settings: false });
+}
 export function withdrawAnalytics() {
   memoryOptOut = true;
   documentChoice = null;
@@ -260,6 +269,7 @@ export function openPrivacySettings() {
 }
 export function reviewEuropeanChoices() {
   if (!apiReady || gameActive || !window.googlefc?.showRevocationMessage) return;
+  googleChoicesRequested = true;
   tc = null;
   publish({ settings: false, measurement: false, analytics: false });
   window.googlefc.callbackQueue.push({ CONSENT_API_READY: () => window.googlefc?.showRevocationMessage?.() });

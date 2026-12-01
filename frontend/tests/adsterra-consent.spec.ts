@@ -42,9 +42,8 @@ test("live advertising requires a separate opt-in and settled provider signals, 
   await signal(page, [-1]);
   expect(await state(page)).toMatchObject({ analytics: true, advertising: false, advertisingChoice: "unset" });
   await page.getByRole("button", { name: "Privacy settings", exact: true }).click();
-  await page.getByRole("checkbox", { name: "Adsterra advertising" }).check();
-  await page.getByRole("button", { name: "Save choices" }).click();
-  expect(await state(page)).toMatchObject({ advertising: true, advertisingChoice: "accepted", analytics: false });
+  await page.getByRole("button", { name: "Accept all", exact: true }).click();
+  expect(await state(page)).toMatchObject({ advertising: true, advertisingChoice: "accepted", analytics: true });
   for (const invalid of [[], [0], [8], [-1, 7]]) {
     await signal(page, invalid);
     expect((await state(page)).advertising).toBe(false);

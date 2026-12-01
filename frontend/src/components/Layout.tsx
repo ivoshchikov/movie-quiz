@@ -15,7 +15,6 @@ import PageErrorBoundary from "./PageErrorBoundary";
 import { gaEvent, loadGA, pageview, setAnalyticsBlocked } from "../analytics/ga";
 import { useSiteVisits } from "../analytics/useSiteVisits";
 import { useSitePageViews } from "../analytics/useSitePageViews";
-import PrivacyControls from "../privacy/PrivacyControls";
 import { getConsent, getServerConsent, initializeConsent, isPrivacyDiagnostics, isPrivacyDocument, setConsentGameActive, subscribeConsent } from "../privacy/consent";
 import { flushPendingGameResults, recoverInterruptedGame } from "../game/resultStorage";
 import { useReadRequest } from "../hooks/useReadRequest";
@@ -179,7 +178,6 @@ export default function Layout() {
       </PageErrorBoundary>
     </main>
     {!isGameView && <SiteFooter />}
-    {!isGameView && !isPrivacyDocument(pathname) && <PrivacyControls />}
     <LoginModal open={showLogin} onClose={() => setShowLogin(false)} />
     <NicknameModal key={owner} open={showNickname && !!user && !authLoading && profileReady && !nickname && !isProfileSetup && !isGameView} onClose={() => setShowNickname(false)} destination={safeReturnPath(loc.pathname + loc.search + loc.hash)} onSaved={confirmNickname} />
   </div>;

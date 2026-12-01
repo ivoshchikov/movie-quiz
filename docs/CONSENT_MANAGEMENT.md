@@ -1,6 +1,6 @@
 # Consent, optional measurement and advertising
 
-Updated 30 November 2026. This
+Updated 1 December 2026. This
 document describes the application contract; account observations and release
 evidence belong in the private owner report.
 
@@ -39,12 +39,15 @@ Legitimate interest does not grant these optional measurements.
 
 Outside that flow, a successful Google TCF response must first establish
 `gdprApplies === false`. The site then requests a separate opt-in for its own
-counters and for Google Analytics; both controls start unchecked. The versioned
+counters, Google Analytics and Adsterra. A compact footer choice offers `Accept
+all` and `Reject all`, each taking one action, with the services and their data
+use named before the choice. Optional `Customize` retains independent unchecked
+controls; `Save choices` applies only to this optional detailed flow. No permission
+is inferred from ignoring or scrolling past the footer. The versioned
 choice expires after 180 days. Without readable storage, an explicit choice lasts
 for the current document only. A regional exemption alone never authorizes tags.
 
-Google's native US Do Not Sell or Share entry point is retained. The application
-does not use the Ad Manager-only `overrideDnsLink` option in AdSense. Global Privacy Control keeps optional measurement and advertising off.
+The application does not use the Ad Manager-only `overrideDnsLink` option in AdSense. Global Privacy Control keeps optional measurement and advertising off. Automatic Google messages are suppressed as described below; applicable GPP traffic remains ineligible for advertising.
 
 Google Consent Mode is initialized denied before vendor loading. Google Analytics
 uses basic loading: the tag is loaded only after the corresponding permission,
@@ -54,12 +57,13 @@ or denied-state cookieless analytics pings are intentionally sent.
 
 ## Adsterra advertising
 
-The Adsterra checkbox in Privacy settings starts unchecked. The first-party
+The footer names Adsterra before its one-click `Accept all` action. The optional
+detailed Adsterra checkbox starts unchecked for an undecided visitor. The first-party
 `hq_adsterra_consent_v1` record holds the decision, its date and the preference
 version for up to 180 days. Reading old analytics settings never grants
 advertising. The controls at `/privacy#advertising` also allow immediate
 withdrawal. The site observes changes in other tabs, GPC, CMP changes and expiry.
-Opening the privacy dialog stops the slot and, if a direct provider tag has run, reloads the document with the controls reopened. Removing a tag alone does not dispose of its JavaScript runtime.
+Opening Privacy settings stops the slot and, if a direct provider tag has run, reloads the document with the controls reopened. Removing a tag alone does not dispose of its JavaScript runtime.
 
 For a live request the bridge requires all of the following:
 
@@ -98,10 +102,19 @@ TCF errors, invalid CMP data, a failed tag and a 12-second loading timeout remai
 denied. Users may keep playing and retry the privacy controls. The legacy
 `?analytics=off` instruction remains a denial; `?analytics=on` only opens choices.
 
-Google's controlled messaging callback defers a late message while a game is
-running. The site's own settings dialog also waits until that game ends; optional
-measurement is already off during the wait. Returning valid permission can be
-read during a restored game without opening a consent overlay. Events observed
+Google's documented controlled messaging callback immediately calls
+`message.proceed(false)` for automatic messages, both during ordinary browsing
+and gameplay. `Manage Google privacy choices` in manually opened settings
+explicitly permits the native flow. This does not manufacture TCF or GPP consent.
+New European visitors keep optional measurement off unless they request and
+complete that native flow; returning valid permission is still evaluated.
+
+The site's controls live in normal document flow inside the footer, without a
+modal, backdrop, scroll lock, focus trap or automatic focus/scroll change. Only
+an explicit settings action or settings URL moves focus to them. CMP failure, delayed
+callbacks and another tab's withdrawal do not open new notices. Settings requested
+from a running game wait until it ends; optional measurement is already off during
+the wait. No automatic Google message resumes over the result. Events observed
 before consent or after withdrawal are not replayed.
 
 The fresh `/privacy` document loads neither CMP nor GA. Public links use a full
@@ -135,7 +148,7 @@ TC strings, purpose maps, storage values, identifiers and URL parameters are
 excluded. The diagnostic mode blocks GA and first-party counters even when a
 previous valid consent grants them, without replacing that stored choice.
 
-The native Google message remains allowed to render. The separate non-European
+Automatic Google messages remain suppressed. The separate non-European
 site choice is not opened automatically over the report; the normal Privacy
 settings action still works. The policy document never becomes a diagnostic
 page and retains its CMP/GA exclusion. Normal page/game behaviour and the
