@@ -1,6 +1,6 @@
-# Consent and optional measurement
+# Consent, optional measurement and advertising
 
-Stage 11 implementation, 8 November 2026. Advertising remains disabled. This
+Updated 30 November 2026. This
 document describes the application contract; account observations and release
 evidence belong in the private owner report.
 
@@ -15,8 +15,8 @@ games, results and security processing are separate.
 
 The standalone Google Privacy & messaging tag is the exact publisher tag supplied
 by the existing account. It initializes the certified Google CMP (CMP ID 300) and
-the TCF/GPP privacy interfaces. It is not the AdSense advertising SDK. No ad units,
-Auto ads calls, Offerwall, recovery message or error-protection script are added.
+the TCF/GPP privacy interfaces. The main application does not use AdSense ad units,
+Auto ads, Offerwall, a recovery message or an error-protection script.
 The CMP makes its own technical requests to present and remember privacy choices.
 
 The native CMP's ad-blocking detector can also attempt to load advertising scripts.
@@ -26,7 +26,7 @@ CDNs. It applies to both Cloudflare static-asset profiles and Worker error
 responses. This keeps an indirect provider request from loading an ad SDK. The
 existing inline theme/prerender scripts remain allowed; image, authentication,
 game and measurement connections are not changed by this script-only policy.
-Advertising activation needs an explicit review of this policy in its own stage.
+The separate Adsterra placements use the consent checks below. Their two exact direct loader URLs are now allowed by this script policy, but are not requested before advertising permission. Other advertising CDNs remain excluded.
 
 ## Permission decisions
 
@@ -44,15 +44,45 @@ choice expires after 180 days. Without readable storage, an explicit choice last
 for the current document only. A regional exemption alone never authorizes tags.
 
 Google's native US Do Not Sell or Share entry point is retained. The application
-does not use the Ad Manager-only `overrideDnsLink` option in AdSense. Advertising
-is off regardless of a user's advertising choice; GPP opt-outs cannot enable it.
-Global Privacy Control conservatively keeps all optional measurement off.
+does not use the Ad Manager-only `overrideDnsLink` option in AdSense. Global Privacy Control keeps optional measurement and advertising off.
 
 Google Consent Mode is initialized denied before vendor loading. Google Analytics
 uses basic loading: the tag is loaded only after the corresponding permission,
 with manual sanitized SPA page views, advertising consent denied, advertising
 redaction enabled and personalization/signals disabled. No pre-consent event queue
 or denied-state cookieless analytics pings are intentionally sent.
+
+## Adsterra advertising
+
+The Adsterra checkbox in Privacy settings starts unchecked. The first-party
+`hq_adsterra_consent_v1` record holds the decision, its date and the preference
+version for up to 180 days. Reading old analytics settings never grants
+advertising. The controls at `/privacy#advertising` also allow immediate
+withdrawal. The site observes changes in other tabs, GPC, CMP changes and expiry.
+Opening the privacy dialog stops the slot and, if a direct provider tag has run, reloads the document with the controls reopened. Removing a tag alone does not dispose of its JavaScript runtime.
+
+For a live request the bridge requires all of the following:
+
+- An explicit unexpired Adsterra opt-in, with GPC off.
+- A loaded Google CMP (ID 300), a settled TCF event and `gdprApplies === false`.
+- A loaded GPP CMP with a ready signal, no visible consent dialog (hidden, disabled or no display layer), and exactly
+  `applicableSections: [-1]`, the GPP no-applicable-section value.
+
+Where TCF or a GPP section applies, keep Adsterra off. The Google publisher
+measurement purposes and Consent Mode settings do not establish Adsterra vendor
+consent. No verified vendor registration, required purposes or supported
+mechanism for passing those signals to these tags was supplied. To extend
+delivery, obtain these details from Adsterra and confirm the vendor/purposes in
+the deployed CMP. A missing GPP API or callback never qualifies. The site does
+not create or edit a TC or GPP string.
+
+Preview illustrations make no advertising requests and show by default. An
+explicit refusal or GPC hides them. Direct loading initializes at most one advertising code per document. Leaving its route or losing permission removes the slot and reloads the document to dispose of provider code, including a pending loader. Router history state is retained. Revocation cannot recall requests already sent, provider unload processing, third-party cookies or previous processing. Use the provider's own tools and browser controls for
+data already received.
+
+- [Google Privacy & messaging callbacks and TCF/GPP APIs](https://developers.google.com/funding-choices/fc-api-docs)
+- [IAB GPP CMP API and applicableSections](https://github.com/InteractiveAdvertisingBureau/Global-Privacy-Platform/blob/main/Core/CMP%20API%20Specification.md)
+- [Adsterra privacy policy](https://adsterra.com/privacy-policy/)
 
 ## Withdrawal and failures
 

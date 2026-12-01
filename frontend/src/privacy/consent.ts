@@ -1,5 +1,9 @@
 /** Fail-closed bridge to Google Privacy & messaging. No consent is inferred from geography. */
 import { clearDeniedStorage } from "./optionalStorage";
+import { advertisingChoice, advertisingKey, hasGlobalPrivacyControl, noApplicableGppSection,
+  readAdvertisingChoice, rememberAdvertisingChoice, watchAdvertisingExpiry } from "./advertisingPermission";
+import type { AdvertisingChoice, GppApi } from "./advertisingPermission";
+
 type TcfData = {
   cmpId?: number; cmpStatus?: string; gdprApplies?: boolean; eventStatus?: string;
   publisher?: { consents?: Record<string, boolean> }; tcString?: string;
@@ -15,6 +19,7 @@ type GoogleFc = {
 declare global {
   interface Window {
     googlefc?: GoogleFc;
+    __gpp?: GppApi;
     __tcfapi?: (command: string, version: number, callback: (data: TcfData, success: boolean) => void) => void;
   }
 }
@@ -22,9 +27,10 @@ export type ConsentState = {
   status: "loading" | "ready" | "unavailable";
   region: "unknown" | "europe" | "other";
   measurement: boolean; analytics: boolean; epoch: number;
+  advertising: boolean; advertisingChoice: AdvertisingChoice;
   settings: boolean; deferred: boolean;
 };
-const initial: ConsentState = { status: "loading", region: "unknown", measurement: false, analytics: false, epoch: 0, settings: false, deferred: false };
+const initial: ConsentState = { status: "loading", region: "unknown", measurement: false, analytics: false, epoch: 0, advertising: false, advertisingChoice: "unset", settings: false, deferred: false };
 let state = initial;
 const listeners = new Set<() => void>();
 type Permission = Pick<ConsentState, "measurement" | "analytics">;
@@ -33,6 +39,7 @@ const preferenceKey = "hq_privacy_v1";
 const optOutKey = "hq_analytics_opt_out";
 const broadcastKey = "hq_privacy_reset";
 const lifetime = 180 * 24 * 60 * 60 * 1000;
+let adPreferencesStarted = false, gppSubscribed = false, gppCleared = false;
 let started = false, apiReady = false, modeReady = false, gameActive = false;
 let tc: TcfData | null = null, pendingMessage: Message | null = null;
 let timeout: number | undefined;
@@ -68,12 +75,17 @@ export function consentHostAllowed() {
 }
 function optedOut() {
   if (memoryOptOut) return true;
-  if ((navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true) return true;
+  if (hasGlobalPrivacyControl()) return true;
   try { return localStorage.getItem(optOutKey) === "1"; } catch { return false; }
 }
 function publish(patch: Partial<ConsentState>) {
   const next = { ...state, ...patch };
   if (optedOut() || !consentHostAllowed()) next.measurement = next.analytics = false;
+  next.advertisingChoice = advertisingChoice();
+  next.advertising = next.advertisingChoice === "accepted" && consentHostAllowed() && gppCleared &&
+    next.status === "ready" && next.region === "other" && !next.settings && !next.deferred &&
+    tc?.cmpId === 300 && tc.cmpStatus === "loaded" && tc.gdprApplies === false &&
+    ["tcloaded", "useractioncomplete"].includes(tc.eventStatus || "");
   const changed = state.measurement !== next.measurement || state.analytics !== next.analytics;
   if (changed) next.epoch++;
   // Synchronous: stop active transports before React effects or CMP updates run.
@@ -124,8 +136,48 @@ function evaluateChoice() {
   if (timeout) window.clearTimeout(timeout);
 }
 
+function refreshAdvertisingChoice() {
+  readAdvertisingChoice();
+  watchAdvertisingExpiry(() => publish({}));
+  publish({});
+}
+
+export function saveAdvertisingChoice(allowed: boolean) {
+  rememberAdvertisingChoice(allowed);
+  watchAdvertisingExpiry(() => publish({}));
+  publish({});
+}
+
+function observeAdvertisingSignals() {
+  if (gppSubscribed || !window.__gpp) return;
+  gppSubscribed = true;
+  try {
+    window.__gpp("addEventListener", (event, success) => {
+      gppCleared = success === true && noApplicableGppSection(event);
+      publish({});
+    });
+  } catch {
+    gppCleared = false;
+    publish({});
+  }
+}
+
 export function initializeConsent() {
-  if (!consentHostAllowed()) return;
+  if (!adPreferencesStarted) {
+    adPreferencesStarted = true;
+    refreshAdvertisingChoice();
+    window.addEventListener("storage", event => {
+      if (event.key === advertisingKey || event.key === null) refreshAdvertisingChoice();
+    });
+    window.addEventListener("pageshow", refreshAdvertisingChoice);
+  }
+  if (!consentHostAllowed()) {
+    if (!directivesApplied) {
+      directivesApplied = true;
+      if (new URLSearchParams(location.search).get("privacy") === "settings") publish({ settings: true });
+    }
+    return;
+  }
   const control = new URLSearchParams(location.search).get("analytics");
   // Preserve existing opt-outs. The old ?analytics=on URL can only open choices.
   if (!directivesApplied) {
@@ -144,6 +196,7 @@ export function initializeConsent() {
   };
   fc.callbackQueue.push({ CONSENT_API_READY: () => {
     apiReady = true;
+    observeAdvertisingSignals();
     if (!window.__tcfapi) { fail("tcf-api-missing"); return; }
     window.__tcfapi("addEventListener", 0, (data, success) => {
       if (!success || !data || data.cmpStatus === "error") { tc = null; fail("tcf-callback-error"); return; }
@@ -153,7 +206,7 @@ export function initializeConsent() {
     });
   } });
   fc.callbackQueue.push({ CONSENT_MODE_DATA_READY: () => { modeReady = true; evaluateChoice(); } });
-  fc.callbackQueue.push({ CONSENT_DATA_READY: evaluateChoice });
+  fc.callbackQueue.push({ CONSENT_DATA_READY: () => { observeAdvertisingSignals(); evaluateChoice(); } });
   // Consent/preference storage is necessary to remember a privacy decision.
   window.addEventListener("storage", event => {
     if ([broadcastKey, preferenceKey, optOutKey].includes(event.key || "") || event.key === null) {

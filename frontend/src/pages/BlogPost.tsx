@@ -7,6 +7,7 @@ import "../blog-article.css";
 import NotFound from "../components/NotFound";
 import { articleToQuiz } from "../analytics/attempts";
 import ExternalLink from "../blog/components/ExternalLink";
+import ArticleBody from "../components/ArticleBody";
 
 export default function BlogPostPage() {
   const { slug = "" } = useParams();
@@ -43,7 +44,7 @@ export default function BlogPostPage() {
         <details><summary>On this page</summary><ol>{post.contents.map(item => <li key={item.id}><a href={`#${item.id}`}>{item.label}</a></li>)}</ol></details>
       </nav>}
       <GalleryProvider key={post.slug}>
-        <div className="hq-article-prose">{post.content()}</div>
+        <ArticleBody>{post.content()}</ArticleBody>
       </GalleryProvider>
       {!!post.sources?.length && <section className="hq-article-sources" aria-labelledby="sources">
         <h2 id="sources" tabIndex={-1}>Sources</h2>

@@ -11,6 +11,8 @@ import Seo from "./Seo";
 import SiteIcon from "./SiteIcon";
 import "../result.css";
 import { formatQuizDuration } from "../utils/format";
+import { AdSlot } from "../ads/AdSlot";
+import { getAdMode } from "../ads/config";
 
 function ResultCard({ result }: { result: GameResult }) {
   const { user, session } = useAuth();
@@ -65,7 +67,7 @@ function ResultCard({ result }: { result: GameResult }) {
     result.saveStatus === "saved" ? "Synced with your account" : result.saveStatus === "memory" ?
       "Browser storage is unavailable. This result is available while this page is open." : "Saved on this device";
   const duration = formatQuizDuration(result.elapsedSecs);
-  return <>
+  return <div className="hq-result-layout" data-display-ad={getAdMode("display") !== "off"}>
     <Seo title="Your result | Hard Quiz" description={`You scored ${result.score} point${result.score === 1 ? "" : "s"} in ${duration}. Play again to beat your score.`} noindex />
     <section className={`hq-panel hq-result-card${completed ? " hq-result-victory" : ""}`} aria-labelledby="result-title">
       <header className="hq-result-heading">
@@ -102,7 +104,8 @@ function ResultCard({ result }: { result: GameResult }) {
         <button className="hq-inline-action" onClick={openLogin}>Log in</button>
       </aside>}
     </section>
-  </>;
+    <AdSlot placement="display" />
+  </div>;
 }
 
 export default function ResultScreen() {

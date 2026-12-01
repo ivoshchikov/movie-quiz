@@ -101,6 +101,49 @@ test('the isolated consent check has its own restrictive policy without changing
   if (production) assert.equal(response.headers.get('strict-transport-security'), 'max-age=63072000');
 });
 
+test('article and result responses allow only the supplied direct tags without embedding a provider', async () => {
+  for (const route of ['/result', '/play', '/blog/why-2-39-1-feels-more-cinematic']) {
+    const response = await get(route);
+    assert.equal(response.status, 200, route);
+    assert.equal(response.headers.get('content-security-policy'), contentSecurityPolicy, route);
+    assert.doesNotMatch(await response.text(), /<script[^>]+src=["'][^"']*bauval\.org/i, route);
+  }
+  assert.ok(contentSecurityPolicy.includes('https://bauval.org/22/765d9f8b9fbe57d4b01acd9ad1312507'));
+  assert.ok(contentSecurityPolicy.includes('https://bauval.org/21/118dc0c5f92c45c50e59ea6cd105a6d7'));
+  assert.doesNotMatch(contentSecurityPolicy, /unsafe-eval|https:\/\/bauval\.org(?:\s|$)/);
+  for (const placement of ['display', 'native']) {
+    const route = '/api/ads/frame/' + placement;
+    for (const response of [await get(route), await getWithHost(route, 'build-hard-quiz.example.workers.dev')]) {
+      assert.equal(response.status, 404);
+      assert.equal(response.headers.get('cache-control'), 'no-store');
+      assert.match(response.headers.get('x-robots-tag'), /noindex/);
+      assert.doesNotMatch(await response.text(), /bauval|hq-ad-activate|srcdoc/);
+    }
+    assert.equal((await get(route, { method: 'POST' })).status, 405);
+  }
+});
+
+// Check the canonical HTTPS origin as well: the retired helpers must not become
+// executable endpoints merely because production has the correct hostname.
+test('retired iframe helpers return 404 at the canonical HTTPS origin', async () => {
+  const { buildSync } = require('esbuild');
+  const compiled = { exports: {} };
+  const script = buildSync({ entryPoints: ['worker/index.ts'], bundle: true,
+    platform: 'browser', format: 'cjs', write: false }).outputFiles[0].text;
+  new Function('module', 'exports', script)(compiled, compiled.exports);
+  const env = { DEPLOYMENT_PROFILE: profile, ASSETS: { fetch: () => new Response('Page not found', { status: 404 }) } };
+  for (const placement of ['display', 'native']) {
+    const url = 'https://hard-quiz.com/api/ads/frame/' + placement;
+    for (const method of ['GET', 'HEAD']) {
+      const response = await compiled.exports.default.fetch(new Request(url, { method }), env);
+      assert.equal(response.status, 404);
+      assert.equal(response.headers.get('content-security-policy'), contentSecurityPolicy);
+      assert.equal(response.headers.get('cache-control'), 'no-store');
+      assert.doesNotMatch(await response.text(), /bauval|srcdoc|hq-ad-activate/);
+    }
+  }
+});
+
 test('all legacy HTML URLs redirect permanently and retain query parameters', async () => {
   const files = fs.readdirSync(directory, { recursive: true }).filter(file => file.endsWith('.html') && !['404.html', 'blog/_not-found.html'].includes(file));
   for (const file of files) {

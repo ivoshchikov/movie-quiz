@@ -1,3 +1,11 @@
+## Limited Adsterra production rollout — 1 December 2026
+
+The owner requested release while the provider Data Protection reply is pending. Enable both existing production build settings, retaining the current separate Adsterra opt-in, settled non-European CMP decision, explicit GPP no-applicable-section signal and GPC exclusion. Do not relax unknown/European/applicable GPP restrictions or promise a country list. This supersedes the earlier requirement to wait for the email before any rollout; the reply is still needed for extending regional handling. Source defaults stay off. Actual merge, published revision and verification belong in PR #99. See [Adsterra release details](ADSTERRA.md).
+
+## Adsterra review candidate — 30 November 2026
+
+One Display 300 × 250 placement is beside the Classic result from 960 px and below its card on smaller screens. One Native placement follows the second article paragraph. Both default to off on production; preview uses local samples. Publisher support prohibited a publisher iframe wrapper. The candidate now loads the exact tags directly, initializes at most one code per document, and uses a fresh document after navigation or loss of permission while retaining router state. Old advertising helper endpoints were removed. The site CSP allows only the two exact loader URLs. European and applicable GPP delivery remain off pending the provider consent flow. No production release, real creative fill, counted impression or legal compliance has been established. See [Adsterra placements and release checks](ADSTERRA.md).
+
 ## Original blog editorial approach — 21 November 2026
 
 The owner made an original approach to selection and writing the first editorial priority. The Hard Quiz house voice notices a supported film detail, explains its consequence and helps the reader choose between actual alternatives. Each article needs its own organising question; a genre keyword or a target count is insufficient. The voice is an observant enthusiast with a clear position and occasional dry humour, with no fictional critic, personal-screening claim or invented biography.

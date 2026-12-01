@@ -47,6 +47,9 @@ jobs:
       - name: Check isolated paused AdSense diagnostic
         run: npm run test:privacy-sdk-check
 
+      - name: Check direct Adsterra loading with local provider fixtures
+        run: npm run test:ad-loader
+
       - name: Check Cloudflare HTTP routing and legacy social cards
         run: npm run test:cloudflare
 
@@ -79,6 +82,12 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
         run: npm run test:e2e
+
+      - name: Check direct advertising navigation with isolated provider responses
+        env:
+          VITE_ADSTERRA_DISPLAY_MODE: live
+          VITE_ADSTERRA_NATIVE_MODE: live
+        run: npx playwright test tests/adsterra-direct-navigation.spec.ts --workers=1
 
       - name: Upload HTML report
         if: failure()
