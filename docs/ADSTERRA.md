@@ -1,8 +1,10 @@
 # Adsterra placements
 
-## Release status — 30 November 2026
+## Limited production rollout — 1 December 2026
 
-This is an unmerged review candidate. Production has not been updated and both formats still default to **off** there. Do not enable live delivery before completing the provider, account, consent and release checks below.
+The owner requested real advertising on production while the Data Protection reply is pending. Release the existing direct-loading candidate with the two production **build** settings set to `live`, preserving every existing consent and regional gate. This is a limited rollout, not approval of unverified vendor consent handling in all regions. The source defaults remain off, and each placement remains independently switchable. Actual merge, build, deployment revision and observations are recorded in PR #99.
+
+The owner has sent the question to legal@adsterra.com. The reply remains necessary before extending delivery to European TCF or applicable GPP traffic. No country-wide eligibility promise is made: the current bridge checks the CMP/GPP decisions, the separate provider opt-in and GPC. Unknown or absent signals continue to keep requests off.
 
 Publisher support, in the reply supplied by the owner on 30 November, explicitly prohibited wrapping its advertising code in a publisher iframe. The earlier sandbox implementation has been removed. Its former `/api/ads/frame/display` and `/api/ads/frame/native` URLs return 404, including on the canonical production origin. No exception to that instruction is assumed.
 
@@ -33,19 +35,19 @@ On 30 November both exact supplied loader URLs returned JavaScript in a non-exec
 
 No creative inventory or impression endpoint was allowed through in this inspection. No ad was clicked. Successful fixture execution is not a claim of delivery, credited impressions, account approval or legal compliance. Do not commit downloaded vendor scripts, generated visitor identifiers or full tracking request URLs.
 
-## Consent and account checks before live release
+## Consent restrictions and release checks
 
 Advertising still requires its own unchecked, versioned provider preference, settled non-European Google CMP state, a ready GPP no-applicable-section signal and no Global Privacy Control opt-out. Old analytics preferences do not grant advertising. Unknown signals, European TCF applicability and applicable GPP sections keep delivery off. See [consent management](CONSENT_MANAGEMENT.md).
 
 1. In **Adsterra → Websites → hard-quiz.com**, confirm the two existing placements are active. Do not create duplicate codes to hide one with CSS. Request the provider's responsive Native settings if the desired three desktop columns and one mobile column need account-side configuration.
-2. Obtain the supported consent flow for these exact tags. Support directed this question to **legal@adsterra.com**. Ask how consent and withdrawal are communicated, the relevant entities and partners, and vendor IDs only where applicable. A Google analytics choice is not evidence of Adsterra consent. Keep affected regions off until this is resolved.
+2. Before extending the limited rollout to additional regional flows, obtain the supported consent mechanism for these exact tags. Support directed this question to **legal@adsterra.com**. Ask how consent and withdrawal are communicated, the relevant entities and partners, and vendor IDs only where applicable. A Google analytics choice is not evidence of Adsterra consent. Keep affected regions off until this is resolved.
 3. Validate real downstream delivery in an authorized controlled check, including script CSP failures and supported interactions. The observed top-level fixture alone does not establish creative compatibility. Do not click the owner's advertisements or manufacture repeated views.
 4. Keep the existing Google line in `/ads.txt`. Adsterra's publisher help does not require its own entry; add one only if the account or support supplies exact seller data.
-5. After the owner separately authorizes release of the completed candidate, merge and publish through Cloudflare, verify the live revision and HTTP headers, then check organic delivery against the placement reports.
+5. The 1 December instruction authorizes this limited production release. Merge through the existing main/Cloudflare process, verify the source revision, exact loader CSP entries and consent-denied behavior on the published site, then use organic placement reports to verify actual fill and credited impressions. Do not equate an enabled build setting with a counted impression.
 
 ### Draft question for Adsterra Data Protection
 
-Recipient: legal@adsterra.com. This is a draft; no email has been sent.
+Recipient: legal@adsterra.com. The owner confirmed sending the question; the text below is retained as a reference.
 
 > Subject: Consent integration for Adsterra banners on hard-quiz.com
 >

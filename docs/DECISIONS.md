@@ -1,3 +1,7 @@
+## Limited Adsterra production rollout — 1 December 2026
+
+The owner requested release while the provider Data Protection reply is pending. Enable both existing production build settings, retaining the current separate Adsterra opt-in, settled non-European CMP decision, explicit GPP no-applicable-section signal and GPC exclusion. Do not relax unknown/European/applicable GPP restrictions or promise a country list. This supersedes the earlier requirement to wait for the email before any rollout; the reply is still needed for extending regional handling. Source defaults stay off. Actual merge, published revision and verification belong in PR #99. See [Adsterra release details](ADSTERRA.md).
+
 ## ADS-06 — Prepare direct opt-in Adsterra placements
 
 30 November 2026. Prepare one Display 300 × 250 beside Classic results from 960 px and below on smaller screens, and one Native after the second article paragraph. The provider reply supplied by the owner prohibits wrapping ad code in a publisher iframe, superseding the earlier sandbox candidate. Use the exact supplied tags directly, one initialization per document, and fresh documents for subsequent navigation/disposal while retaining router state. Keep independent build settings, separate advertising permission, unresolved regional delivery off and production disabled by default. Consent questions were referred to legal@adsterra.com; no message has been sent. Owner approval and completed provider/release verification are still required for production activation. See [Adsterra placements](ADSTERRA.md).
