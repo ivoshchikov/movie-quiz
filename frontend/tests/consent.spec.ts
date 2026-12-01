@@ -12,6 +12,7 @@ async function fixture(page: Page, options: Parameters<typeof mockConsent>[1] = 
   return sent;
 }
 async function emit(page: Page, consent: Record<string, boolean>, mode = 1, patch: Record<string, unknown> = {}) {
+  await page.waitForFunction(() => "__consentFixture" in window);
   await page.evaluate(({ consent, mode, patch }) => {
     (window as unknown as { __consentFixture: { emit: (patch: unknown, mode: number) => void } }).__consentFixture.emit({
       eventStatus: "useractioncomplete", publisher: { consents: consent }, ...patch,
@@ -283,6 +284,7 @@ for (const region of ["europe", "other"] as const) test(`reading stays unobstruc
   await expect(page.locator(".hq-article-prose")).toBeVisible();
   await page.locator(".hq-article-prose").click();
   const before = await page.evaluate(() => ({ top: scrollY, focused: document.activeElement?.tagName }));
+  await page.waitForFunction(() => "__consentFixture" in window);
   await page.evaluate(() => (window as unknown as { __consentFixture: { message: () => void } }).__consentFixture.message());
   await expect(page.getByRole("dialog")).toHaveCount(0);
   expect(await page.evaluate(() => ({ top: scrollY, focused: document.activeElement?.tagName }))).toEqual(before);
@@ -305,11 +307,13 @@ test("a refusal during CMP loading is remembered when a late regional decision a
   await page.goto("/");
   await page.getByRole("button", { name: "Privacy settings", exact: true }).click();
   await choices(page).getByRole("button", { name: "Reject all", exact: true }).click();
+  await page.waitForFunction(() => "__consentFixture" in window);
   await page.evaluate(() => (window as unknown as { __consentFixture: { start: () => void } }).__consentFixture.start());
   await expect(choices(page)).toHaveCount(0);
   expect(sent).toEqual([]);
   expect(await gaScripts(page).count()).toBe(0);
   await page.reload();
+  await page.waitForFunction(() => "__consentFixture" in window);
   await page.evaluate(() => (window as unknown as { __consentFixture: { start: () => void } }).__consentFixture.start());
   await expect(choices(page)).toHaveCount(0);
   expect(sent).toEqual([]);
@@ -318,7 +322,10 @@ test("a refusal during CMP loading is remembered when a late regional decision a
 test("native Google messaging is allowed only for a requested review", async ({ page }) => {
   await fixture(page);
   await page.goto("/");
-  const message = () => page.evaluate(() => (window as unknown as { __consentFixture: { message: () => void } }).__consentFixture.message());
+  const message = async () => {
+    await page.waitForFunction(() => "__consentFixture" in window);
+    await page.evaluate(() => (window as unknown as { __consentFixture: { message: () => void } }).__consentFixture.message());
+  };
   await expect(page.getByRole("button", { name: "Play Movies", exact: true })).toBeEnabled();
   await message();
   await page.getByRole("button", { name: "Privacy settings", exact: true }).click();

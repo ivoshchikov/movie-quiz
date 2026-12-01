@@ -75,7 +75,8 @@ test("QA opt-out survives navigation and reload and can be explicitly cleared", 
   expect((await commands(page)).filter(args => args[0] !== "consent")).toEqual([]);
   expect(await page.locator('script[src*="googletagmanager"]').count()).toBe(0);
   await page.goto("/?analytics=on");
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.getByRole("region", { name: "Privacy choices", exact: true })).toBeInViewport();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   expect(await events(page, "page_view")).toHaveLength(0);
   await page.getByRole("button", { name: "Manage Google privacy choices" }).click();
   await page.evaluate(() => (window as unknown as { __consentFixture: { emit: (patch: unknown, mode: number) => void } }).__consentFixture.emit({ eventStatus: "useractioncomplete", publisher: { consents: {1:true,8:true,9:true} } },1));
