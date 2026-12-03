@@ -1,0 +1,14 @@
+{
+  "/blog-assets/alternative-christmas-movies.webp": {
+    "basis": "original_code_artwork",
+    "article": "alternative-christmas-movies",
+    "sourceCode": "docs/blog/artwork/alternative-christmas-movies.py",
+    "sha256": "33005735616dc74fd83bc1b5bb1e687db6d6563dca22419fdc979a6e6c3cf1d3"
+  },
+  "/blog-assets/alternative-christmas-movies-640.webp": {
+    "basis": "original_code_artwork",
+    "article": "alternative-christmas-movies",
+    "sourceCode": "docs/blog/artwork/alternative-christmas-movies.py",
+    "sha256": "305032b025c9e5841e87a4fce68c0068bf7d0bd364bf24adaad7ec3146d38b2b"
+  }
+}

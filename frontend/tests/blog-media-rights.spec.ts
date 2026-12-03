@@ -5,6 +5,7 @@ import { mockQuizApi } from "./fixtures";
 const ledger = JSON.parse(readFileSync("../docs/blog/image-rights-ledger.json", "utf8")) as { retiredPublicFiles: string[] };
 const retired = new Set(ledger.retiredPublicFiles);
 const articles: Record<string, number> = {
+  "alternative-christmas-movies": 0,
   "sci-fi-mystery-movies": 10, "best-sci-fi-movies-2026": 7,
   "completed-miniseries-to-watch": 0, "movies-like-knives-out": 7,
   "november-2026-movie-releases": 0, "is-whalefall-based-on-a-book": 0,
@@ -16,6 +17,7 @@ const articles: Record<string, number> = {
 };
 
 const lastDates: Record<string, string> = {
+  "alternative-christmas-movies": "2026-12-03",
   "december-2026-movie-releases": "2026-11-29",
   "avengers-doomsday-what-to-watch-first": "2026-11-29",
   "dune-part-three-what-to-watch-first": "2026-11-25",
