@@ -1,3 +1,7 @@
+## Cloudflare aggregate measurements authorized — 5 December 2026
+
+After seeing that Hard Quiz had no browser RUM data, the owner requested setup of Cloudflare Web Analytics. Configure the free aggregate product for the production domain, including European traffic, and retain its default SPA support. Keep the existing GA4 and first-party counter consent gates and Adsterra restrictions. Do not treat this as authorization to grant those permissions automatically or to add a blocking consent overlay. Source changes and live verification remain separate release steps; the implementation PR records the checks.
+
 ## One-click privacy choices without content interruptions — 1 December 2026
 
 The owner requires no more than one action to accept consent, with no additional notices obstructing content. Replace the automatic site modal with a compact choice in the normal footer flow. `Accept all` explicitly records permission for the named audience counters, Google Analytics and Adsterra in one action; `Reject all` declines them in one action. Independent, initially unchecked purposes remain available under optional `Customize`. Existing analytics records never imply Adsterra permission. Saved choices are not requested again until they expire or the visitor explicitly reopens settings.

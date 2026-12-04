@@ -37,13 +37,13 @@ test('footer links, back navigation and contents anchors keep the right page and
   await expect(page.getByRole('heading',{name:'About Hard Quiz',exact:true})).toBeVisible();
 });
 
-test('the privacy page stays unmeasured and its settings link opens choices without granting',async({page})=>{
+test('the privacy page keeps consent-based measurement off and its settings link opens choices without granting',async({page})=>{
   await mockHumanBrowser(page); await mockQuizApi(page);
   let optional=0;
   await page.route('**/rest/v1/rpc/site_visit_heartbeat',route=>{optional++;return route.fulfill({status:204});});
   await page.route('**/rest/v1/rpc/site_record_page_view',route=>{optional++;return route.fulfill({status:204});});
   await page.goto('/privacy');
-  await expect(page.locator('.hq-info-choice [role="status"]').first()).toContainText('Analytics is off on this policy page');
+  await expect(page.locator('.hq-info-choice [role="status"]').first()).toContainText('Google Analytics and our optional counters are off on this policy page');
   expect(optional).toBe(0);
   await page.getByRole('button',{name:'Turn off analytics',exact:true}).click();
   expect(await page.evaluate(()=>localStorage.getItem('hq_analytics_opt_out'))).toBe('1');
