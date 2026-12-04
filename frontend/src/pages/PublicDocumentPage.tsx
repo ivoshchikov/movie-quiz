@@ -20,8 +20,8 @@ function ProjectContact({ subject = "Hard Quiz enquiry" }: { subject?: string })
 function AnalyticsChoices() {
   const consent = useSyncExternalStore(subscribeConsent, getConsent, getServerConsent);
   return <div className="hq-info-choice" aria-label="Analytics choices">
-    <p>Optional analytics is off until you give permission. These controls cover Google Analytics and our separate visitor and page-view counters. Declining does not prevent you from playing.</p>
-    <p className="hq-info-choice-state" role="status">Analytics is off on this policy page.</p>
+    <p>Optional analytics is off until you give permission. These controls cover Google Analytics and our separate visitor and page-view counters. The aggregate Cloudflare measurements described below are separate and do not use analytics cookies or persistent visitor identifiers. Declining does not prevent you from playing.</p>
+    <p className="hq-info-choice-state" role="status">Google Analytics and our optional counters are off on this policy page.</p>
     <div className="hq-info-actions">
       <button className="hq-secondary" onClick={withdrawAnalytics}>Turn off analytics</button>
       <a className="hq-text-action" href="/?privacy=settings">Privacy settings</a>
@@ -89,6 +89,11 @@ function privacySections(): Section[] {
       </table></div>
       <p>Blocking or clearing storage can sign you out, remove local results or preferences, and reset saved choices. It does not automatically erase records already stored on our servers.</p>
     </> },
+    { id: "cloudflare-web-analytics", title: "Aggregate Cloudflare measurements", content: <>
+      <p>We use Cloudflare Web Analytics to understand overall page use and performance, including page loads, visits, referring websites, approximate country, browser or device type, and loading speed. These measurements operate separately from Google Analytics and our consent-based visitor and page-view counters.</p>
+      <p>Cloudflare Web Analytics does not use cookies, local storage or browser fingerprinting to identify visitors, and does not track individuals across visits or websites. It does not record URL query strings. The reports describe aggregate activity rather than an exact count of identifiable people; browser blocking and automated traffic can affect them.</p>
+      <p>This measurement can run before a Google Analytics choice, including on this policy page. It does not grant permission for Google Analytics or advertising. See <a href="https://developers.cloudflare.com/web-analytics/" target="_blank" rel="noopener noreferrer">Cloudflare Web Analytics</a> and <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare's Privacy Policy</a> for more information.</p>
+    </> },
     { id: "analytics-choices", title: "Your analytics choices", content: <>
       <AnalyticsChoices />
       <p>In the EEA, UK and Switzerland, Google Privacy &amp; messaging manages the applicable purposes and vendor choices through the IAB Transparency and Consent Framework. Its consent window does not open automatically. You can request it through Privacy settings; without valid permission, optional measurement remains off. Our own counters require consent to device storage and content measurement; Google Analytics also requires audience analysis and Google's explicit analytics consent signal. These measurement choices do not grant advertising permission.</p>
@@ -99,7 +104,7 @@ function privacySections(): Section[] {
     </> },
     { id: "service-providers", title: "Service providers and disclosures", content: <>
       <ul>
-        <li><strong>Cloudflare:</strong> website delivery, caching, network protection and operational diagnostics. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare's Privacy Policy</a>.</li>
+        <li><strong>Cloudflare:</strong> website delivery, caching, network protection, operational diagnostics and the aggregate Web Analytics measurements described above. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare's Privacy Policy</a>.</li>
         <li><strong>Supabase:</strong> account authentication, database, images and backend game services. Our application database is hosted in the European Union. See <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Supabase's privacy information</a>.</li>
         <li><strong>Google:</strong> Google sign-in when you choose it, Privacy &amp; messaging for consent records and regional privacy choices, and Google Analytics after the relevant permission. The consent service receives technical requests needed to present and remember choices; those are separate from optional analytics. See <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.</li>
         <li><strong>Email services:</strong> delivery and handling of requested sign-in links and messages you send to the site operator.</li>
