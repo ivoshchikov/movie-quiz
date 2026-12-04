@@ -1,3 +1,9 @@
+## Cloudflare Web Analytics — 5 December 2026
+
+The owner requested configuring browser Web Analytics after reviewing edge HTTP statistics. Use Cloudflare's zone-level automatic injection for hard-quiz.com, with worldwide coverage (lite=false), rather than inserting a second beacon into React. The beacon has built-in SPA navigation measurement. Permit only its script origin, https://static.cloudflareinsights.com, in the existing script-src-elem policy; automatic collection uses /cdn-cgi/rum on the site's origin.
+
+The privacy page distinguishes this cookie-free aggregate measurement from GA4 and the existing permission-based first-party counters. No GA4 consent grants, advertising permissions, identifiers or overlay flows change. Web Analytics visits and page views are not exact unique-human counts, and old edge traffic is not backfilled into browser reports. Runtime activation, deployed revision and receipt checks must be verified separately from these source changes.
+
 ## One-click privacy choices without content interruptions — 1 December 2026
 
 The owner requires no more than one action to accept consent, with no additional notices obstructing content. Replace the automatic site modal with a compact choice in the normal footer flow. `Accept all` explicitly records permission for the named audience counters, Google Analytics and Adsterra in one action; `Reject all` declines them in one action. Independent, initially unchecked purposes remain available under optional `Customize`. Existing analytics records never imply Adsterra permission. Saved choices are not requested again until they expire or the visitor explicitly reopens settings.
