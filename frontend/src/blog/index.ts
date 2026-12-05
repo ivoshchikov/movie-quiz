@@ -3,6 +3,7 @@ import type { BlogPost } from "./types";
 import { estimateReadingMinutes } from "./reading";
 
 // Посты
+import christmasCarolVersions from "./entries/a-christmas-carol-movie-versions";
 import alternativeChristmasMovies from "./entries/alternative-christmas-movies";
 import avengersViewingGuide from "./entries/avengers-doomsday-what-to-watch-first";
 import mysteryMiniseries from "./entries/mystery-miniseries-complete-story";
@@ -23,6 +24,7 @@ import why239              from "./entries/why-2-39-feels-more-cinematic";
 
 export const posts: BlogPost[] = [
   // Самый свежий — сверху (в любом случае список на /blog сортируется по дате)
+  christmasCarolVersions,
   alternativeChristmasMovies,
   avengersViewingGuide,
   mysteryMiniseries,

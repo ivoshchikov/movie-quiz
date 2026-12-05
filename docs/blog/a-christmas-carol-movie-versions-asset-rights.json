@@ -1,0 +1,14 @@
+{
+  "/blog-assets/a-christmas-carol-movie-versions.webp": {
+    "basis": "original_code_artwork",
+    "article": "a-christmas-carol-movie-versions",
+    "sourceCode": "docs/blog/artwork/a-christmas-carol-movie-versions.py",
+    "sha256": "1434a664ee6287b037c7c0a9d4a256bf09f73737972e616bd4c78bbf9060a526"
+  },
+  "/blog-assets/a-christmas-carol-movie-versions-640.webp": {
+    "basis": "original_code_artwork",
+    "article": "a-christmas-carol-movie-versions",
+    "sourceCode": "docs/blog/artwork/a-christmas-carol-movie-versions.py",
+    "sha256": "266a84788a232508d0d657df46d7452c15b133d2230991446d5d827d2778cd16"
+  }
+}
