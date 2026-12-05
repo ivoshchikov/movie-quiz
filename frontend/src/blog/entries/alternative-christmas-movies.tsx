@@ -80,6 +80,7 @@ const post: BlogPost = {
 
     <h2 id="viewing" tabIndex={-1}>U.S. viewing notes</h2>
     <p>We checked the public U.S. listings on <time dateTime="2026-12-03">December 3, 2026</time>. <em>The Holdovers</em> uses Universal's runtime. The other times come from the Apple TV listings for <ExternalLink href={tokyo}><em>Tokyo Godfathers</em></ExternalLink>, <ExternalLink href={carol}><em>Carol</em></ExternalLink>, <ExternalLink href={tangerine}><em>Tangerine</em></ExternalLink> and <ExternalLink href={batman}><em>Batman Returns</em></ExternalLink>. Check the offer and audio options in your region before paying. We used public catalog pages and did not test playback. This source-based guide was prepared with AI assistance.</p>
+    <p>If the room has already agreed on Dickens, use our <Link to="/blog/a-christmas-carol-movie-versions">comparison of six versions of <em>A Christmas Carol</em></Link>.</p>
     <p>If the group would rather spend the evening guessing who did it, compare our <Link to="/blog/movies-like-knives-out">ensemble mysteries and comic whodunits</Link>.</p>
   </>,
 };
