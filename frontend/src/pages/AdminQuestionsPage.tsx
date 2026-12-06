@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Dialog, DialogPanel, DialogTitle } from "@headlessui/react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useAuth } from "../AuthContext";
 import { countQuestions, getCategories, getDifficulties } from "../api";
@@ -10,10 +9,8 @@ import Seo from "../components/Seo";
 import AdminAccess from "../admin/AdminAccess";
 import AdminSelect from "../admin/AdminSelect";
 import AdminImage from "../admin/AdminImage";
-import ImageCredit from "../components/ImageCredit";
-import QuestionEditor from "../admin/QuestionEditor";
-import QuestionMetrics from "../admin/QuestionMetrics";
-import { loadBank, loadQuestion } from "../admin/questionsApi";
+import QuestionDialog from "../admin/QuestionDialog";
+import { loadBank } from "../admin/questionsApi";
 import type { BankFilters } from "../admin/questionsApi";
 import "../admin-daily.css";
 import "../admin-questions.css";
@@ -57,10 +54,6 @@ function QuestionBank({ owner }: { owner: string }) {
   );
   const questionId = number(params.get("question"));
   const opened = useRef(false);
-  const closeGuard = useRef<(() => boolean) | null>(null);
-  const registerGuard = useCallback((check: (() => boolean) | null) => {
-    closeGuard.current = check;
-  }, []);
   const [notice, setNotice] = useState("");
   useEffect(() => setSearch(q), [q]);
   useEffect(() => {
@@ -128,7 +121,6 @@ function QuestionBank({ owner }: { owner: string }) {
     });
   };
   const close = () => {
-    if (closeGuard.current && !closeGuard.current()) return;
     if (opened.current) {
       opened.current = false;
       navigate(-1);
@@ -406,222 +398,27 @@ function QuestionBank({ owner }: { owner: string }) {
           </ul>
         </details>
       )}
-      <Dialog open={!!questionId} onClose={close} className="hq-bank-dialog">
-        <div className="hq-admin-backdrop" />
-        <div className="hq-bank-dialog-position">
-          <DialogPanel className="hq-bank-dialog-panel">
-            <div className="hq-bank-heading">
-              <DialogTitle>Question #{questionId}</DialogTitle>
-              <button className="hq-secondary" onClick={close}>
-                Close
-              </button>
-            </div>
-            {questionId && (
-              <QuestionDetail
-                key={`${owner}:${questionId}`}
-                owner={owner}
-                id={questionId}
-                category={category}
-                difficulty={difficulty}
-                levels={levels}
-                reloadLevels={catalog.retry}
-                guard={registerGuard}
-                changed={(deleted) => {
-                  bank.retry();
-                  classicPools.retry();
-                  setNotice(
-                    deleted
-                      ? `Question #${questionId} deleted from the bank.`
-                      : `Question #${questionId} changes saved.`,
-                  );
-                  if (deleted) {
-                    closeGuard.current = null;
-                    close();
-                  }
-                }}
-              />
-            )}
-          </DialogPanel>
-        </div>
-      </Dialog>
-    </section>
-  );
-}
-function QuestionDetail({
-  owner,
-  id,
-  category,
-  difficulty,
-  levels,
-  reloadLevels,
-  changed,
-  guard,
-}: {
-  owner: string;
-  id: number;
-  category: (id: number | null) => string;
-  difficulty: (id: number) => string;
-  levels: { id: number; name: string }[];
-  reloadLevels: () => void;
-  changed: (deleted: boolean) => void;
-  guard: (check: (() => boolean) | null) => void;
-}) {
-  const load = useCallback(
-    (signal: AbortSignal) => loadQuestion(id, signal),
-    [id],
-  );
-  const read = useReadRequest(`${owner}:${id}`, load);
-  const [zoom, setZoom] = useState(false);
-  const [editing, setEditing] = useState(false);
-  const [copy, setCopy] = useState("");
-  const row = read.value;
-  const copyValue = async (value: string, label: string) => {
-    try {
-      await navigator.clipboard.writeText(value);
-      setCopy(`${label} copied.`);
-    } catch {
-      setCopy(
-        `Copy unavailable. Select and copy the ${label.toLowerCase()} below.`,
-      );
-    }
-  };
-  if (read.error)
-    return (
-      <div className="hq-bank-state" role="alert">
-        This question could not load.{" "}
-        <button className="hq-secondary" onClick={read.retry}>
-          Try again
-        </button>
-      </div>
-    );
-  if (read.loading) return <p role="status">Loading question…</p>;
-  if (!row) return <p>This question is unavailable.</p>;
-  const original = getPublicUrl(row.image_url);
-  const safeOriginal = /^https?:\/\//i.test(original);
-  return (
-    <>
-      <div className={`hq-bank-full-image${zoom ? " is-zoomed" : ""}`}>
-        <AdminImage
-          key={original}
-          src={original}
-          alt={`Full image for question ${id}`}
-          preview
-        />
-      </div>
-      {row.content_metadata && <details className="hq-image-credits"><summary>Image sources and attribution</summary><ImageCredit metadata={row.content_metadata} /></details>}
-      <div className="hq-bank-detail-actions">
-        <button className="hq-secondary" onClick={() => setZoom((v) => !v)}>
-          {zoom ? "Fit image" : "Zoom image"}
-        </button>
-        {safeOriginal && (
-          <a
-            className="hq-secondary"
-            href={original}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Open original
-          </a>
-        )}
-      </div>
-      {row.needs_review && (
-        <p className="hq-bank-warning" role="status">
-          Needs review: the stored answers are inconsistent. This question is
-          shown for inspection.
-        </p>
-      )}
-      {row.invalid_options && (
-        <p className="hq-bank-warning">
-          Stored options: <code>{row.invalid_options}</code>
-        </p>
-      )}
-      <ol className="hq-bank-answers" aria-label="Answer options">
-        {row.options_json.map((option, index) => {
-          const answer =
-            typeof option === "string" ? option : JSON.stringify(option);
-          const correct =
-            typeof option === "string" &&
-            option.trim() === row.correct_answer.trim();
-          return (
-            <li key={index} className={correct ? "is-correct" : ""}>
-              <span>{String.fromCharCode(65 + index)}</span>
-              <p>{answer}</p>
-              {correct && <strong>Correct answer</strong>}
-            </li>
-          );
-        })}
-      </ol>
-      <dl className="hq-bank-details">
-        <div>
-          <dt>Correct answer</dt>
-          <dd>{row.correct_answer}</dd>
-        </div>
-        <div>
-          <dt>Category</dt>
-          <dd>{category(row.category_id)}</dd>
-        </div>
-        <div>
-          <dt>Difficulty tag</dt>
-          <dd>{difficulty(row.difficulty_level_id)}</dd>
-        </div>
-        <div>
-          <dt>ID</dt>
-          <dd>
-            <code>{row.id}</code>
-            <button
-              className="hq-inline-action"
-              onClick={() => void copyValue(String(row.id), "ID")}
-            >
-              Copy ID
-            </button>
-          </dd>
-        </div>
-        <div>
-          <dt>Image path</dt>
-          <dd>
-            <code>{row.image_url}</code>
-            <button
-              className="hq-inline-action"
-              onClick={() => void copyValue(row.image_url, "Image path")}
-            >
-              Copy image path
-            </button>
-          </dd>
-        </div>
-        <div>
-          <dt>Image size</dt>
-          <dd>{row.image_bytes == null ? "Unavailable" : row.image_bytes < 1024
-            ? `${row.image_bytes.toLocaleString("en-US")} bytes`
-            : `${(row.image_bytes / (row.image_bytes >= 1048576 ? 1048576 : 1024)).toLocaleString("en-US", { maximumFractionDigits: 1 })} ${row.image_bytes >= 1048576 ? "MiB" : "KiB"} (${row.image_bytes.toLocaleString("en-US")} bytes)`}</dd>
-        </div>
-      </dl>
-      <p role="status">{copy}</p>
-      <QuestionMetrics key={`metrics:${id}:${row.admin_revision}`} owner={owner} id={id} />
-      {editing ? (
-        <QuestionEditor
-          key={`editor:${row.id}:${row.admin_revision}`}
-          row={row}
+      {!!questionId && (
+        <QuestionDialog
+          key={questionId}
+          owner={owner}
+          id={questionId}
+          category={category}
+          difficulty={difficulty}
           levels={levels}
-          reloadLevels={reloadLevels}
-          guard={guard}
-          cancel={() => setEditing(false)}
-          reload={() => {
-            setEditing(false);
-            read.retry();
-          }}
-          done={(deleted) => {
-            setEditing(false);
-            read.retry();
-            changed(deleted);
+          reloadLevels={catalog.retry}
+          onClose={close}
+          onChanged={(deleted) => {
+            bank.retry();
+            classicPools.retry();
+            setNotice(
+              deleted
+                ? `Question #${questionId} deleted from the bank.`
+                : `Question #${questionId} changes saved.`,
+            );
           }}
         />
-      ) : (
-        <div className="hq-bank-detail-actions">
-          <button className="hq-primary" onClick={() => setEditing(true)}>
-            Edit or delete question
-          </button>
-        </div>
       )}
-    </>
+    </section>
   );
 }
