@@ -14,7 +14,7 @@
 .hq-stat-question > div:last-child { min-width: 0; }
 .hq-stat-question .hq-admin-image { width: 88px; height: 60px; flex-shrink: 0; }
 .hq-stat-question .hq-admin-image img { width: 100%; height: 100%; object-fit: contain; }
-.hq-stat-answer { display: flex; align-items: center; min-height: 44px; color: var(--hq-text); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.hq-stat-answer { display: block; min-height: 44px; max-width: 100%; padding: 0; color: var(--hq-text); text-align: left; text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; cursor: pointer; }
 .hq-stat-meta { display: block; color: var(--hq-muted); font-size: .8rem; overflow-wrap: anywhere; }
 .hq-stat-mobile-label { display: none; }
 .hq-stat-methods { margin: 1rem 0; color: var(--hq-muted); font-size: .85rem; }

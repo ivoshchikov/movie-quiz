@@ -18,7 +18,7 @@ async function fixture(page:Page,account=owner){
  await page.route("**/rest/v1/rpc/admin_question_bank",r=>r.fulfill({json:{rows:[],total:0,bank_total:0,page:1,page_size:25,summary:[]}}));
  return {state,calls};
 }
-const row=(p:Page,id:number)=>panel(p).getByRole("row").filter({has:p.getByRole("link",{name:new RegExp(`^View question ${id}:`)})});
+const row=(p:Page,id:number)=>panel(p).getByRole("row").filter({has:p.getByRole("button",{name:new RegExp(`^View question ${id}:`)})});
 test("third admin tab opens a private per-question table, with precise percentages and no gameplay writes",async({page})=>{
  const {state,calls}=await fixture(page);await page.goto("/admin/questions");
  const nav=page.getByRole("navigation",{name:"Administration"});await expect(nav.getByRole("link")).toHaveCount(3);
@@ -46,11 +46,38 @@ test("filters and search are sent to the server, survive reload, and reset pendi
  await panel(page).getByLabel("Search",{exact:true}).fill("pending text");await panel(page).getByRole("button",{name:"Reset filters"}).click();
  await expect(panel(page).getByLabel("Search",{exact:true})).toHaveValue("");await expect(page).toHaveURL(/\/admin\/question-statistics$/);
 });
-test("question bank link and browser Back preserve statistics filters",async({page})=>{
- await fixture(page);await page.goto("/admin/question-statistics?mode=daily&sort=id_asc");await expect(row(page,60)).toBeVisible();
- await row(page,60).getByRole("link").click();await expect(page).toHaveURL(/\/admin\/questions\?question=60$/);
- await page.goBack();await expect(page).toHaveURL(/mode=daily&sort=id_asc/);await expect(row(page,60)).toBeVisible();
+test("question detail opens over statistics and preserves filters and pagination",async({page})=>{
+ const {state}=await fixture(page);
+ const question=sample().rows[0];
+ state.value={...sample(),rows:[question],total:26,page:2};
+ await page.route("**/rest/v1/rpc/admin_question_detail",r=>{
+  expect(r.request().postDataJSON().p_id).toBe(question.id);
+  return r.fulfill({json:{...question,needs_review:false,options_json:[question.correct_answer,"Another film","Third film","Fourth film"]}});
+ });
+ await page.route("**/rest/v1/rpc/admin_question_metrics",r=>r.fulfill({json:{activity:{shown:10,correct:4,accuracy:40}}}));
+ const bankRequests: string[]=[];
+ page.on("request",r=>{if(r.url().endsWith("/rpc/admin_question_bank"))bankRequests.push(r.url());});
+ const path="/admin/question-statistics?mode=daily&sort=id_asc&page=2";
+ await page.goto(path);
+ const trigger=row(page,60).getByRole("button");
+ await trigger.click();
+ const dialog=page.getByRole("dialog",{name:"Question #60"});
+ await expect(dialog.getByRole("list",{name:"Answer options"})).toContainText("Another film");
+ await expect(dialog.getByRole("button",{name:"Edit or delete question"})).toBeVisible();
+ await expect(page).toHaveURL(url=>url.pathname+url.search===path);
+ await dialog.getByRole("button",{name:"Close",exact:true}).click();
+ await expect(dialog).toHaveCount(0);
+ await expect(trigger).toBeFocused();
+ await trigger.press("Enter");
+ await expect(dialog).toBeVisible();
+ await page.keyboard.press("Escape");
+ await expect(dialog).toHaveCount(0);
+ await expect(page).toHaveURL(url=>url.pathname+url.search===path);
  await expect(panel(page).getByLabel("Mode",{exact:true})).toHaveValue("daily");
+ await expect(panel(page).getByLabel("Sort",{exact:true})).toHaveValue("id_asc");
+ await expect(panel(page).getByText("Page 2 of 2",{exact:true})).toBeVisible();
+ expect(state.reads).toHaveLength(1);
+ expect(bankRequests).toEqual([]);
 });
 test("initial and stale errors recover without fabricated zero data",async({page})=>{
  const {state}=await fixture(page);state.fail=true;await page.goto("/admin/question-statistics");
