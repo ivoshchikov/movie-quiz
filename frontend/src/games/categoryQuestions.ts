@@ -1,0 +1,58 @@
+import type { CategoryQuestion } from "../components/CategoryQuestionPreview";
+
+// Public samples are separate from the questions and scores used by Classic.
+export const categoryQuestions: Partial<Record<string, CategoryQuestion>> = {
+  "movie-quiz": {
+    prompt: "Which movie is this?",
+    image: {
+      src: "/quiz-previews/movie.webp",
+      alt: "A black-and-white moon with a human face and a capsule lodged in its eye.",
+      width: 720,
+      height: 480,
+    },
+    choices: ["Metropolis", "A Trip to the Moon", "Forbidden Planet", "Things to Come"],
+    answer: "A Trip to the Moon",
+    credit: {
+      name: "Georges Méliès",
+      source: "https://commons.wikimedia.org/wiki/File:A_Trip_to_the_Moon_(Le_Voyage_dans_la_Lune).jpg",
+      license: "Public domain",
+      changes: "Cropped and resized.",
+    },
+  },
+  "actress-quiz": {
+    prompt: "Who is this actress?",
+    image: {
+      src: "/quiz-previews/actress.webp",
+      alt: "A red-haired woman laughing on a dark stage.",
+      width: 720,
+      height: 480,
+    },
+    choices: ["Jessica Chastain", "Amy Adams", "Emma Stone", "Bryce Dallas Howard"],
+    answer: "Emma Stone",
+    credit: {
+      name: "Raph_PH",
+      source: "https://commons.wikimedia.org/wiki/File:Emma_Stone.jpg",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      changes: "Cropped and resized.",
+    },
+  },
+  "actor-quiz": {
+    prompt: "Who is this actor?",
+    image: {
+      src: "/quiz-previews/actor.webp",
+      alt: "A gray-haired man speaking against a dark background.",
+      width: 720,
+      height: 480,
+    },
+    choices: ["Tom Hanks", "Kevin Costner", "Bill Murray", "Jeff Bridges"],
+    answer: "Tom Hanks",
+    credit: {
+      name: "TomHanksPrincEdw031223 (11 of 41) by Raph_PH",
+      source: "https://www.flickr.com/photos/raph_ph/53377660110/",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+      changes: "Cropped and resized.",
+    },
+  },
+};
