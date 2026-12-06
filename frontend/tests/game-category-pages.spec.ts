@@ -3,9 +3,9 @@ import { readFileSync } from "node:fs";
 import { categories, mockQuizApi } from "./fixtures";
 
 const pages = [
-  { slug: "movie-quiz", category: "All movies", label: "Movies", id: 41, heading: "Movie Quiz: Guess the Movie from a Still" },
-  { slug: "actor-quiz", category: "Actors", label: "Actors", id: 27, heading: "Actor Quiz: Guess the Actor from a Photo" },
-  { slug: "actress-quiz", category: "Actresses", label: "Actresses", id: 83, heading: "Actress Quiz: Guess the Actress from a Photo" },
+  { slug: "movie-quiz", category: "All movies", label: "Movies", id: 41, heading: "Movie Quiz: Guess the Movie from a Still", sample: { image: "movie", answer: "A Trip to the Moon" } },
+  { slug: "actor-quiz", category: "Actors", label: "Actors", id: 27, heading: "Actor Quiz: Guess the Actor from a Photo", sample: { image: "actor", answer: "Tom Hanks" } },
+  { slug: "actress-quiz", category: "Actresses", label: "Actresses", id: 83, heading: "Actress Quiz: Guess the Actress from a Photo", sample: { image: "actress", answer: "Emma Stone" } },
   { slug: "tv-series-quiz", category: "TV series", label: "TV Series", id: 96, heading: "TV Series Quiz: Guess the Show from a Still" },
 ];
 
@@ -17,6 +17,15 @@ for (const entry of pages) {
     await page.goto(`/${entry.slug}?category=1&difficulty=3&mode=daily`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(entry.heading);
     await expect(page.getByRole("button", { name: `Play ${entry.label}`, exact: true })).toBeEnabled();
+    if (entry.sample) {
+      const sample = page.getByRole("group", { name: "Sample answers" });
+      await expect(sample.getByRole("button")).toHaveCount(4);
+      const photo = page.locator(`img[src="/quiz-previews/${entry.sample.image}.webp"]`);
+      await photo.scrollIntoViewIfNeeded();
+      await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(720);
+      await sample.getByRole("button", { name: entry.sample.answer, exact: true }).click();
+      await expect(page.getByText(`Correct — ${entry.sample.answer}.`, { exact: true })).toBeVisible();
+    }
     await expect(page.getByRole("radio", { name: "Hard", exact: true })).toHaveAttribute("aria-checked", "true");
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(1);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://hard-quiz.com/${entry.slug}`);
@@ -36,6 +45,11 @@ for (const entry of pages) {
     await page.goto(`http://localhost:5173/${entry.slug}`);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText(entry.heading);
     await expect(page.getByRole("heading", { name: "How to play", exact: true })).toBeVisible();
+    if (entry.sample) {
+      const sample = page.getByRole("group", { name: "Sample answers" });
+      await expect(sample.getByRole("button", { name: entry.sample.answer, exact: true })).toBeVisible();
+      await expect(sample.getByRole("button")).toHaveCount(4);
+    }
     await expect(page.getByRole("navigation", { name: "Quiz categories" }).getByRole("link")).toHaveCount(3);
     await expect(page.getByRole("button", { name: "Loading…", exact: true })).toBeDisabled();
     for (const selector of ["title", 'meta[name="description"]', 'link[rel="canonical"]', 'meta[name="robots"]']) await expect(page.locator(selector)).toHaveCount(1);
