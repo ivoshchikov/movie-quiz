@@ -14,8 +14,8 @@ const bolaNegraRuntime = "https://www.netflix.com/tudum/la-bola-negra";
 const hailMary = "https://www.aboutamazon.com/news/entertainment/project-hail-mary-ryan-gosling-amazon-mgm-studios";
 const hailMaryRuntime = "https://tv.apple.com/us/movie/project-hail-mary/umc.cmc.7jxdlxvz304lj3iwhtrhbe8fv";
 const odyssey = "https://www.universalpicturesathome.com/movies/the-odyssey-2026";
-const rayGunn = "https://media.netflix.com/en/only-on-netflix/81756797";
-const rayGunnRuntime = "https://www.netflix.com/tudum/ray-gunn";
+const rayGunnUS = "https://media.netflix.com/en/only-on-netflix/81756797";
+const rayGunn = "https://www.netflix.com/tudum/ray-gunn";
 
 const post: BlogPost = {
   slug,
@@ -31,7 +31,7 @@ const post: BlogPost = {
     { id: "where-to-watch", label: "Where to watch the nominated movies" },
     { id: "short-evening", label: "A two-hour slot" },
     { id: "long-evening", label: "A longer evening" },
-    { id: "watch-plan", label: "Four picture races in three evenings" },
+    { id: "watch-plan", label: "Four Best Motion Picture races in three evenings" },
     { id: "sources", label: "Sources" },
   ],
   sources: [
@@ -43,8 +43,8 @@ const post: BlogPost = {
     { label: "Amazon | Project Hail Mary on Prime Video", url: hailMary },
     { label: "Apple TV U.S. | Project Hail Mary running time", url: hailMaryRuntime },
     { label: "Universal Pictures | The Odyssey on digital and studio running time", url: odyssey },
-    { label: "Netflix | Ray Gunn U.S. streaming date and setup", url: rayGunn },
-    { label: "Netflix Tudum | Ray Gunn title record and running time", url: rayGunnRuntime },
+    { label: "Netflix Media Center | Ray Gunn U.S. release", url: rayGunnUS },
+    { label: "Netflix Tudum | Ray Gunn release date, running time and premise", url: rayGunn },
   ],
   content: () => <>
     <p>Give a two-hour slot to <strong><em>Toy Story 5</em></strong> if kids are choosing with you. If everyone wants horror, the same slot fits <strong><em>Obsession</em></strong>. For one longer evening, we’d pick <strong><em>La Bola Negra</em></strong>. It gives you a film to follow in both the drama and non-English-language races.</p>
@@ -53,12 +53,12 @@ const post: BlogPost = {
     <section className="hq-release-index" aria-labelledby="where-to-watch">
       <h2 id="where-to-watch" tabIndex={-1}>Where to watch the nominated movies in the U.S.</h2>
       <table>
-        <caption>U.S. viewing listings checked <time dateTime={checkedOn}>December 8, 2026</time>. Times are from the named listings.</caption>
+        <caption>U.S. viewing options checked <time dateTime={checkedOn}>December 8, 2026</time>. Times are from the linked listings.</caption>
         <thead><tr><th scope="col">Film</th><th scope="col">Running time</th><th scope="col">At home</th></tr></thead>
         <tbody>
           <tr><th scope="row"><a href="#short-evening"><em>Toy Story 5</em></a></th><td>1h 42m</td><td><ExternalLink href={toyStory}>Disney+</ExternalLink></td></tr>
           <tr><th scope="row"><a href="#short-evening"><em>Obsession</em></a></th><td>1h 48m</td><td><ExternalLink href={obsession}>Peacock</ExternalLink></td></tr>
-          <tr><th scope="row"><a href="#short-evening"><em>Ray Gunn</em></a></th><td><ExternalLink href={rayGunnRuntime}>About 2h</ExternalLink></td><td><ExternalLink href={rayGunn}>Netflix from Dec. 18</ExternalLink></td></tr>
+          <tr><th scope="row"><a href="#short-evening"><em>Ray Gunn</em></a></th><td>About 2h</td><td><ExternalLink href={rayGunn}>Netflix from Dec. 18</ExternalLink></td></tr>
           <tr><th scope="row"><a href="#long-evening"><em>Project Hail Mary</em></a></th><td><ExternalLink href={hailMaryRuntime}>2h 36m</ExternalLink></td><td><ExternalLink href={hailMary}>Prime Video</ExternalLink></td></tr>
           <tr><th scope="row"><a href="#long-evening"><em>La Bola Negra</em></a></th><td><ExternalLink href={bolaNegraRuntime}>About 2h 40m</ExternalLink></td><td><ExternalLink href={bolaNegra}>Netflix</ExternalLink></td></tr>
           <tr><th scope="row"><a href="#long-evening"><em>The Odyssey</em></a></th><td>2h 53m</td><td><ExternalLink href={odyssey}>Digital purchase</ExternalLink></td></tr>
@@ -76,13 +76,13 @@ const post: BlogPost = {
     <p>We’d give the quietest evening to <em>La Bola Negra</em>. The film’s <ExternalLink href={bolaNegra}>directors describe a structure that moves among three generations</ExternalLink> in 1932, 1937 and 2017. We’d watch for what survives each move to a new decade. A family history told in order can give you the cause before the effect. Moving among generations gives you the chance to recognize the connection yourself.</p>
     <p><em>The Odyssey</em> suits a viewer who would rather spend a long evening with a mythic journey. <ExternalLink href={odyssey}>Universal’s home edition</ExternalLink> runs 13 minutes longer than our rounded Netflix time for <em>La Bola Negra</em>. The decision is how you want to use almost three hours. Nolan’s Homer adaptation gives you a journey to hold onto. With <em>La Bola Negra</em>, you’re piecing together a family history across the cuts. Universal links to digital stores if you want to buy <em>The Odyssey</em> separately.</p>
 
-    <h2 id="watch-plan" tabIndex={-1}>Four picture races in three evenings</h2>
-    <p>Put <em>Obsession</em> on the short night, keep a longer night free for <em>La Bola Negra</em>, and save <em>Toy Story 5</em> for a group watch. That comes to <strong>6 hours 10 minutes</strong> of film time using the listings above, with Netflix’s 2h 39m 33s rounded to 160 minutes. Allow extra time for pauses and any ads. Between those three films you have a nominee to follow in drama, musical or comedy, animation and non-English-language picture.</p>
+    <h2 id="watch-plan" tabIndex={-1}>Four Best Motion Picture races in three evenings</h2>
+    <p>Put <em>Obsession</em> on the short night, keep a longer night free for <em>La Bola Negra</em>, and save <em>Toy Story 5</em> for a group watch. That comes to about <strong>6 hours 10 minutes</strong> of film time, with Netflix’s 2h 39m 33s rounded to 160 minutes. Allow extra time for pauses and any ads. Between those three films you have a nominee to follow in all four Best Motion Picture categories: Drama, Musical or Comedy, Animated, and Non-English Language.</p>
     <figure>
       <ArticleImage src={cover} alt="Original illustration comparing three film strips by running time: Toy Story 5 at 102 minutes, Obsession at 108 and La Bola Negra at about 160" width={1200} height={675} />
       <figcaption>The strips share a time scale. Original Hard Quiz illustration.</figcaption>
     </figure>
-    <p>If you can do only two evenings, put <em>La Bola Negra</em> beside <em>Toy Story 5</em> for three of those picture races in <strong>4 hours 22 minutes</strong>. If you want one of your evenings out instead, use our <Link to="/blog/december-2026-movie-releases">December U.S. theater calendar</Link> to choose the trip.</p>
+    <p>If you can do only two evenings, put <em>La Bola Negra</em> beside <em>Toy Story 5</em> for three of those picture races in about <strong>4 hours 22 minutes</strong>. If you want one of your evenings out instead, use our <Link to="/blog/december-2026-movie-releases">December U.S. theater calendar</Link> to choose the trip.</p>
     <p>We used public studio, service and awards listings and kept the recommendations to the advertised setups. This guide was prepared with AI assistance.</p>
   </>,
 };

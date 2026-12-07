@@ -31,6 +31,10 @@ The original Hard Quiz [Pillow drawing](artwork/golden-globes-2027-movies-to-wat
 
 The December U.S. theater calendar links to the guide. The shared blog templates and production generator supply the canonical, description, BlogPosting, pre-rendered HTML, RSS and sitemap.
 
+## Independent fact check
+
+On December 8, 2026 (Asia/Nicosia), editorial QA rechecked the official ballot and time calculations. The program counts the four Best Motion Picture categories. The ballot lists Cinematic and Box Office Achievement separately. Both program times are approximate because the Netflix runtime for `La Bola Negra` is rounded. The `Ray Gunn` viewing link now goes to the Netflix title page, where the release date and runtime are visible. The Media Center remains the source for U.S. availability.
+
 ## Local checks
 
 - Production Vite build, Cloudflare staging preparation, application and worker TypeScript checks, and ESLint on changed TypeScript files passed.
