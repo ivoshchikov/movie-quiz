@@ -48,7 +48,7 @@ const post: BlogPost = {
     <p>A 1.43:1 image can also come from a digital projector. In 2025, <ExternalLink href={battle}>IMAX listed <em>One Battle After Another</em> in 1.43:1</ExternalLink> at select venues, including a film presentation at AMC Lincoln Square and a laser presentation at the Boeing IMAX Theater. IMAX advertised the tall frame throughout that release. For <em>Oppenheimer</em>, its 70mm guide specifies expansion in certain sequences. The two examples show why we check the title and the room together.</p>
 
     <h2 id="frame" tabIndex={-1}>What a taller frame changes</h2>
-    <p>An aspect ratio is width divided by height. Hold the picture width at 10 metres and a 2.39:1 frame is about 4.18 metres tall. A 1.90:1 frame is 5.26 metres tall, about 26% higher. A 1.43:1 frame is 6.99 metres tall, about 67% higher. For a do-it-yourself comparison, draw three rectangles that are each 10 cm wide, using those same numbers in centimetres for the height.</p>
+    <p>An aspect ratio is width divided by height. Hold the picture width at 10 metres and a 2.39:1 frame is about 4.18 metres tall. At 1.90:1 the frame is 5.26 metres tall, and at 1.43:1 it is 6.99 metres tall. Those frames are about 26% and 67% taller than the 2.39:1 frame, respectively. For a do-it-yourself comparison, draw three rectangles that are each 10 cm wide, using those same numbers in centimetres for the height.</p>
     <figure>
       <ArticleImage src={cover} alt="Original diagram of three equal-width cinema frames at 2.39:1, 1.90:1 and 1.43:1, from shortest to tallest" width={1200} height={675} />
       <figcaption>Same width, three frame heights. Original Hard Quiz diagram.</figcaption>
