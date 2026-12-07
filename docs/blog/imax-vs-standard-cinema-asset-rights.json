@@ -1,0 +1,14 @@
+{
+  "/blog-assets/imax-vs-standard-cinema.webp": {
+    "basis": "original_code_artwork",
+    "article": "imax-vs-standard-cinema",
+    "sourceCode": "docs/blog/artwork/imax-vs-standard-cinema.svg",
+    "sha256": "95e864e796c7c9dec7f7ef34018004d1ee7e094c63101541094f24a0d6e24474"
+  },
+  "/blog-assets/imax-vs-standard-cinema-640.webp": {
+    "basis": "original_code_artwork",
+    "article": "imax-vs-standard-cinema",
+    "sourceCode": "docs/blog/artwork/imax-vs-standard-cinema.svg",
+    "sha256": "0fcdbc82a0478b53109e23ff04cd179e377bb80e4ca9accd3b3af1ff6fdda60d"
+  }
+}

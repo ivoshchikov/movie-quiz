@@ -189,7 +189,7 @@ test("the explainer compares one image early, keeps shapes intact, and explains 
   await expect(page.locator(".hq-optics [role=img]")).toHaveCount(2);
 });
 
-test("related articles use a common topic and the explainer honestly offers more articles", async ({ page }) => {
+test("related articles use a common topic on movie guides and explainers", async ({ page }) => {
   await open(page);
   await expect(page.getByRole("heading", { name: "Related articles", exact: true })).toBeVisible();
   await expect(page.locator(".hq-article-card")).toHaveCount(2);
@@ -197,9 +197,10 @@ test("related articles use a common topic and the explainer honestly offers more
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(relatedTitle);
   const json = await structuredArticle(page); expect(json).toHaveLength(1); expect(json[0].headline).toBe(relatedTitle);
   await page.goto(url(2));
-  await expect(page.getByRole("heading", { name: "More articles", exact: true })).toBeVisible();
-  await expect(page.locator(".hq-article-card")).toHaveCount(2);
-  await expect(page.getByRole("heading", { name: "Related articles", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Related articles", exact: true })).toBeVisible();
+  const related = page.locator(".hq-article-card");
+  await expect(related).toHaveCount(1);
+  await expect(related).toHaveAttribute("href", "/blog/imax-vs-standard-cinema");
 });
 
 test("Back restores an unfragmented article's reading position after a related link", async ({ page }) => {
