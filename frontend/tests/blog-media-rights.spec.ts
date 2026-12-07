@@ -5,6 +5,7 @@ import { mockQuizApi } from "./fixtures";
 const ledger = JSON.parse(readFileSync("../docs/blog/image-rights-ledger.json", "utf8")) as { retiredPublicFiles: string[] };
 const retired = new Set(ledger.retiredPublicFiles);
 const articles: Record<string, number> = {
+  "golden-globes-2027-movies-to-watch": 0,
   "imax-vs-standard-cinema": 0,
   "a-christmas-carol-movie-versions": 0,
   "alternative-christmas-movies": 0,
@@ -19,6 +20,7 @@ const articles: Record<string, number> = {
 };
 
 const lastDates: Record<string, string> = {
+  "golden-globes-2027-movies-to-watch": "2026-12-08",
   "imax-vs-standard-cinema": "2026-12-07",
   "a-christmas-carol-movie-versions": "2026-12-05",
   "alternative-christmas-movies": "2026-12-03",

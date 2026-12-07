@@ -4,6 +4,7 @@ import path from "node:path";
 import { mockQuizApi } from "./fixtures";
 const metadata = JSON.parse(readFileSync(path.resolve("src/blogMetadata.json"), "utf8")) as { title: string; description: string; intro: string; url: string };
 
+const goldenGlobes = "2027 Golden Globe Nominations: Which Movies to Watch";
 const imaxGuide = "IMAX vs Standard Cinema: How to Choose Your Screening";
 const christmasCarol = "A Christmas Carol Movies: Which Version Should You Watch?";
 const christmas = "Christmas Movies for When You Want Something Different";
@@ -24,9 +25,9 @@ const september = "September 2025 Movie Releases: 9 Picks (US)";
 const august = "August 2025 Movie Releases: 7 Picks (US)";
 const explainer = "Why 2.39:1 Feels More Cinematic";
 const cards = (page: Page) => page.locator(".hq-blog-card");
-const guides = (page: Page) => page.getByRole("button", { name: "Movie guides, 17 articles", exact: true });
+const guides = (page: Page) => page.getByRole("button", { name: "Movie guides, 18 articles", exact: true });
 const explainers = (page: Page) => page.getByRole("button", { name: "Explainers, 2 articles", exact: true });
-const all = (page: Page) => page.getByRole("button", { name: "All, 19 articles", exact: true });
+const all = (page: Page) => page.getByRole("button", { name: "All, 20 articles", exact: true });
 
 async function open(page: Page, url = "/blog") {
   const calls = await mockQuizApi(page);
@@ -42,14 +43,14 @@ async function collection(page: Page) {
 test("the collection has accurate copy, chronological cards, counted topics and selective archives", async ({ page }) => {
   const calls = await open(page);
   await expect(page.locator(".hq-blog-intro")).toContainText(metadata.intro);
-  await expect(cards(page).getByRole("heading", { level: 2 })).toHaveText([imaxGuide, christmasCarol, christmas, avengers, mysteryMiniseries, dune, december, thanksgiving, mysteries, sciFi, miniseries, knives, thriller, november, whalefall, horror, september, explainer, august]);
+  await expect(cards(page).getByRole("heading", { level: 2 })).toHaveText([goldenGlobes, imaxGuide, christmasCarol, christmas, avengers, mysteryMiniseries, dune, december, thanksgiving, mysteries, sciFi, miniseries, knives, thriller, november, whalefall, horror, september, explainer, august]);
   await expect(page.getByRole("group", { name: "Article topics" }).getByRole("button")).toHaveCount(3);
   await expect(all(page)).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator(".hq-blog-count")).toHaveText("19 articles");
+  await expect(page.locator(".hq-blog-count")).toHaveText("20 articles");
   await expect(page.locator(".hq-blog-archive")).toHaveText(["2025 archive", "2025 archive"]);
   await expect(cards(page).filter({ hasText: explainer }).locator(".hq-blog-archive")).toHaveCount(0);
-  await expect(cards(page).locator(".hq-blog-card-topic")).toHaveText(["Explainers", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Explainers", "Movie guides"]);
-  await expect(cards(page).locator("time")).toHaveText(["Dec 7, 2026", "Dec 5, 2026", "Dec 3, 2026", "Nov 29, 2026", "Nov 27, 2026", "Nov 25, 2026", "Nov 12, 2026", "Nov 9, 2026", "Nov 6, 2026", "Nov 3, 2026", "Nov 1, 2026", "Oct 27, 2026", "Oct 22, 2026", "Oct 18, 2026", "Oct 15, 2026", "Oct 12, 2026", "Sep 1, 2025", "Aug 15, 2025", "Aug 13, 2025"]);
+  await expect(cards(page).locator(".hq-blog-card-topic")).toHaveText(["Movie guides", "Explainers", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Explainers", "Movie guides"]);
+  await expect(cards(page).locator("time")).toHaveText(["Dec 8, 2026", "Dec 7, 2026", "Dec 5, 2026", "Dec 3, 2026", "Nov 29, 2026", "Nov 27, 2026", "Nov 25, 2026", "Nov 12, 2026", "Nov 9, 2026", "Nov 6, 2026", "Nov 3, 2026", "Nov 1, 2026", "Oct 27, 2026", "Oct 22, 2026", "Oct 18, 2026", "Oct 15, 2026", "Oct 12, 2026", "Sep 1, 2025", "Aug 15, 2025", "Aug 13, 2025"]);
   await expect(cards(page).first()).toContainText(/~[1-9]\d* min read/);
   expect(calls).toEqual([]);
 });
@@ -57,13 +58,13 @@ test("the collection has accurate copy, chronological cards, counted topics and 
 test("filters survive reload and browser back/forward", async ({ page }) => {
   await open(page);
   await guides(page).click(); await expect(page).toHaveURL(/\/blog\?topic=streaming$/);
-  await expect(cards(page)).toHaveCount(17); await expect(guides(page)).toHaveAttribute("aria-pressed", "true");
-  await page.reload(); await expect(cards(page)).toHaveCount(17);
+  await expect(cards(page)).toHaveCount(18); await expect(guides(page)).toHaveAttribute("aria-pressed", "true");
+  await page.reload(); await expect(cards(page)).toHaveCount(18);
   await explainers(page).click(); await expect(cards(page)).toHaveCount(2);
   await expect(page.locator(".hq-blog-count")).toHaveText("2 articles · Explainers");
-  await page.goBack(); await expect(guides(page)).toHaveAttribute("aria-pressed", "true"); await expect(cards(page)).toHaveCount(17);
+  await page.goBack(); await expect(guides(page)).toHaveAttribute("aria-pressed", "true"); await expect(cards(page)).toHaveCount(18);
   await page.goForward(); await expect(explainers(page)).toHaveAttribute("aria-pressed", "true");
-  await all(page).click(); await expect(page).toHaveURL("http://localhost:5173/blog"); await expect(cards(page)).toHaveCount(19);
+  await all(page).click(); await expect(page).toHaveURL("http://localhost:5173/blog"); await expect(cards(page)).toHaveCount(20);
 });
 
 test("an article and related article retain the selected collection after reload", async ({ page }) => {
@@ -72,9 +73,9 @@ test("an article and related article retain the selected collection after reload
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(august);
   await page.reload();
   await expect(page.getByRole("link", { name: "← Back to blog" }).first()).toHaveAttribute("href", "/blog?topic=streaming");
-  await page.locator(".hq-article-card").filter({ hasText: christmasCarol }).click();
+  await page.locator(".hq-article-card").filter({ hasText: goldenGlobes }).click();
   await page.getByRole("link", { name: "← Back to blog" }).first().click();
-  await expect(page).toHaveURL(/\/blog\?topic=streaming$/); await expect(cards(page)).toHaveCount(17);
+  await expect(page).toHaveURL(/\/blog\?topic=streaming$/); await expect(cards(page)).toHaveCount(18);
 });
 
 test("the cover and excerpt open the same native whole-card link", async ({ page }) => {
@@ -83,7 +84,7 @@ test("the cover and excerpt open the same native whole-card link", async ({ page
   await expect(cards(page).first().getByRole("button")).toHaveCount(0);
   await expect(page.getByRole("link", { name: september, exact: true })).toHaveAttribute("href", "/blog/september-2025-new-movies-guide");
   await cards(page).first().locator("img").click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(imaxGuide);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(goldenGlobes);
   await page.goBack(); await cards(page).last().locator(".hq-blog-excerpt").click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(august);
 });
@@ -105,7 +106,7 @@ test("card keyboard activation and a new tab use existing readable article URLs"
 
 for (const query of ["topic=unknown", "topic=", "topic=all", "topic=%3Cscript%3E", "topic=STREAMING"]) test(`unknown topic ${query} safely shows all articles`, async ({ page }) => {
   await open(page, `/blog?${query}`);
-  await expect(cards(page)).toHaveCount(19); await expect(all(page)).toHaveAttribute("aria-pressed", "true");
+  await expect(cards(page)).toHaveCount(20); await expect(all(page)).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", metadata.url);
 });
 
@@ -115,12 +116,12 @@ test("a direct link to the empty known topic has an honest explanation and a way
   await expect(page.getByRole("heading", { name: "No articles in this topic yet" })).toBeVisible();
   await expect(page.locator(".hq-blog-count")).toHaveText("0 articles · Stills & Faces");
   await page.getByRole("button", { name: "Show all articles" }).click();
-  await expect(page).toHaveURL("http://localhost:5173/blog"); await expect(cards(page)).toHaveCount(19);
+  await expect(page).toHaveURL("http://localhost:5173/blog"); await expect(cards(page)).toHaveCount(20);
 });
 
 test("a trailing slash keeps the same filtered collection and clean canonical", async ({ page }) => {
   await open(page, "/blog/?topic=streaming");
-  await expect(cards(page)).toHaveCount(17);
+  await expect(cards(page)).toHaveCount(18);
   await expect(page.locator("main")).toHaveClass(/hq-blog-main/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", metadata.url);
 });
@@ -128,8 +129,8 @@ test("a trailing slash keeps the same filtered collection and clean canonical", 
 test("covers use all declared assets, reserved space and lazy decoding", async ({ page }) => {
   await open(page);
   const images = cards(page).locator("img");
-  await expect(images).toHaveCount(19);
-  const covers = [/imax-vs-standard-cinema-640\.webp$/, /a-christmas-carol-movie-versions-640\.webp$/, /alternative-christmas-movies-640\.webp$/, /avengers-doomsday-guide-640\.webp$/, /mystery-miniseries-640\.webp$/, /dune-viewing-guide-640\.webp$/, /december-2026-640\.webp$/, /thanksgiving-movies-by-mood-640\.webp$/, /sci-fi-mystery-movies-640\.webp$/, /best-sci-fi-movies-2026-640\.webp$/, /completed-miniseries-to-watch-640\.webp$/, /movies-like-knives-out-640\.webp$/, /best-thriller-movies-2026-cover\.webp$/, /november-2026-movie-releases-cover\.webp$/, /whalefall-book-to-film-cover\.webp$/, /best-horror-movies-2026-cover\.webp$/, /archive-september-2025-cover-640\.webp$/, /scope-guide-cover-640\.webp$/, /archive-august-2025-cover-640\.webp$/];
+  await expect(images).toHaveCount(20);
+  const covers = [/golden-globes-2027-movies-to-watch-640\.webp$/, /imax-vs-standard-cinema-640\.webp$/, /a-christmas-carol-movie-versions-640\.webp$/, /alternative-christmas-movies-640\.webp$/, /avengers-doomsday-guide-640\.webp$/, /mystery-miniseries-640\.webp$/, /dune-viewing-guide-640\.webp$/, /december-2026-640\.webp$/, /thanksgiving-movies-by-mood-640\.webp$/, /sci-fi-mystery-movies-640\.webp$/, /best-sci-fi-movies-2026-640\.webp$/, /completed-miniseries-to-watch-640\.webp$/, /movies-like-knives-out-640\.webp$/, /best-thriller-movies-2026-cover\.webp$/, /november-2026-movie-releases-cover\.webp$/, /whalefall-book-to-film-cover\.webp$/, /best-horror-movies-2026-cover\.webp$/, /archive-september-2025-cover-640\.webp$/, /scope-guide-cover-640\.webp$/, /archive-august-2025-cover-640\.webp$/];
   for (const [index, cover] of covers.entries()) await expect(images.nth(index)).toHaveAttribute("src", cover);
   await expect(images.nth(0)).toHaveAttribute("loading", "eager");
   await expect(images.nth(1)).toHaveAttribute("loading", "lazy");
@@ -156,7 +157,7 @@ test("exhausted image fallbacks keep a stable clickable card without a retry loo
   await page.route("**/blog-assets/**", route => { requests++; return route.abort(); });
   await page.goto("/blog");
   // Wait for the lazily loaded collection before measuring its exhausted covers.
-  await expect(cards(page)).toHaveCount(19);
+  await expect(cards(page)).toHaveCount(20);
   await expect(cards(page).locator("img")).toHaveCount(0);
   await expect(cards(page).first().locator(".hq-blog-cover-fallback")).toBeVisible();
   const first = await cards(page).first().boundingBox();
@@ -170,7 +171,7 @@ test("exhausted image fallbacks keep a stable clickable card without a retry loo
 for (const [timezoneId, locale] of [["America/Los_Angeles", "en-US"], ["Pacific/Honolulu", "ru-RU"], ["Pacific/Kiritimati", "de-DE"]]) test(`calendar dates stay English in ${timezoneId}`, async ({ browser }) => {
   const context = await browser.newContext({ timezoneId, locale });
   const page = await context.newPage(); await open(page);
-  await expect(cards(page).first().locator("time")).toHaveText("Dec 7, 2026");
+  await expect(cards(page).first().locator("time")).toHaveText("Dec 8, 2026");
   await page.getByRole("link", { name: september, exact: true }).click();
   await expect(page.locator(".hq-article-meta time").first()).toHaveText("Sep 1, 2025");
   await context.close();
@@ -205,8 +206,8 @@ test("filtered metadata keeps the complete canonical collection and working imag
   for (const selector of ['meta[property="og:url"]']) await expect(page.locator(selector)).toHaveAttribute("content", metadata.url);
   for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) await expect(page.locator(selector)).toHaveAttribute("content", metadata.title);
   const json = await collection(page);
-  expect(json.mainEntity.numberOfItems).toBe(19);
-  expect(json.mainEntity.itemListElement.map((entry: { item: { datePublished: string } }) => entry.item.datePublished)).toEqual(["2026-12-07", "2026-12-05", "2026-12-03", "2026-11-29", "2026-11-27", "2026-11-25", "2026-11-12", "2026-11-09", "2026-11-06", "2026-11-03", "2026-11-01", "2026-10-27", "2026-10-22", "2026-10-18", "2026-10-15", "2026-10-12", "2025-09-01", "2025-08-15", "2025-08-13"]);
+  expect(json.mainEntity.numberOfItems).toBe(20);
+  expect(json.mainEntity.itemListElement.map((entry: { item: { datePublished: string } }) => entry.item.datePublished)).toEqual(["2026-12-08", "2026-12-07", "2026-12-05", "2026-12-03", "2026-11-29", "2026-11-27", "2026-11-25", "2026-11-12", "2026-11-09", "2026-11-06", "2026-11-03", "2026-11-01", "2026-10-27", "2026-10-22", "2026-10-18", "2026-10-15", "2026-10-12", "2025-09-01", "2025-08-15", "2025-08-13"]);
   expect(JSON.stringify(json)).not.toContain("/cover.webp");
   await guides(page).click(); expect(await collection(page)).toEqual(json);
 });
@@ -236,9 +237,9 @@ test("reduced motion and large text preserve titles, focus and all actions", asy
   await page.addStyleTag({ content: ".hq-blog h2 { font-size:34px !important } .hq-blog-excerpt, .hq-blog-topic { font-size:26px !important }" });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect(await cards(page).first().getByRole("link").evaluate(element => getComputedStyle(element).transitionDuration)).toBe("0s");
-  await guides(page).focus(); await page.keyboard.press("Enter"); await expect(cards(page)).toHaveCount(17);
+  await guides(page).focus(); await page.keyboard.press("Enter"); await expect(cards(page)).toHaveCount(18);
   await cards(page).first().getByRole("link").focus(); await page.keyboard.press("Enter");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(christmasCarol);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(goldenGlobes);
 });
 
 test("the production HTML contains collection metadata, native article links and the specific Vercel route", () => {
@@ -248,8 +249,8 @@ test("the production HTML contains collection metadata, native article links and
   expect(html).toContain('<title data-rh="true">Movie guides &amp; film explainers | Hard Quiz</title>');
   expect(html).toContain(`rel="canonical" href="${metadata.url}"`);
   expect(html).toContain('"@type":"CollectionPage"');
-  expect(html).toContain('"numberOfItems":19');
-  for (const slug of ["imax-vs-standard-cinema", "a-christmas-carol-movie-versions", "alternative-christmas-movies", "avengers-doomsday-what-to-watch-first", "mystery-miniseries-complete-story", "dune-part-three-what-to-watch-first", "december-2026-movie-releases", "thanksgiving-movies-by-mood", "sci-fi-mystery-movies", "best-sci-fi-movies-2026", "completed-miniseries-to-watch", "movies-like-knives-out", "best-thriller-movies-2026", "november-2026-movie-releases", "is-whalefall-based-on-a-book", "best-horror-movies-2026", "september-2025-new-movies-guide", "august-2025-new-movies-guide", "why-2-39-1-feels-more-cinematic"]) expect(html).toContain(`href="/blog/${slug}"`);
+  expect(html).toContain('"numberOfItems":20');
+  for (const slug of ["golden-globes-2027-movies-to-watch", "imax-vs-standard-cinema", "a-christmas-carol-movie-versions", "alternative-christmas-movies", "avengers-doomsday-what-to-watch-first", "mystery-miniseries-complete-story", "dune-part-three-what-to-watch-first", "december-2026-movie-releases", "thanksgiving-movies-by-mood", "sci-fi-mystery-movies", "best-sci-fi-movies-2026", "completed-miniseries-to-watch", "movies-like-knives-out", "best-thriller-movies-2026", "november-2026-movie-releases", "is-whalefall-based-on-a-book", "best-horror-movies-2026", "september-2025-new-movies-guide", "august-2025-new-movies-guide", "why-2-39-1-feels-more-cinematic"]) expect(html).toContain(`href="/blog/${slug}"`);
   expect(html).not.toContain("/cover.webp");
   const routes = JSON.parse(readFileSync(path.resolve("vercel.json"), "utf8")).routes;
   expect(routes.find((route: { src: string; dest?: string }) => route.src === "^/blog/?$")?.dest).toBe("/blog.html");

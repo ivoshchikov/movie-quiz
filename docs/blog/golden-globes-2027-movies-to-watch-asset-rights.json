@@ -1,0 +1,14 @@
+{
+  "/blog-assets/golden-globes-2027-movies-to-watch.webp": {
+    "basis": "original_code_artwork",
+    "article": "golden-globes-2027-movies-to-watch",
+    "sourceCode": "docs/blog/artwork/golden-globes-2027-movies-to-watch.py",
+    "sha256": "8cc52094d73979b250e4e630363e8d6aab3f40b9c0bfe6fe1257738eb8a7fc83"
+  },
+  "/blog-assets/golden-globes-2027-movies-to-watch-640.webp": {
+    "basis": "original_code_artwork",
+    "article": "golden-globes-2027-movies-to-watch",
+    "sourceCode": "docs/blog/artwork/golden-globes-2027-movies-to-watch.py",
+    "sha256": "8135fb24eff7f4b43ad82eb5dba7111edf3d4d8b25eb0dafa270d773469bde1e"
+  }
+}

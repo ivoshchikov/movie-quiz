@@ -1,4 +1,16 @@
 {
+  "/blog-assets/golden-globes-2027-movies-to-watch.webp": {
+    "src": "/blog-assets/golden-globes-2027-movies-to-watch.webp",
+    "srcSet": "/blog-assets/golden-globes-2027-movies-to-watch-640.webp 640w, /blog-assets/golden-globes-2027-movies-to-watch.webp 1200w",
+    "width": 1200,
+    "height": 675
+  },
+  "https://hard-quiz.com/blog-assets/golden-globes-2027-movies-to-watch-640.webp": {
+    "src": "/blog-assets/golden-globes-2027-movies-to-watch-640.webp",
+    "srcSet": "/blog-assets/golden-globes-2027-movies-to-watch-640.webp 640w, /blog-assets/golden-globes-2027-movies-to-watch.webp 1200w",
+    "width": 640,
+    "height": 360
+  },
   "/blog-assets/imax-vs-standard-cinema.webp": {
     "src": "/blog-assets/imax-vs-standard-cinema.webp",
     "srcSet": "/blog-assets/imax-vs-standard-cinema-640.webp 640w, /blog-assets/imax-vs-standard-cinema.webp 1200w",
