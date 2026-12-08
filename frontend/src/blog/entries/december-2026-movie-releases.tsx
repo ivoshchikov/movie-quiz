@@ -151,6 +151,7 @@ const post: BlogPost = {
     <p><strong>December 18: a continuing life or a crossover encounter.</strong> We would prioritise <em>Dune</em> for somebody invested in Paul's story, then choose the projection format. We would prioritise <em>Doomsday</em> for a group whose pleasure comes from seeing familiar teams meet. Both decisions are about what you bring to a new film; neither can be settled by the shared opening date.</p>
     <p><strong>Christmas: choose the company before the ticket.</strong> <em>Jumanji</em> offers returning comic personalities, <em>Werwulf</em> a deliberate horror outing and <em>Mr. Irrelevant</em> an underdog sports story. <em>The Angry Birds Movie 3</em> opens two days earlier, supplying another possible slot for a family plan. Content guidance and local listings should finish that choice.</p>
     <p><strong>For creative lives, compare the ends of the month.</strong> <em>Behemoth!</em> begins with an established musician returning home; <em>Look Back</em> begins with young artists finding a shared pursuit. Those premises give the selection a route away from franchise catch-up. Check the latter's limited December run before planning a trip around it.</p>
+    <p>For an evening at home before the January 10 ceremony, our <Link to="/blog/golden-globes-2027-movies-to-watch">2027 Golden Globes watch guide</Link> compares six nominated films by runtime and U.S. viewing options.</p>
 
     <h2 id="what-to-watch-first" tabIndex={-1}>What to watch before the sequels</h2>
     <ul>

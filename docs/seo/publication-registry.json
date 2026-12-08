@@ -268,6 +268,28 @@
       }
     },
     {
+      "path": "/blog/golden-globes-2027-movies-to-watch",
+      "url": "https://hard-quiz.com/blog/golden-globes-2027-movies-to-watch",
+      "kind": "article",
+      "slug": "golden-globes-2027-movies-to-watch",
+      "publishedOn": "2026-12-08",
+      "modifiedOn": null,
+      "publication": {
+        "status": "not_checked",
+        "lastCheckedAt": null,
+        "lastVerifiedAt": null,
+        "revision": null
+      },
+      "google": {
+        "status": "unknown",
+        "checkedOn": null,
+        "source": null,
+        "lastCrawlOn": null,
+        "lastRequestOn": null,
+        "requestStatus": null
+      }
+    },
+    {
       "path": "/blog/imax-vs-standard-cinema",
       "url": "https://hard-quiz.com/blog/imax-vs-standard-cinema",
       "kind": "article",
