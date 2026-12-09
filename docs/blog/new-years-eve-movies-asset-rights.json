@@ -1,0 +1,14 @@
+{
+  "/blog-assets/new-years-eve-movies.webp": {
+    "basis": "original_code_artwork",
+    "article": "new-years-eve-movies",
+    "sourceCode": "docs/blog/artwork/new-years-eve-movies.py",
+    "sha256": "ddff3a4c2ea33330bd594ea2e42cef8cb84654fd0c53cf1439b46720a985b699"
+  },
+  "/blog-assets/new-years-eve-movies-640.webp": {
+    "basis": "original_code_artwork",
+    "article": "new-years-eve-movies",
+    "sourceCode": "docs/blog/artwork/new-years-eve-movies.py",
+    "sha256": "f1e785a215418181bc193eab4d108314cd2c8adb8d37f5f17aa0a618b4af47b7"
+  }
+}
