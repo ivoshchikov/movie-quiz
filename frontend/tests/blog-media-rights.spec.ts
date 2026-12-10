@@ -21,7 +21,7 @@ const articles: Record<string, number> = {
 };
 
 const lastDates: Record<string, string> = {
-  "new-years-eve-movies": "2026-12-09",
+  "new-years-eve-movies": "2026-12-10",
   "golden-globes-2027-movies-to-watch": "2026-12-08",
   "imax-vs-standard-cinema": "2026-12-07",
   "a-christmas-carol-movie-versions": "2026-12-05",

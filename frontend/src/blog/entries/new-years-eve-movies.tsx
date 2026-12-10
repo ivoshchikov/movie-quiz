@@ -19,7 +19,7 @@ const post: BlogPost = {
   title: "New Year’s Eve Movies: Choose Your Last Film of the Year",
   seoTitle: "New Year’s Eve Movies: Four Picks Before Midnight",
   excerpt: "Pick a New Year’s Eve movie by mood and start time. Compare four films and work backward from midnight, with a 15-minute buffer for your own countdown.",
-  date: "2026-12-09",
+  date: "2026-12-10",
   tags: ["Streaming & New Releases", "Comedy", "Drama", "Mystery"],
   coverUrl: `https://hard-quiz.com${cover}`,
   listingCoverUrl: "https://hard-quiz.com/blog-assets/new-years-eve-movies-640.webp",
@@ -35,7 +35,7 @@ const post: BlogPost = {
   sources: [
     { label: "20th Century Studios | When Harry Met Sally… synopsis and release", url: harryStudio },
     { label: "Apple TV U.S. | When Harry Met Sally… runtime and advisory", url: harry },
-    { label: "Fandango at Home | After the Thin Man rental listing", url: thinMan },
+    { label: "Fandango at Home | After the Thin Man catalog runtime", url: thinMan },
     { label: "Apple TV U.S. | After the Thin Man alternate listed runtime", url: thinManApple },
     { label: "AFI Catalog | After the Thin Man (full plot)", url: thinManAfi },
     { label: "Apple TV U.S. | The Poseidon Adventure (1972) runtime and premise", url: poseidon },
@@ -62,22 +62,22 @@ const post: BlogPost = {
     </section>
 
     <h2 id="romance" tabIndex={-1}>Two kinds of romantic evening</h2>
-    <p>Harry and Sally start out arguing on a long car ride. <ExternalLink href={harryStudio}>The studio synopsis</ExternalLink> follows them through years of chance encounters, and the <ExternalLink href={newYearBfi}>BFI’s holiday survey (spoilers)</ExternalLink> places New Year’s Eve at a consequential moment. We’d choose this for people who like a romance they can hear developing. Someone can change their mind within a line of dialogue. Save it for after dinner if the table is still talking over the screen. The U.S. listing rates it R and flags sexual content and language.</p>
+    <p>Harry and Sally start out arguing on a long car ride and cross paths for years. Their <ExternalLink href={harryStudio}>friendship</ExternalLink> gets them this far. New Year’s Eve gives them a deadline to say what they mean. We’d choose this for people who like a romance they can hear developing. Someone can change their mind within a line of dialogue. Save it for after dinner if the table is still talking over the screen. The U.S. listing rates it R and flags sexual content and language.</p>
     <p>In <em>The Apartment</em> (1960), lending out a key counts as office politics. A clerk lets his bosses use his apartment and gets ahead at work. That setup makes every favor worth a second look, and it gives the turn of the year a sharper edge than the party in <em>When Harry Met Sally…</em>. Give Billy Wilder the earlier slot if you want to sit with those choices. The film deals with workplace exploitation and attempted suicide.</p>
 
     <h2 id="group" tabIndex={-1}>A party that becomes a puzzle or a rescue</h2>
     <p>Nick and Nora Charles get home on New Year’s Eve to find a party already under way. In <em>After the Thin Man</em> (1936), their hope for a quiet night barely survives the front door. Pick it for friends who want to follow a missing-person case through a holiday crowd. There’s a new case to follow if you’ve never seen the first film. Keep the subtitles handy if people will be talking: a remark at dinner can carry more weight than the room gives it.</p>
-    <p>For a group less inclined to track names and alibis, the 1972 <em>Poseidon Adventure</em> gives everyone the same problem. A wave capsizes a ship at New Year, and the route out runs up through spaces designed to be climbed down. You can follow the basic problem from across the room. The choice comes with peril and deaths, so check that the group wants a disaster film before supplying one.</p>
+    <p>For a group less inclined to track names and alibis, <em>The Poseidon Adventure</em> (1972) gives everyone the same problem. A wave capsizes a ship at New Year, and the route out runs up through spaces designed to be climbed down. You can follow the basic problem from across the room. The choice comes with peril and deaths, so check that the group wants a disaster film before supplying one.</p>
 
     <h2 id="double-bill" tabIndex={-1}>Fit a double bill before midnight</h2>
-    <p>For an early start, put <em>After the Thin Man</em> first and <em>When Harry Met Sally…</em> second. The mystery gives people a case to discuss in the break, and the shorter romance leaves room for the evening to change pace. The two linked editions come to about <strong>3h 27m</strong> (112 + 95 minutes). Add 10 minutes to switch films and 15 for your own countdown, and the latest planned start is <strong>8:08 p.m.</strong> Starting at 8 p.m. buys eight more minutes. If you have to wait for the late arrivals, keep the shorter film for a one-movie plan.</p>
+    <p>For an early start, put <em>After the Thin Man</em> first and <em>When Harry Met Sally…</em> second. The mystery gives people a case to discuss in the break, and the shorter romance leaves room for the evening to change pace. The two listed runtimes add up to about <strong>3h 27m</strong> (112 + 95 minutes). Add 10 minutes to switch films and 15 for your own countdown, and the latest planned start is <strong>8:08 p.m.</strong> Starting at 8 p.m. buys eight more minutes. If you have to wait for the late arrivals, keep the shorter film for a one-movie plan.</p>
     <figure>
       <ArticleImage src={cover} alt="Original illustration of a film strip crossing a clock that reads 11:50" width={1200} height={675} />
       <figcaption>Original Hard Quiz illustration.</figcaption>
     </figure>
 
     <h2 id="viewing" tabIndex={-1}>U.S. listings and runtime differences</h2>
-    <p>We checked the linked public U.S. listings on <time dateTime="2026-12-09">December 9, 2026</time>. Fandango shows a rental for <em>After the Thin Man</em> at 112 minutes. <ExternalLink href={thinManApple}>Apple’s U.S. record</ExternalLink> gives 107 minutes for the same title. Use the runtime on the service you open and check the offer before committing. We used public title pages and did not test playback. This source-based guide was prepared with AI assistance.</p>
+    <p>We checked the public Apple TV U.S. listings on <time dateTime="2026-12-10">December 10, 2026</time>. Fandango’s U.S. catalog lists <em>After the Thin Man</em> at 112 minutes, while <ExternalLink href={thinManApple}>Apple’s U.S. record</ExternalLink> gives 107. The studio lists <em>When Harry Met Sally…</em> at 96 minutes, one minute longer than Apple. Check the runtime and offer you see before committing. Some catalog synopses reveal plot details. We used public title pages and did not test playback. This source-based guide was prepared with AI assistance.</p>
     <p>For a different holiday night, see our <Link to="/blog/alternative-christmas-movies">five alternative Christmas movies</Link>.</p>
   </>,
 };

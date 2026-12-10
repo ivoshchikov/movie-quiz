@@ -51,7 +51,7 @@ test("the collection has accurate copy, chronological cards, counted topics and 
   await expect(page.locator(".hq-blog-archive")).toHaveText(["2025 archive", "2025 archive"]);
   await expect(cards(page).filter({ hasText: explainer }).locator(".hq-blog-archive")).toHaveCount(0);
   await expect(cards(page).locator(".hq-blog-card-topic")).toHaveText(["Movie guides", "Movie guides", "Explainers", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Movie guides", "Explainers", "Movie guides"]);
-  await expect(cards(page).locator("time")).toHaveText(["Dec 9, 2026", "Dec 8, 2026", "Dec 7, 2026", "Dec 5, 2026", "Dec 3, 2026", "Nov 29, 2026", "Nov 27, 2026", "Nov 25, 2026", "Nov 12, 2026", "Nov 9, 2026", "Nov 6, 2026", "Nov 3, 2026", "Nov 1, 2026", "Oct 27, 2026", "Oct 22, 2026", "Oct 18, 2026", "Oct 15, 2026", "Oct 12, 2026", "Sep 1, 2025", "Aug 15, 2025", "Aug 13, 2025"]);
+  await expect(cards(page).locator("time")).toHaveText(["Dec 10, 2026", "Dec 8, 2026", "Dec 7, 2026", "Dec 5, 2026", "Dec 3, 2026", "Nov 29, 2026", "Nov 27, 2026", "Nov 25, 2026", "Nov 12, 2026", "Nov 9, 2026", "Nov 6, 2026", "Nov 3, 2026", "Nov 1, 2026", "Oct 27, 2026", "Oct 22, 2026", "Oct 18, 2026", "Oct 15, 2026", "Oct 12, 2026", "Sep 1, 2025", "Aug 15, 2025", "Aug 13, 2025"]);
   await expect(cards(page).first()).toContainText(/~[1-9]\d* min read/);
   expect(calls).toEqual([]);
 });
@@ -172,7 +172,7 @@ test("exhausted image fallbacks keep a stable clickable card without a retry loo
 for (const [timezoneId, locale] of [["America/Los_Angeles", "en-US"], ["Pacific/Honolulu", "ru-RU"], ["Pacific/Kiritimati", "de-DE"]]) test(`calendar dates stay English in ${timezoneId}`, async ({ browser }) => {
   const context = await browser.newContext({ timezoneId, locale });
   const page = await context.newPage(); await open(page);
-  await expect(cards(page).first().locator("time")).toHaveText("Dec 9, 2026");
+  await expect(cards(page).first().locator("time")).toHaveText("Dec 10, 2026");
   await page.getByRole("link", { name: september, exact: true }).click();
   await expect(page.locator(".hq-article-meta time").first()).toHaveText("Sep 1, 2025");
   await context.close();
@@ -208,7 +208,7 @@ test("filtered metadata keeps the complete canonical collection and working imag
   for (const selector of ['meta[property="og:title"]', 'meta[name="twitter:title"]']) await expect(page.locator(selector)).toHaveAttribute("content", metadata.title);
   const json = await collection(page);
   expect(json.mainEntity.numberOfItems).toBe(21);
-  expect(json.mainEntity.itemListElement.map((entry: { item: { datePublished: string } }) => entry.item.datePublished)).toEqual(["2026-12-09", "2026-12-08", "2026-12-07", "2026-12-05", "2026-12-03", "2026-11-29", "2026-11-27", "2026-11-25", "2026-11-12", "2026-11-09", "2026-11-06", "2026-11-03", "2026-11-01", "2026-10-27", "2026-10-22", "2026-10-18", "2026-10-15", "2026-10-12", "2025-09-01", "2025-08-15", "2025-08-13"]);
+  expect(json.mainEntity.itemListElement.map((entry: { item: { datePublished: string } }) => entry.item.datePublished)).toEqual(["2026-12-10", "2026-12-08", "2026-12-07", "2026-12-05", "2026-12-03", "2026-11-29", "2026-11-27", "2026-11-25", "2026-11-12", "2026-11-09", "2026-11-06", "2026-11-03", "2026-11-01", "2026-10-27", "2026-10-22", "2026-10-18", "2026-10-15", "2026-10-12", "2025-09-01", "2025-08-15", "2025-08-13"]);
   expect(JSON.stringify(json)).not.toContain("/cover.webp");
   await guides(page).click(); expect(await collection(page)).toEqual(json);
 });

@@ -1,6 +1,6 @@
 # New Year’s Eve Movies: Choose Your Last Film of the Year
 
-Plan ID **N16**, slug `new-years-eve-movies`. Sources and draft checked December 9, 2026 (Asia/Nicosia). The actual release date is for the editor to confirm on publication.
+Plan ID **N16**, slug `new-years-eve-movies`. Sources and draft checked December 9, 2026 (Asia/Nicosia). Editorial fact-check on December 10, 2026 (Asia/Nicosia).
 
 ## Reader decision
 
@@ -14,8 +14,8 @@ The published Christmas guides solve a separate choice and share no films with t
 
 | Film | Evidence checked December 9, 2026 |
 | --- | --- |
-| *When Harry Met Sally…* (1989) | [20th Century Studios](https://www.20thcenturystudios.com/movies/when-harry-met-sally) supports the title, year, shared ride, and years of encounters. [Apple TV U.S.](https://tv.apple.com/us/movie/when-harry-met-sally/umc.cmc.3n0qubhb7c64zuw893z0vfdov) lists 95 minutes, R, and sexual content and language advisories. The studio page lists 96 minutes. The schedule uses the linked Apple runtime. [BFI](https://www.bfi.org.uk/lists/new-years-eve-film-10-classic-movie-moments) describes the New Year's Eve context and contains spoilers. |
-| *After the Thin Man* (1936) | [Fandango at Home](https://athome.fandango.com/content/browse/details/After-the-Thin-Man/10458) shows a U.S. rental, 112 minutes, and the missing-person case. [Apple TV U.S.](https://tv.apple.com/us/movie/after-the-thin-man/umc.cmc.t97sv91cqln95m01imlwik4u) lists 107 minutes. The [AFI Catalog](https://catalog.afi.com/Film/3674-AFTER-THE-THIN-MAN) confirms the holiday arrival and party, and its full synopsis contains spoilers. No difference in cut is inferred from listing lengths. |
+| *When Harry Met Sally…* (1989) | [20th Century Studios](https://www.20thcenturystudios.com/movies/when-harry-met-sally) supports the title, year and long friendship. Apple and the BFI support the opening road trip and later encounters. [Apple TV U.S.](https://tv.apple.com/us/movie/when-harry-met-sally/umc.cmc.3n0qubhb7c64zuw893z0vfdov) lists 95 minutes, R, and sexual content and language advisories. The studio page lists 96 minutes. The schedule uses the linked Apple runtime. [BFI](https://www.bfi.org.uk/lists/new-years-eve-film-10-classic-movie-moments) describes the New Year's Eve context and contains spoilers. |
+| *After the Thin Man* (1936) | [Fandango at Home](https://athome.fandango.com/content/browse/details/After-the-Thin-Man/10458) lists 112 minutes and the missing-person case in its indexed U.S. title page. The live listing was region-restricted during editorial review, so the article makes no current rental claim. [Apple TV U.S.](https://tv.apple.com/us/movie/after-the-thin-man/umc.cmc.t97sv91cqln95m01imlwik4u) lists 107 minutes. The [AFI Catalog](https://catalog.afi.com/Film/3674-AFTER-THE-THIN-MAN) confirms the holiday arrival and party, and its full synopsis contains spoilers. No difference in cut is inferred from listing lengths. |
 | *The Poseidon Adventure* (1972) | The [Apple TV U.S. title page](https://tv.apple.com/us/movie/the-poseidon-adventure/umc.cmc.2g2i5nifm1bpdqcwxymilpskk) identifies the 1972 film, 117 minutes, the holiday celebration and capsize, and violence advisories. |
 | *The Apartment* (1960) | [Apple TV U.S.](https://tv.apple.com/us/movie/the-apartment/umc.cmc.1720r16d0p7cvx2aciwwxotnj) lists the 1960 film, 125 minutes, and the arrangement around the apartment key. The [AFI Catalog](https://catalog.afi.com/Film/53080-the-apartment) confirms the holiday context and the basis for the content note. Its full synopsis contains spoilers. |
 
