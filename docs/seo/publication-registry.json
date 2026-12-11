@@ -268,6 +268,28 @@
       }
     },
     {
+      "path": "/blog/snowbound-mystery-movies",
+      "url": "https://hard-quiz.com/blog/snowbound-mystery-movies",
+      "kind": "article",
+      "slug": "snowbound-mystery-movies",
+      "publishedOn": "2026-12-11",
+      "modifiedOn": null,
+      "publication": {
+        "status": "not_checked",
+        "lastCheckedAt": null,
+        "lastVerifiedAt": null,
+        "revision": null
+      },
+      "google": {
+        "status": "unknown",
+        "checkedOn": null,
+        "source": null,
+        "lastCrawlOn": null,
+        "lastRequestOn": null,
+        "requestStatus": null
+      }
+    },
+    {
       "path": "/blog/new-years-eve-movies",
       "url": "https://hard-quiz.com/blog/new-years-eve-movies",
       "kind": "article",

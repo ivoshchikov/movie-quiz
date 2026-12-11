@@ -1,0 +1,14 @@
+{
+  "/blog-assets/snowbound-mystery-movies.webp": {
+    "basis": "original_code_artwork",
+    "article": "snowbound-mystery-movies",
+    "sourceCode": "docs/blog/artwork/snowbound-mystery-movies.py",
+    "sha256": "513c3739adc3f2fbabcef16dfc45213ed5f5b602882e978934040205f6f5ccef"
+  },
+  "/blog-assets/snowbound-mystery-movies-640.webp": {
+    "basis": "original_code_artwork",
+    "article": "snowbound-mystery-movies",
+    "sourceCode": "docs/blog/artwork/snowbound-mystery-movies.py",
+    "sha256": "a2d59a64f8a21419472b1024d648acff7c4bfbc8267fd83ff018f6ae6e26299a"
+  }
+}
