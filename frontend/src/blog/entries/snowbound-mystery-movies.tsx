@@ -54,13 +54,13 @@ const post: BlogPost = {
         <thead><tr><th scope="col">Film and runtime</th><th scope="col">What you’re trying to work out</th></tr></thead>
         <tbody>
           <tr><th scope="row"><em>Dead of Winter</em> (1987)<br />100 min · Apple TV U.S.</th><td>Why an audition needs a look-alike.</td></tr>
-          <tr><th scope="row"><em>Wind River</em> (2017)<br />107 min · Apple TV U.S.</th><td>What happened between a crime scene and the people who live nearby.</td></tr>
-          <tr><th scope="row"><em>The Thing</em> (1982)<br />109 min · John Carpenter’s site</th><td>Who can still be trusted at an Antarctic outpost.</td></tr>
+          <tr><th scope="row"><em>Wind River</em> (2017)<br />107 min · Apple TV U.S.</th><td>What a tracker can piece together about a death in remote Wyoming.</td></tr>
+          <tr><th scope="row"><em>The Thing</em> (1982)<br />109 min · John Carpenter’s site</th><td>Who can still be trusted in a sci-fi horror story set in Antarctica.</td></tr>
           <tr><th scope="row"><em>The Hateful Eight</em> (2015)<br />167 min · Apple TV U.S.</th><td>Which stories hold up in a room full of strangers.</td></tr>
         </tbody>
       </table>
     </section>
-    <p>If you have two hours and want 15 minutes for pauses, <em>Dead of Winter</em> leaves five minutes to spare. <em>Wind River</em> and <em>The Thing</em> run only two minutes apart. Choose between those two by appetite for grief or body horror.</p>
+    <p>With two hours free and 15 minutes set aside for pauses, you have 105 minutes for the film. <em>Dead of Winter</em> fits with five minutes to spare. <em>Wind River</em> and <em>The Thing</em> run only two minutes apart. Choose between those two by appetite for grief or body horror.</p>
 
     <h2 id="tracks" tabIndex={-1}>Follow the tracks in Wind River</h2>
     <p>An FBI agent and a local tracker look into a young woman’s death on Wyoming’s Wind River Reservation. The pairing gives the film two ways to ask a question. The agent can interview someone, while the tracker can read the country between one interview and the next. The cold makes distances count. A place that looks close on a map is still somewhere the pair have to reach.</p>
@@ -68,7 +68,7 @@ const post: BlogPost = {
 
     <h2 id="indoors" tabIndex={-1}>Two ways to get snowed in</h2>
     <p>In <em>Dead of Winter</em>, Mary Steenburgen plays an actor drawn to an isolated estate for a screen test during a snowstorm. She’s brought in because she resembles another woman. An audition already asks you to trust the people appraising you. Here, being good at the job gives them one more reason to keep you there. Pick it if you want one person trying to read the house around her.</p>
-    <p>The blizzard in <em>The Hateful Eight</em> does the opposite to the room. It admits more people than anyone would choose to spend the night with. A stagecoach party takes shelter at a stopover where unfamiliar men are already waiting. With time to talk and nowhere useful to go, a name or a claimed job becomes something everyone else can test. Give the 167-minute feature the whole evening if you like hearing somebody talk long enough to make you doubt them. It contains graphic violence and sexual violence.</p>
+    <p>In <em>The Hateful Eight</em>, a blizzard sends a stagecoach party into a stopover already occupied by strangers. Nobody chose the company, and the storm makes it hard to leave. With time to talk and nowhere useful to go, a name or a claimed job becomes something everyone else can test. Give the 167-minute feature the whole evening if you like hearing somebody talk long enough to make you doubt them. It contains graphic violence and sexual violence.</p>
 
     <figure>
       <ArticleImage src={cover} alt="Original illustration of four snowy settings: a trail of footprints, a dark estate, a remote outpost and a lodge lit through the storm" width={1200} height={675} />
@@ -79,7 +79,7 @@ const post: BlogPost = {
     <p>John Carpenter strands a research crew in Antarctica with an organism that can imitate other life. The Western gives you people whose accounts might be false. Carpenter gives you people whose faces might be false. That makes this the choice for viewers who want to question what they see and can stomach graphic creature effects.</p>
 
     <h2 id="runtimes" tabIndex={-1}>Which runtime to use</h2>
-    <p>We checked the listed sources on <time dateTime="2026-12-11">December 11, 2026</time>. <em>Wind River</em> is 107 minutes in <ExternalLink href={sources.windRiver}>Apple’s U.S. record</ExternalLink> and 111 in the <ExternalLink href={sources.cannes}>Cannes festival record</ExternalLink>. The table uses the U.S. listing for that film and the standalone 167-minute feature listing for <em>The Hateful Eight</em>. <em>The Thing</em> uses the director’s published runtime. Use the time on the version you open. The sources include public catalog pages, some with plot spoilers. This guide was prepared with AI assistance using published sources.</p>
+    <p>We checked the listed sources on <time dateTime="2026-12-11">December 11, 2026</time>. <em>Wind River</em> is 107 minutes in <ExternalLink href={sources.windRiver}>Apple’s U.S. record</ExternalLink> and 111 in the <ExternalLink href={sources.cannes}>Cannes festival record</ExternalLink>. The table uses the U.S. listing for that film and the standalone 167-minute feature listing for <em>The Hateful Eight</em>. <em>The Thing</em> uses the director’s published runtime. Use the time on the version you open. These runtimes come from public title records. Check your local service for viewing options, and beware of spoilers in catalog synopses. This guide was prepared with AI assistance using published sources.</p>
     <p>If the thing you want from the lodge is a group with competing stories, try our <Link to="/blog/movies-like-knives-out">guide to ensemble mysteries like <em>Knives Out</em></Link>.</p>
   </>,
 };
