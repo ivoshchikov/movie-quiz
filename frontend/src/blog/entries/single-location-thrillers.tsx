@@ -48,7 +48,7 @@ const post: BlogPost = {
     { label: "European Audiovisual Observatory | Exam, production year", url: sources.examYear },
   ],
   content: () => <>
-    <p>A ringing phone gives you three different evenings. Take <em>Phone Booth</em> if you want the threat explained in seconds, <em>The Guilty</em> (2018) if you want to assemble a case by ear, or <em>Locke</em> if you want someone to talk his way through the consequences of his own decision. Choose <em>Exam</em> if the pleasure is hearing your sofa argue over the rules.</p>
+    <p>A ringing phone gives you three different evenings. Take <em>Phone Booth</em> if you want immediate danger, Gustav Möller’s Danish <em>The Guilty</em> (2018) if you want to assemble a case by ear, or <em>Locke</em> if you want someone to talk his way through the consequences of his own decision. Choose <em>Exam</em> if the pleasure is hearing your sofa argue over the rules.</p>
     <p>To choose between them, ask what it costs a character to walk away. The answer tells you more about the kind of tension you’ll be sitting with than the size of the room does.</p>
 
     <section className="hq-release-index" aria-labelledby="quick-pick">
@@ -67,8 +67,8 @@ const post: BlogPost = {
     <p>For a 100-minute slot with 10 minutes set aside for breaks, you have 90 minutes for the film. The first three fit on the listed runtimes. Give <em>Exam</em> at least 111 minutes on the same terms, even though its candidates get only 80 minutes to work.</p>
 
     <h2 id="phone" tabIndex={-1}>Three calls with different stakes</h2>
-    <p>The booth in <em>Phone Booth</em> is out in the open. Colin Farrell’s publicist can see the street, and the people there can see him. The voice on the line has a threat that makes simply stepping out a decision. Pick it for immediate danger and the discomfort of being watched in public.</p>
-    <p>The dispatch desk in <em>The Guilty</em> creates almost the reverse problem. A police officer takes an emergency call and has to make decisions about people he can hear over the phone. The useful thing to listen for is the difference between what a caller actually says and what you think is happening. Leave the subtitles on for the Danish original if you need them, and save it for a room quiet enough to catch a change of voice.</p>
+    <p>The booth in <em>Phone Booth</em> is out in the open. Colin Farrell’s publicist can see the street, and the people there can see him. The voice on the line has a threat that makes simply stepping out a decision. Pick it for immediate danger and the discomfort of being watched in public. The <ExternalLink href={sources.phoneBooth}>U.S. listing</ExternalLink> rates it R for strong language and violence.</p>
+    <p>The dispatch desk in <em>The Guilty</em> creates almost the reverse problem. A police officer takes an emergency call and has to make decisions about people he can hear over the phone. The useful thing to listen for is the difference between what a caller actually says and what you think is happening. If you need English subtitles for the Danish audio, check the options on your service. Save it for a room quiet enough to catch a change of voice.</p>
     <p>Ivan can keep driving in <em>Locke</em>. The calls are what let him deal with work and family while staying on the road. He can’t make a second decision that puts him in both places. That makes this the quietest pick of the three. Take it when a conversation that starts professionally and turns personal sounds more tense than a weapon.</p>
 
     <figure>
@@ -83,7 +83,7 @@ const post: BlogPost = {
     <p>Each film returns the central decisions to one confined place. <em>Phone Booth</em> also makes use of the street around the booth, and the car in <em>Locke</em> travels while the driver stays in it. The label describes where the pressure stays. A continuous take is a separate filmmaking choice.</p>
 
     <h2 id="runtimes" tabIndex={-1}>Runtimes and release years</h2>
-    <p>We checked the public title records on <time dateTime="2026-12-13">December 13, 2026</time>. <em>Locke</em> uses <ExternalLink href={sources.locke}>A24’s 85 minutes</ExternalLink>. <ExternalLink href={sources.lockeApple}>Apple TV U.S.</ExternalLink> lists 84. The other table times come from the named U.S. Apple TV records. Check the runtime and offers on your own service. Catalog synopses may disclose more than the opening setup.</p>
+    <p>We checked the public title records on <time dateTime="2026-12-13">December 13, 2026</time>. <em>Locke</em> uses <ExternalLink href={sources.locke}>A24’s 85 minutes</ExternalLink>. <ExternalLink href={sources.lockeApple}>Apple TV U.S.</ExternalLink> lists 84. The other table times come from the named U.S. Apple TV records. These are public catalog records. Check the runtime and viewing options on your own service. Some of the linked synopses go beyond the opening setup.</p>
     <p>For <em>Phone Booth</em>, Apple’s U.S. listing labels the film 2002, while AFI catalogs its 2003 U.S. release. We use 2013 for the <em>Locke</em> festival record and 2009 for <em>Exam</em>’s production year. The U.S. catalog lists those two as 2014 and 2010 respectively. This source-based guide was prepared with AI assistance.</p>
     <p>For another kind of confinement, see our <Link to="/blog/snowbound-mystery-movies">winter mysteries where the weather changes the case</Link>.</p>
   </>,
