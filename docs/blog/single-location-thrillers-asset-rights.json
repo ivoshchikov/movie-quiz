@@ -1,0 +1,14 @@
+{
+  "/blog-assets/single-location-thrillers.webp": {
+    "basis": "original_code_artwork",
+    "article": "single-location-thrillers",
+    "sourceCode": "docs/blog/artwork/single-location-thrillers.py",
+    "sha256": "5fac4a41e9e6920044b8068f8b77c7a87b1124c7e8b0999bc0a945f927438d71"
+  },
+  "/blog-assets/single-location-thrillers-640.webp": {
+    "basis": "original_code_artwork",
+    "article": "single-location-thrillers",
+    "sourceCode": "docs/blog/artwork/single-location-thrillers.py",
+    "sha256": "90cc8dad0372831ac73ef060a543ba389f0216daadc01999150d93cc8d23ffa0"
+  }
+}
