@@ -81,6 +81,7 @@ const post: BlogPost = {
     <h2 id="runtimes" tabIndex={-1}>Which runtime to use</h2>
     <p>We checked the listed sources on <time dateTime="2026-12-11">December 11, 2026</time>. <em>Wind River</em> is 107 minutes in <ExternalLink href={sources.windRiver}>Apple’s U.S. record</ExternalLink> and 111 in the <ExternalLink href={sources.cannes}>Cannes festival record</ExternalLink>. The table uses the U.S. listing for that film and the standalone 167-minute feature listing for <em>The Hateful Eight</em>. <em>The Thing</em> uses the director’s published runtime. Use the time on the version you open. These runtimes come from public title records. Check your local service for viewing options, and beware of spoilers in catalog synopses. This guide was prepared with AI assistance using published sources.</p>
     <p>If the thing you want from the lodge is a group with competing stories, try our <Link to="/blog/movies-like-knives-out">guide to ensemble mysteries like <em>Knives Out</em></Link>.</p>
+    <p>For more films where a confined setting does the work, see our <Link to="/blog/single-location-thrillers">single-location thrillers</Link>.</p>
   </>,
 };
 
