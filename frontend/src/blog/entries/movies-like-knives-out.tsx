@@ -232,6 +232,7 @@ const post: BlogPost = {
     <p>This is a research-based guide. We checked film identities, credited filmmakers and advertised premises against studio, distributor and film-institution sources, and consulted critical discussion for context. The mood matches and starting recommendations are editorial judgments. We looked for a contained social group, a puzzle or contest of stories, and a distinctive relationship between humor and suspicion. Including a film does not imply that its tone, pace or structure duplicates <em>Knives Out</em>.</p>
     <p>The ten-film count includes the two Blanc follow-ups. The final two recommendations are deliberately marked as duels and deceptions rather than conventional whodunits. Film facts and viewing pages were checked on October 27, 2026; the sources below allow you to check the versions without relying on a title alone.</p>
 
+    <p>On a short evening, use our <Link to="/blog/mystery-movies-under-100-minutes">guide to mysteries under 100 minutes</Link> to find a puzzle that fits your time, with room for pauses.</p>
     <p>For a gathering made more dangerous by the weather, see our <Link to="/blog/snowbound-mystery-movies">snowbound mystery guide</Link> for four films in which winter changes the case.</p>
 
     <section className="hq-article-faq" aria-labelledby="mystery-questions">
