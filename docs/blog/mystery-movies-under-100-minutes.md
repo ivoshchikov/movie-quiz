@@ -30,3 +30,7 @@ The cover is an [original Hard Quiz Pillow drawing](artwork/mystery-movies-under
 - The isolated Cloudflare production build, application and worker TypeScript checks, and zero-warning ESLint passed.
 - SEO verification passed for 38 pages and 248 image checks. All 51 publication tests, 15 Cloudflare production tests and 71 targeted Chromium scenarios passed.
 - Checked readable static HTML at 320, 390 and 1440 pixels without JavaScript. Verified title, description, H1, canonical, indexability, BlogPosting, table semantics and runtimes, keyboard navigation, responsive artwork and alt text, external link attributes, both incoming links, robots, RSS and sitemap. Both WebP renditions decode pixel for pixel to the images from the artwork source.
+
+## Editorial check
+
+December 15, 2026. Lead with the hard 100-minute deadline, carry the pause allowance through all four choices, and keep the Criterion chronological edit separate from the numbered feature runtime. The [BFI Player entry](https://player.bfi.org.uk/rentals/film/watch-the-lady-vanishes-1938-online) supports the everyday concern about cricket used in the Hitchcock comparison. Apple TV U.S. reports the U.S. classification for *Identity*. Public listings were checked for film facts. An account-specific streaming promise would require a separate viewing-access check.

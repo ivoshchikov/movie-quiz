@@ -13,6 +13,7 @@ const sources = {
   weekendAway: "https://www.netflix.com/title/81283586",
   netflixTiming: "https://www.netflix.com/tudum/articles/90-minute-movies",
   ladyVanishes: "https://www.criterion.com/films/358",
+  ladyVanishesBfi: "https://player.bfi.org.uk/rentals/film/watch-the-lady-vanishes-1938-online",
 };
 
 const post: BlogPost = {
@@ -42,10 +43,11 @@ const post: BlogPost = {
     { label: "Netflix | The Weekend Away, title and premise", url: sources.weekendAway },
     { label: "Netflix Tudum | The Weekend Away, listed runtime", url: sources.netflixTiming },
     { label: "Criterion | The Lady Vanishes, edition runtime and premise", url: sources.ladyVanishes },
+    { label: "BFI Player | The Lady Vanishes, passengers and cricket", url: sources.ladyVanishesBfi },
   ],
   content: () => <>
-    <p>Got 90 minutes before you need to call it a night? Give Christopher Nolan’s <em>Following</em> (1998) 70 of them. Set ten aside for interruptions and you still have ten left. For a room that would rather trade suspicions than sort scenes into order, James Mangold’s <em>Identity</em> (2003) needs 90 minutes of film time. Give it a 100-minute slot if you want the same buffer.</p>
-    <p>If you’d rather start with a disappearance, the next minute buys <em>The Weekend Away</em>. Five minutes beyond that gets you Alfred Hitchcock’s <em>The Lady Vanishes</em> (1938). Those two start with a missing woman. They make very different demands on the people who might have seen her.</p>
+    <p>If the evening has a hard stop in 100 minutes, two of these mysteries fit with ten minutes for pauses. Christopher Nolan’s <em>Following</em> (1998) takes 80 minutes with that buffer and leaves time to talk over the puzzle. James Mangold’s <em>Identity</em> (2003) takes the whole slot. Pick it if the room would rather argue about suspects than sort a story into order.</p>
+    <p>If you can stretch past that stop time, <em>The Weekend Away</em> takes 101 minutes with pauses and Alfred Hitchcock’s <em>The Lady Vanishes</em> (1938) takes 106. Both build their opening mystery around a disappearance. One asks you to piece together the previous night, the other to decide which witnesses deserve your trust.</p>
 
     <section className="hq-release-index" aria-labelledby="time">
       <h2 id="time" tabIndex={-1}>How much time do you have?</h2>
@@ -62,10 +64,10 @@ const post: BlogPost = {
     </section>
 
     <h2 id="following" tabIndex={-1}>Following asks you to put scenes in order</h2>
-    <p>A young writer follows strangers through London and gets drawn into a criminal scheme. In <em>Following</em>, a scene can make sense on its own and change meaning once you know when it happened. The short runtime is useful if the evening is short. The scrambled chronology makes it a poor choice if people plan to drift in and out.</p>
+    <p>A young writer follows strangers through London and gets drawn into a criminal scheme. In <em>Following</em>, a scene can make sense on its own and change meaning once you know when it happened. The scrambled chronology makes it a poor choice if people plan to drift in and out. Give it to the group that will pause to work out where a scene belongs.</p>
 
     <h2 id="identity" tabIndex={-1}>Identity spends its 90 minutes on suspicion</h2>
-    <p><em>Identity</em> gathers strangers at a motel in a rainstorm. There are enough people in the opening setup for a roomful of viewers to disagree about whom they trust. The pleasure is putting a name forward and then having to defend it. The <ExternalLink href={sources.identity}>Apple TV U.S. listing</ExternalLink> rates it R for strong violence and language. Pick it for a group that wants the harder edge of a slasher with its suspect list.</p>
+    <p><em>Identity</em> gathers strangers at a motel in a rainstorm. There are enough people in the opening setup for a roomful of viewers to disagree about whom they trust. The pleasure is putting a name forward and then having to defend it. The <ExternalLink href={sources.identity}>Apple TV U.S. listing</ExternalLink> reports the U.S. R rating for strong violence and language. Pick it for a group that wants the harder edge of a slasher with its suspect list.</p>
 
     <figure>
       <ArticleImage src={cover} alt="Original illustration of four film strips in increasing lengths against the same time scale" width={1200} height={675} />
@@ -74,10 +76,10 @@ const post: BlogPost = {
 
     <h2 id="missing" tabIndex={-1}>Two disappearances, two kinds of company</h2>
     <p><em>The Weekend Away</em> has Beth looking for a friend who disappears during a trip to Croatia. She has to reconstruct the night they spent together. Pick it when you want to follow one person’s search and keep asking what happened during the part she can’t account for.</p>
-    <p>In <em>The Lady Vanishes</em>, Iris has a train full of people to ask about her missing traveling companion. Asking is easy. Getting someone to help can be work. The comedy has room for passengers with concerns of their own, which gives the questioning a lighter rhythm. If you have those five extra minutes and want the room to enjoy the odd company as much as the case, take the train.</p>
+    <p>In <em>The Lady Vanishes</em>, Iris has a train full of people to ask about her missing traveling companion. Some passengers deny ever seeing her. Two are more interested in getting back to England for the cricket. That divided attention gives the questioning a comic edge. If you have those five extra minutes and want the room to enjoy the odd company as much as the case, take the train.</p>
 
     <h2 id="editions" tabIndex={-1}>Which runtimes did we use?</h2>
-    <p>We checked the linked records on <time dateTime="2026-12-15">December 15, 2026</time>. <em>Following</em> uses Criterion’s 70-minute listing and the 1998 film year from Rotterdam’s archive. Criterion’s catalog labels the film 1999, and the BFI lists 69 minutes. <em>The Weekend Away</em> uses the 91 minutes listed by Netflix Tudum. Runtime records and viewing options can vary by edition and region. Check the listing you plan to use. This source-based guide was prepared with AI assistance.</p>
+    <p>We checked the linked records on <time dateTime="2026-12-15">December 15, 2026</time>. <em>Following</em> uses Criterion’s 70-minute feature listing and the 1998 film year from Rotterdam’s archive. Criterion lists a chronological edit as a separate extra. Criterion’s catalog labels the film 1999, and the BFI lists 69 minutes. <em>The Weekend Away</em> uses the 91 minutes listed by Netflix Tudum. Runtime records and viewing options can vary by edition and region. Check the listing you plan to use for timing, ads and access. This source-based guide was prepared with AI assistance.</p>
     <p>If the group has a longer slot and wants to compare the jokes, suspects and social games, try our <Link to="/blog/movies-like-knives-out">guide to mysteries like <em>Knives Out</em></Link>.</p>
   </>,
 };
