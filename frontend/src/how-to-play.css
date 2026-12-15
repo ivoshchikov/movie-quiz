@@ -3,6 +3,16 @@
 .hq-howto h1 { margin-bottom: 10px; font-size: clamp(27px, 4vw, 32px); line-height: 1.2; letter-spacing: -.8px; font-weight: 700; }
 .hq-howto h2 { font-size: 18px; line-height: 1.35; font-weight: 600; letter-spacing: -.3px; }
 .hq-howto-intro > p:last-of-type { max-width: 580px; }
+.hq-mode-guide { margin-top: 16px; }
+.hq-mode-guide a { display: grid; grid-template-columns: 134px minmax(0, 1fr) 108px; align-items: center; gap: 6px 12px; padding: 12px 0; min-height: 48px; border-top: 1px solid var(--hq-border); }
+.hq-mode-guide strong { font-weight: 600; color: var(--hq-purple); }
+.hq-mode-guide a:is(:hover, :focus-visible) strong { text-decoration: underline; text-underline-offset: 3px; }
+.hq-mode-guide span { color: var(--hq-muted); }
+.hq-mode-guide small { font-size: 12px; text-align: right; }
+@media (max-width: 700px) {
+  .hq-mode-guide a { grid-template-columns: 1fr auto; }
+  .hq-mode-guide span { grid-row: 2; grid-column: 1 / -1; }
+}
 .hq-howto-actions { display: flex; align-items: stretch; gap: 10px; margin-top: 20px; }
 .hq-howto-actions .hq-primary, .hq-howto-bottom .hq-primary { width: auto; min-width: 164px; }
 .hq-howto-actions .hq-secondary { display: inline-flex; align-items: center; justify-content: center; }

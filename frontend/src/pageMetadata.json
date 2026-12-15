@@ -57,9 +57,9 @@
   },
   "this-or-that": {
     "title": "This or That — Actors or Actresses | Hard Quiz",
-    "description": "Choose Actors or Actresses and compare photos in separate categories. Play free to build private favourites, or sign in to contribute to the community ranking.",
+    "description": "Compare 10 pairs of actors or actresses by photo. Play free with no timer, keep a private list of favourites or sign in to join the community vote.",
     "heading": "This or That: Actors or Actresses",
-    "intro": "Choose Actors or Actresses, then compare photos to build your personal top.",
+    "intro": "Choose Actors or Actresses. Compare two photos at a time to build your list of favourites.",
     "url": "https://hard-quiz.com/this-or-that"
   },
   "this-or-that/play": {

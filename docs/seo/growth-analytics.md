@@ -29,11 +29,17 @@ npm run test:growth
 
 The offline generator performs no API calls, reads no credentials and modifies no analytics settings. Actual account data and generated reports should stay in private deliverables, outside this public Git repository. Only synthetic reporting fixtures are committed.
 
-The input is a schemaVersion=1 object with propertyId, propertyTimezone, retrievedAt, optional exact authenticationHosts, a public article catalog (`slug`, `publishedOn`) and five sources named by the query plan. Each source contains `from`, `to`, `status: done` and `data` from its completed response. Use `dist/seo-release.json` for the article catalog after a build. Empty completed data is valid; pending, failed, malformed, missing-field and mismatched-window inputs fail. The report embeds its source aggregates so it can be reproduced later.
+The input is a schemaVersion=1 object with propertyId, propertyTimezone, retrievedAt, optional exact authenticationHosts, a public article catalog (`slug`, `publishedOn`) and five sources named by the query plan. Each source contains `from`, `to`, `status: done` and `data` from its completed response. Use `dist/seo-release.json` for the article catalog after a build. Empty completed data is valid; pending, failed, malformed, missing-field and mismatched-window inputs fail. The report omits URL queries and fragments from page fields and redacts source labels containing them, including in the embedded aggregates. Keep the original bundle private for exact reproduction.
 
 Use a broad context window and a separate post-v2 measurement window. Events and landing-session data must use the same dates; historical acquisition and historical organic landings must also agree. Search Console can have a different finalized cutoff, explicitly shown. GA4's property timezone was read as **America/Los_Angeles** on 22 October, matching Search Console's Pacific calendar. Exclude the most recent processing days and label incomplete periods; Google processing can take 24–48 hours.
 
 The GA4 event query uses nine explicit dimensions including date and hostname, plus event_count. Event-scoped/key-event attribution fields are intentionally not mixed into the page/landing/custom-dimension query; incompatible GA4 requests must be split. A completed connector response does not expose every Google sampling/thresholding limitation.
+
+## AI referrals by landing page
+
+Run the same report and compare the AI referral table for equal, complete GA4 windows. This table uses existing `landings` rows with an external session source and the `referral` medium. It matches the exact hosts `chatgpt.com`, `chat.openai.com`, `perplexity.ai`, `www.perplexity.ai`, `claude.ai`, `gemini.google.com` and `copilot.microsoft.com` case-insensitively. A missing or unrecognized landing path appears as `(unknown)`. Sessions are already included in the acquisition totals.
+
+Ordinary Google and Bing referrals, direct visits, campaign labels and crawler requests cannot establish inclusion in AI answers. The table measures recognized referrals only. An empty table leaves citations, impressions and visits that lost their referrer unknown.
 
 ## Interpretation and exclusions
 

@@ -30,10 +30,10 @@ for (const width of [320, 390, 768, 1440]) {
     });
   }
 
-  test(`passive home preview uses a reduced image at ${width}px and 2x density`, async ({ page }) => {
+  test(`passive Time Attack preview uses a reduced image at ${width}px and 2x density`, async ({ page }) => {
     const calls = await mockQuizApi(page);
     await page.setViewportSize({ width, height: 844 });
-    await page.goto("/");
+    await page.goto("/?mode=time-attack");
     const preview = page.locator(".hq-preview-frame img");
     await preview.scrollIntoViewIfNeeded();
     await expect.poll(() => preview.evaluate(image => (image as HTMLImageElement).complete && (image as HTMLImageElement).naturalWidth > 0)).toBe(true);

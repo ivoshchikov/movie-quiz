@@ -141,6 +141,39 @@ test('mobile homepage has no overflow and all primary navigation is reachable', 
   for (const name of ['Games', 'Rankings', 'Blog']) await expect(page.getByRole('navigation').getByRole('link', { name, exact: true })).toBeVisible();
   await page.getByRole('radio', { name: 'Daily', exact: true }).click();
   await expect(page.getByRole('link', { name: 'Play Daily' })).toHaveAttribute('href', '/daily');
-  await expect(page.getByRole('link', { name: 'Is Whalefall Based on a Book? A Spoiler-Free Guide to the Movie' })).toHaveAttribute('href', '/blog/is-whalefall-based-on-a-book');
+  await expect(page.getByRole('link', { name: 'Is Whalefall Based on a True Story or a Book?' })).toHaveAttribute('href', '/blog/is-whalefall-based-on-a-book');
   await expect(page.getByRole('link', { name: 'How to play' })).toHaveAttribute('href', '/how-to-play');
+});
+
+test('Classic samples track the selected category without starting a game', async ({ page }) => {
+  const calls = await mockQuizApi(page);
+  await page.goto('/');
+  const answers = page.getByRole('group', { name: 'Sample answers' });
+  for (const [label, answer] of [
+    ['Movies', 'A Trip to the Moon'], ['Actors', 'Tom Hanks'], ['Actresses', 'Emma Stone'],
+    ['TV Series', 'Terra X'], ['Movies', 'A Trip to the Moon'],
+  ]) {
+    await page.getByRole('radio', { name: label, exact: true }).click();
+    await expect(answers.getByRole('button')).toHaveCount(4);
+    await expect(answers.locator('[aria-pressed=true]')).toHaveCount(0);
+    const choice = answers.getByRole('button', { name: answer, exact: true });
+    await choice.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByText(`Correct — ${answer}.`, { exact: true })).toBeVisible();
+    await expect(choice).toHaveAttribute('aria-pressed', 'true');
+  }
+  expect(calls.filter(call => call.name === 'quiz_start')).toEqual([]);
+  await expect(page.getByRole('button', { name: 'Play Movies' })).toBeEnabled();
+});
+
+test('unavailable sample image does not disable real quiz options', async ({ page }) => {
+  const calls = await mockQuizApi(page);
+  await page.route('**/quiz-previews/movie.webp', route => route.abort());
+  await page.goto('/');
+  await expect(page.getByText('Sample image unavailable.')).toBeVisible();
+  await expect(page.getByRole('group', { name: 'Sample answers' }).locator('button:disabled')).toHaveCount(4);
+  await expect(page.getByRole('button', { name: 'Play Movies' })).toBeEnabled();
+  await page.getByRole('radio', { name: 'Actors', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'Tom Hanks', exact: true })).toBeEnabled();
+  expect(calls.some(call => call.name === 'quiz_start')).toBe(false);
 });

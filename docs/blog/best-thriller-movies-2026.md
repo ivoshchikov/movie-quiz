@@ -1,4 +1,30 @@
-# Best Thriller Movies of 2026 So Far
+# Best Thriller Movies of 2026 to Watch Tonight
+
+## December 15, 2026 revision (Asia/Nicosia)
+
+This is maintenance of `best-thriller-movies-2026`, originally published October 22, 2026. Preserve the permalink and original publication date. The new heading and SEO title both read “Best Thriller Movies of 2026 to Watch Tonight”. The October selection remains the scope. The December revision rechecks the US offers, adds provider-specific timing and helps a reader choose between seven kinds of suspense without spoiling a turn.
+
+A reader starting at 8 p.m. can compare the consequences of a 10 p.m. cutoff. The calculation adds each listed runtime to the same start, without assuming time for ads or pauses. At 8:15 p.m., the two Netflix choices finish on opposite sides of ten. The optional camera-and-evidence double bill takes 110 + 145 + 15 = 270 minutes with one break. These are editorial calculations. No streaming account, checkout or playback was tested.
+
+| Film | Evidence reviewed December 15 | Minutes | Finish |
+| --- | --- | ---: | --- |
+| Crime 101 | [Amazon membership](https://www.aboutamazon.com/news/entertainment/crime-101-chris-hemsworth-amazon-mgm-studios), [Prime Video runtime](https://www.primevideo.com/detail/0POWEB96I8FC2W0GIT68SKMQ2V) | 142 | 10:22 p.m. |
+| The Rip | [Netflix title](https://www.netflix.com/title/81915745) and [Tudum runtime](https://www.netflix.com/tudum/articles/rip-ben-affleck-matt-damon-release-date-photos-news) | 115 | 9:55 p.m. |
+| The Weight | [Fandango at Home rental and purchase](https://athome.fandango.com/content/browse/details/The-Weight/5129384) | 114 | 9:54 p.m. |
+| Primetime | [A24 rental and purchase](https://a24films.com/films/primetime) | 110 | 9:50 p.m. |
+| Disclosure Day | [Peacock subscription](https://www.peacocktv.com/stream-movies/disclosure-day) | 145 | 10:25 p.m. |
+| Apex | [Netflix title](https://www.netflix.com/title/81763251) and [Tudum runtime](https://www.netflix.com/tudum/articles/apex-release-date-cast-news) | 98 | 9:38 p.m. |
+| Send Help | [20th Century Studios lists Hulu, Hulu on Disney+ and digital purchase](https://www.20thcenturystudios.com/movies/send-help) | 113 | 9:53 p.m. |
+
+The Prime Video detail page localizes pricing. We use its runtime and the separate Amazon membership statement for the viewing route. [Apple TV US](https://tv.apple.com/us/movie/crime-101/umc.cmc.5ehogrykfkoxztizi9hjo9pd8) lists Crime 101 at 139 minutes, so the article explains why it allows 142. For The Weight the indexed Fandango storefront showed both offers and 1h 54m. Its script-dependent page yielded only the title in text mode. The [Rotten Tomatoes listing](https://www.rottentomatoes.com/m/the_weight_2026) independently links both Fandango options. Where other records differ, the named service, studio or distributor supplies the planning figure. Treat times as estimates and avoid claiming distinct cuts on this evidence.
+
+The existing producer, studio and critical references were reopened. Only premise-level details are used. The article points to the December US calendar, single-location thrillers, mysteries under 100 minutes and the actress photo quiz. Existing original artwork, dimensions, credit and alt text are unchanged.
+
+An isolated static render checked the seven finish times, internal targets and external link attributes, plus the removal of the November invitation and stale showtime advice. Release-wide checks belong to the integration PR. The following notes describe the October publication.
+
+---
+
+## October 22, 2026 publication record
 
 Editorial record prepared October 22, 2026 (Asia/Nicosia) in `feat/blog-best-thrillers-2026`, from main `5eba371ce53a536db068b439b3776378db0dddbd`. The owner requested research, an English article, SEO implementation and publication. The publication PR is the release record for CI, merge, Vercel and public-page verification.
 

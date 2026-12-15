@@ -19,6 +19,27 @@ export const categoryQuestions: Partial<Record<string, CategoryQuestion>> = {
       changes: "Cropped and resized.",
     },
   },
+  "tv-series-quiz": {
+    prompt: "Which documentary series mapped dinosaur finds in Germany?",
+    image: {
+      src: "/quiz-previews/tv-series.webp",
+      alt: "An animated striped dinosaur strides through a forest, with the ZDF logo in the corner.",
+      width: 720,
+      height: 405,
+    },
+    choices: ["Terra Nova", "Terra Xplore", "Terra X", "Terra Formars"],
+    answer: "Terra X",
+    explanation: "The ZDF clip traces this dinosaur’s fossils to northern Germany.",
+    credit: {
+      name: "ZDF/TerraX/Andreas Sommer/Martin Schaaf/Jochen Schmidt",
+      source: "https://schule.zdf.de/video/dinosaurierspuren-in-deutschland-creative-commons-clip-100",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      badge: "/quiz-previews/cc-by.png",
+      legalCodeUrl: "https://creativecommons.org/licenses/by/4.0/legalcode.de",
+      changes: "Still extracted at 00:48.8, resized and converted to WebP.",
+    },
+  },
   "actress-quiz": {
     prompt: "Who is this actress?",
     image: {

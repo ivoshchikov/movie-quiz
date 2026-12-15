@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { countQuestions } from "../api";
-import featuredPost from "../featuredPostMetadata.json";
+import featuredPosts from "../featuredPostMetadata.json";
 import { classicCategoryLabel, useQuizCatalog } from "../hooks/useQuizCatalog";
 import QuizFilters from "./QuizFilters";
 import pageMetadata from "../pageMetadata.json";
@@ -13,6 +13,9 @@ import GameModeLinks from "./GameModeLinks";
 import QuizCategoryLinks from "./QuizCategoryLinks";
 import { gameMode } from "../games/modes";
 import ModePreview from "./ModePreview";
+import CategoryQuestionPreview from "./CategoryQuestionPreview";
+import { classicCategories } from "../games/classicCategories";
+import { categoryQuestions } from "../games/categoryQuestions";
 import { useReadRequest } from "../hooks/useReadRequest";
 import "../modes.css";
 
@@ -45,7 +48,7 @@ export function ClassicSetup({ fixedCategoryName }: { fixedCategoryName?: string
   function select(key: string, value: number) {
     const next = new URLSearchParams(params); next.set(key, String(value)); setParams(next, { preventScrollReset: true });
   }
-  return <div className="hq-classic-setup" aria-busy={loading || availability.loading}>
+  const controls = <div className="hq-classic-setup" aria-busy={loading || availability.loading}>
           {loading ? <StatusMessage tone="loading">Loading quiz options…</StatusMessage>
             : error ? <StatusMessage tone="error">Quiz options could not be loaded. <button className="hq-inline-action" onClick={reload}>Try again</button></StatusMessage>
             : fixedCategoryName && !category ? <StatusMessage>This quiz category is currently unavailable. <Link className="hq-inline-action" to="/">Choose another quiz</Link></StatusMessage>
@@ -69,27 +72,62 @@ export function ClassicSetup({ fixedCategoryName }: { fixedCategoryName?: string
           </button>
       <p className="hq-mode-note">No account needed. <Link className="hq-inline-action" to="/how-to-play#classic">Classic rules</Link></p>
     </div>;
+
+  if (fixedCategoryName) return controls;
+
+  // The initial HTML can show the public movie sample before the catalogue arrives.
+  // Never infer live category or question IDs from this preview.
+  const slug = category ? classicCategories.find(item => item.catalogName === category.name)?.slug : "movie-quiz";
+  const sample = slug && categoryQuestions[slug];
+  return <>
+    <div className="hq-mode-content">
+      <header className="hq-mode-heading">
+        <h2 id="selected-mode-title">Classic</h2>
+        <p>Pick a category and try a sample. Press Play to start the timed quiz. Each question has four choices.</p>
+      </header>
+      {controls}
+    </div>
+    {sample ? <CategoryQuestionPreview key={slug} question={sample} /> : <ModePreview mode="classic" />}
+  </>;
 }
 
 export default function StartScreen() {
   const [params, setParams] = useSearchParams();
   const mode = gameMode(params.get("mode"));
-  const titles = { classic: "Classic", "time-attack": "Time Attack", "this-or-that": "This or That", daily: "Daily Challenge" };
-  const copy = { classic: "Guess a title or a name from four answers. All levels use the same questions in each category.", "time-attack": pageMetadata["time-attack"].intro, "this-or-that": pageMetadata["this-or-that"].intro, daily: pageMetadata.daily.intro };
+  const titles = { "time-attack": "Time Attack", "this-or-that": "This or That", daily: "Daily Challenge" };
+  const copy = { "time-attack": pageMetadata["time-attack"].intro, "this-or-that": pageMetadata["this-or-that"].intro, daily: pageMetadata.daily.intro };
   return <><Seo {...pageMetadata.home} /><div className="hq-home hq-games-home">
     <header className="hq-hero"><h1>{pageMetadata.home.heading}</h1><p>{pageMetadata.home.intro}</p></header>
     <ModeSwitcher value={mode} onChange={value => { const next = new URLSearchParams(params); next.set("mode", value); setParams(next, { preventScrollReset: true }); }} />
     <section className="hq-panel hq-mode-panel" aria-labelledby="selected-mode-title">
-      <div className="hq-mode-content"><header className="hq-mode-heading"><h2 id="selected-mode-title">{titles[mode]}</h2><p>{copy[mode]}</p></header>
-        <Suspense fallback={<p role="status">Loading game options…</p>}>
-          {mode === "classic" ? <ClassicSetup /> : mode === "time-attack" ? <TimeAttackSetup embedded /> : mode === "this-or-that" ? <ThisThatSetup embedded /> : <DailySetup />}
-        </Suspense>
-      </div><ModePreview key={mode} mode={mode} />
+      {mode === "classic" ? <ClassicSetup /> : <>
+        <div className="hq-mode-content">
+          <header className="hq-mode-heading"><h2 id="selected-mode-title">{titles[mode]}</h2><p>{copy[mode]}</p></header>
+          <Suspense fallback={<p role="status">Loading game options…</p>}>
+            {mode === "time-attack" ? <TimeAttackSetup embedded /> : mode === "this-or-that" ? <ThisThatSetup embedded /> : <DailySetup />}
+          </Suspense>
+        </div>
+        <ModePreview key={mode} mode={mode} />
+      </>}
     </section>
     <div className="hq-games-links"><Link className="hq-text-action" to={`/leaderboard?${new URLSearchParams({ ...Object.fromEntries(params), mode })}`}><SiteIcon name="trophy" />{mode === "this-or-that" ? "Actor favourites" : "View rankings"}</Link></div>
     <GameModeLinks current="classic" />
     <QuizCategoryLinks />
-    <section className="hq-home-guide" aria-labelledby="home-picture-quiz"><h2 id="home-picture-quiz">Four ways to test your screen knowledge</h2><p>In Classic, identify a movie or TV series from a still, or match an actor or actress to a photo. Each question has four answers. A correct answer earns one point; a mistake or timeout costs one life. Play free without an account, and choose a difficulty by its time limit and lives.</p><p>For a different pace, try <Link className="hq-inline-action" to="/time-attack">Time Attack</Link> with one continuous timer. <Link className="hq-inline-action" to="/this-or-that">This or That</Link> asks for your favourites rather than a correct answer. The <Link className="hq-inline-action" to="/daily">Daily Challenge</Link> offers one answer per day and requires an account.</p><Link className="hq-inline-action" to="/how-to-play">Compare the rules before you play</Link></section>
-    <div className="hq-blog-strip">{featuredPost && <div><p className="hq-blog-label">From the blog</p><Link className="hq-blog-title" to={`/blog/${featuredPost.slug}`}>{featuredPost.title}</Link></div>}<Link to="/blog" className="hq-text-action">Explore the blog <SiteIcon name="arrow" /></Link></div>
+    <section className="hq-home-guide" aria-labelledby="home-picture-quiz">
+      <h2 id="home-picture-quiz">Which game should you play?</h2>
+      <p>Want a longer look at each face? In Classic, choose Easy for more time per question. All levels use the same questions within a category. Each mistake or timeout costs a life.</p>
+      <p>Prefer a sprint? <Link className="hq-inline-action" to="/time-attack">Time Attack</Link> gives you one clock for the whole run. For a game without a timer, pick your favourites from ten pairs of photos in <Link className="hq-inline-action" to="/this-or-that">This or That</Link>.</p>
+      <p>Play any of those three as a guest. Sign in for the <Link className="hq-inline-action" to="/daily">Daily Challenge</Link> to tackle the same question as everyone else once a day.</p>
+      <Link className="hq-inline-action" to="/how-to-play">Compare the rules before you play</Link>
+    </section>
+    <nav className="hq-blog-strip" aria-labelledby="home-guides">
+      <div className="hq-blog-strip-heading">
+        <h2 id="home-guides">From the blog</h2>
+        <Link to="/blog" className="hq-text-action">Explore the blog <SiteIcon name="arrow" /></Link>
+      </div>
+      <ul>{featuredPosts.map(post => <li key={post.slug}>
+        <Link className="hq-blog-title" to={`/blog/${post.slug}`}>{post.title}<SiteIcon name="chevron" /></Link>
+      </li>)}</ul>
+    </nav>
   </div></>;
 }

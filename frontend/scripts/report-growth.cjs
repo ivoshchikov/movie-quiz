@@ -13,6 +13,15 @@ const queries = {
   search: { connector: "searchconsole", period: "search", fields: ["page", "clicks", "impressions", "ctr", "position"], options: { include_fresh_data: false } },
 };
 const publicHosts = new Set(["hard-quiz.com", "www.hard-quiz.com"]);
+const aiReferrers = new Map([
+  ["chatgpt.com", "ChatGPT"],
+  ["chat.openai.com", "ChatGPT"],
+  ["perplexity.ai", "Perplexity"],
+  ["www.perplexity.ai", "Perplexity"],
+  ["claude.ai", "Claude"],
+  ["gemini.google.com", "Gemini"],
+  ["copilot.microsoft.com", "Copilot"],
+]);
 const clean = value => String(value ?? "").trim();
 const cell = value => clean(value).replace(/[\r\n\t]/g, " ").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/\|/g, "\\|").replace(/`/g, "\\`");
 function date(value) {
@@ -35,6 +44,21 @@ function sourceBucket(row, authHosts) {
 }
 function slugAt(value) {
   return clean(value).match(/^\/blog\/([a-z0-9-]+)\/?(?:[?#].*)?$/)?.[1] || null;
+}
+function withoutParameters(value) {
+  return clean(value).split(/[?#]/, 1)[0];
+}
+function aiLanding(value) {
+  const pathname = withoutParameters(value);
+  if (pathname === "/") return pathname;
+  if (!/^\/(?:blog\/)?[a-z0-9-]+\/?$/.test(pathname)) return "(unknown)";
+  return pathname.replace(/\/$/, "");
+}
+function privateReportField(key, value) {
+  if (typeof value !== "string") return value;
+  if (["landing_page", "page_path", "page"].includes(key)) return withoutParameters(value);
+  if (key === "session_source_medium" && /[?#]/.test(value)) return "(redacted)";
+  return value;
 }
 function metrics() { return { sessions: 0, views: 0, clicks: 0, starts: 0, resumes: 0, qualified: 0, comparisons: 0, preferences: 0 }; }
 function addEvent(target, name, count) {
@@ -74,6 +98,7 @@ function summarize(bundle) {
   const context = { external: 0, direct_or_unknown: 0, qa: 0, authentication: 0, preview_or_unknown_host: 0 };
   for (const row of sources.context.data) context[sourceBucket(row, authHosts)] += number(row, "sessions");
   const cohort = new Map(), excluded = { sessions: 0, events: 0, legacyEvents: 0 }, unknown = metrics();
+  const aiLandings = new Map();
   const getCohort = row => {
     const key = clean(row.session_source_medium), bucket = sourceBucket(row, authHosts);
     if (!cohort.has(key)) cohort.set(key, { source: key, bucket, ...metrics() });
@@ -84,6 +109,15 @@ function summarize(bundle) {
     const count = number(row, "sessions");
     if (!eligible(row)) { excluded.sessions += count; continue; }
     getCohort(row).sessions += count;
+    // This is a slice of the existing GA4 sessions, never an extra source of traffic.
+    const referral = clean(row.session_source_medium).toLowerCase().match(/^([a-z0-9.-]+)\s+\/\s+referral$/);
+    const provider = referral && aiReferrers.get(referral[1]);
+    if (provider && count > 0 && sourceBucket(row, authHosts) === "external") {
+      const landing = aiLanding(row.landing_page);
+      const key = provider + "|" + landing;
+      if (!aiLandings.has(key)) aiLandings.set(key, { provider, landing, sessions: 0 });
+      aiLandings.get(key).sessions += count;
+    }
     const article = catalog.get(slugAt(row.landing_page));
     if (article) {
       article.sessions += count;
@@ -112,6 +146,7 @@ function summarize(bundle) {
     const entry = search.get(row.page); entry.clicks += clicks; entry.impressions += impressions; entry.weighted += position * impressions;
   }
   return { context, cohort: [...cohort.values()], articles: [...catalog.values()], unknown, historicalArticles, excluded,
+    aiLandings: [...aiLandings.values()].sort((a, b) => b.sessions - a.sessions || a.provider.localeCompare(b.provider) || a.landing.localeCompare(b.landing)),
     search: [...search.values()].map(row => ({ page: row.page, clicks: row.clicks, impressions: row.impressions, ctr: row.impressions ? row.clicks / row.impressions : null, position: row.impressions ? row.weighted / row.impressions : null })) };
 }
 function render(bundle, result = summarize(bundle)) {
@@ -122,21 +157,29 @@ function render(bundle, result = summarize(bundle)) {
     `## Исторический контекст GA4: ${window("context")}`);
   table(["Категория", "Сессии"], [["Известный внешний источник на production", result.context.external], ["Direct / неизвестный источник на production", result.context.direct_or_unknown], ["Исключено: QA / internal", result.context.qa], ["Исключено: источник авторизации", result.context.authentication], ["Исключено: preview / неизвестный hostname", result.context.preview_or_unknown_host]]);
   write("Исторические гостевые посещения владельца нельзя надёжно исключить задним числом. Direct показан отдельно и не объявлен ни новой аудиторией, ни тестовым трафиком.");
-  table(["Статья: исторический вход из поиска", "Источник", "Сессии"], result.historicalArticles.length ? result.historicalArticles.map(row => [row.slug, row.source, row.sessions]) : [["Нет зарегистрированных входов в статьи", "—", 0]]);
+  table(["Статья: исторический вход из поиска", "Источник", "Сессии"], result.historicalArticles.length ? result.historicalArticles.map(row => [row.slug, privateReportField("session_source_medium", row.source), row.sessions]) : [["Нет зарегистрированных входов в статьи", "—", 0]]);
   write(`## Измеряемое окно v2: ${window("events")}`, "", "Сессии, события и попытки — разные единицы. Новые старты: quiz_start + daily_start + comparison_start; Daily Continue не добавляется к новым стартам. Проценты конверсии из этих агрегатов не рассчитываются.");
-  table(["Источник", "Сессии", "Новые старты", "Qualified play", "Daily Continue", "This or That: первое предпочтение"], result.cohort.map(row => [row.source, row.sessions, row.starts, row.qualified, row.resumes, row.comparisons]));
-  write("Qualified play сохраняет критерии Classic/Time Attack и Daily. This or That учитывает подтверждённые предпочтения отдельно; до внедрения этих событий отсутствие строк не доказывает отсутствие участия.", "",
+  table(["Источник", "Сессии", "Новые старты", "Qualified play", "Daily Continue", "This or That: первое предпочтение"], result.cohort.map(row => [privateReportField("session_source_medium", row.source), row.sessions, row.starts, row.qualified, row.resumes, row.comparisons]));
+  write("Qualified play сохраняет критерии Classic/Time Attack и Daily. This or That учитывает подтверждённые предпочтения отдельно; до внедрения этих событий отсутствие строк не доказывает отсутствие участия.", "");
+  write(`## Переходы из ИИ-сервисов за ${window("landings")}`, "",
+    "GA4 уже учитывает эти сессии в общей таблице. Здесь показаны переходы с известным источником referral. По ним нельзя определить число упоминаний, рекомендаций или показов в ответах.");
+  if (result.aiLandings.length) {
+    table(["Сервис", "Страница входа", "Сессии"], result.aiLandings.map(row => [row.provider, row.landing, row.sessions]));
+  } else {
+    write("", "За этот период GA4 не зарегистрировал сессий с распознанными источниками ИИ.", "");
+  }
+  write(
     "## Статья → игра в том же измеряемом окне", "", "Просмотры статьи определяются по page_path. Начало/участие связывается со статьёй только через сохранённый article_slug CTA; landing_page не подставляется вместо него. Сессия могла содержать несколько просмотров, кликов и попыток.");
   table(["Статья", "Вход из поиска", "Direct / неизвестный вход", "Другие входы", "Просмотры v2", "CTA", "Старты", "Qualified play", "Первое предпочтение"], result.articles.map(row => row.publishedOn > bundle.sources.events.to ? [row.slug + " (ещё не опубликована в окне)", ...Array(8).fill("—")] : [row.slug, row.organic, row.direct, row.other, row.views, row.clicks, row.starts, row.qualified, row.comparisons]).concat([["Статья неизвестна", "—", "—", "—", "—", result.unknown.clicks, result.unknown.starts, result.unknown.qualified, result.unknown.comparisons]]));
   write(`Из измеряемого окна исключено: ${result.excluded.sessions} сессий и ${result.excluded.events} событий QA/auth/preview; отдельно исключено ${result.excluded.legacyEvents} событий без analytics_version=2.`, "",
     `## Search Console: ${window("search")}`, "", "Постраничные данные Google показаны отдельно от GA4. Клик поиска не приравнивается к сессии или игре. Для стандартных данных Search Console используется Pacific Time.");
-  table(["URL", "Клики", "Показы", "CTR", "Позиция"], result.search.map(row => [row.page, row.clicks, row.impressions, row.ctr === null ? "—" : `${(row.ctr * 100).toFixed(2)}%`, row.position?.toFixed(2) || "—"]));
+  table(["URL", "Клики", "Показы", "CTR", "Позиция"], result.search.map(row => [withoutParameters(row.page), row.clicks, row.impressions, row.ctr === null ? "—" : `${(row.ctr * 100).toFixed(2)}%`, row.position?.toFixed(2) || "—"]));
   write("## Границы вывода", "", "- Последние дни могут пересчитываться в течение 24–48 часов; дата запроса не является датой окончательной обработки.",
     "- 18 октября — день выпуска v2 и диагностики. Версия/источник не доказывают, что каждый отдельный посетитель является внешним человеком.",
     "- Блокировщики, отсутствие согласия, потеря соединения и новая вкладка/устройство могут разрывать цепочку. Число событий не заменяет серверную статистику и не доказывает причинность.",
     "- Отсутствующая статья остаётся неизвестной. Старые параметры и источники не исправляются задним числом.", "",
     "## Воспроизводимость", "", "Запросы и правила: frontend/scripts/report-growth.cjs и docs/seo/growth-analytics.md. Данные ниже — агрегаты; учётные данные и индивидуальные идентификаторы не требуются.", "",
-    "<details><summary>Исходные агрегаты и периоды</summary>", "", "```json", JSON.stringify(bundle, null, 2), "```", "", "</details>", "");
+    "<details><summary>Агрегаты и периоды без параметров URL</summary>", "", "```json", JSON.stringify(bundle, privateReportField, 2), "```", "", "</details>", "");
   return lines.join("\n");
 }
 function main() {

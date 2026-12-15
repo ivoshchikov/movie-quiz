@@ -1,3 +1,11 @@
+## Search recovery and playable examples — 15 December 2026
+
+Classic on the home page shows a public example for the selected category. Each of the four category pages has the same sample as its home selection, including a [licensed TV example](seo/tv-series-sample.md). Changing category clears the sample answer. Only Play enters a timed game. Difficulty values still come from the live catalogue.
+
+The rules page compares time limits, the task and guest access before the detailed rules. The home page links to six editorial guides in the initial response. A build check compares those titles and URLs to the post catalogue. Every article footer offers all four picture quizzes. The December cinema calendar, the thriller watchlist and the Whalefall explainer keep their original publication dates and URLs. The science fiction guide only changes a calendar link.
+
+The [growth report](seo/growth-analytics.md) breaks out known AI referral sessions by landing page. It uses existing aggregates and excludes regular Google and Bing search from that breakdown. Search Console generative AI figures overlap web search. Keep both separate from named recommendations and from crawler visits. Track changes to impressions, visits and qualified games independently. The deployment check verifies HTTP publication only.
+
 ## Cloudflare Web Analytics — 5 December 2026
 
 The owner requested configuring browser Web Analytics after reviewing edge HTTP statistics. Use Cloudflare's zone-level automatic injection for hard-quiz.com, with worldwide coverage (lite=false), rather than inserting a second beacon into React. The beacon has built-in SPA navigation measurement. Permit only its script origin, https://static.cloudflareinsights.com, in the existing script-src-elem policy; automatic collection uses /cdn-cgi/rum on the site's origin.

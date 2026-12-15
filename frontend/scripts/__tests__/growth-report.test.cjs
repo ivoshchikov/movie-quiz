@@ -22,6 +22,62 @@ test("separates external, direct, auth, QA and preview without inventing owner i
   assert.equal(result.excluded.events, 18);
   assert.equal(result.excluded.legacyEvents, 9);
 });
+test("groups recognized AI referral sessions by service and landing without adding traffic", () => {
+  const bundle = fixture();
+  bundle.sources.landings.data.push(
+    session("ChatGPT.com / Referral", 2, { landing_page: "/blog/sample-film/?utm_source=chatgpt.com" }),
+    session("chat.openai.com / referral", 3, { date: "2026-10-20", landing_page: "/blog/sample-film#plot" }),
+    session("chatgpt.com / referral", 1, { landing_page: "/movie-quiz" }),
+    session("www.perplexity.ai / referral", 2, { hostname: "www.hard-quiz.com", landing_page: "/" }),
+    session("perplexity.ai / referral", 2, { landing_page: "/?from=test" }),
+    session("gemini.google.com / referral", 3, { landing_page: "(not set)" }),
+    session("copilot.microsoft.com / referral", 2, { landing_page: "//unknown.example/path" }),
+    session("claude.ai / referral", 7, { landing_page: "/actor-quiz/" }),
+  );
+  const result = summarize(bundle);
+  assert.deepEqual(result.aiLandings, [
+    { provider: "Claude", landing: "/actor-quiz", sessions: 7 },
+    { provider: "ChatGPT", landing: "/blog/sample-film", sessions: 5 },
+    { provider: "Perplexity", landing: "/", sessions: 4 },
+    { provider: "Gemini", landing: "(unknown)", sessions: 3 },
+    { provider: "Copilot", landing: "(unknown)", sessions: 2 },
+    { provider: "ChatGPT", landing: "/movie-quiz", sessions: 1 },
+  ]);
+  assert.equal(result.cohort.reduce((sum, row) => sum + row.sessions, 0), 32);
+  assert.equal(result.articles[0].sessions, 15);
+  assert.equal(result.articles[0].starts, 0);
+  assert.equal(result.excluded.sessions, 2);
+  assert.match(render(bundle, result), /\| ChatGPT \| \/blog\/sample-film \| 5 \|/);
+});
+test("keeps unknown, ordinary search, invalid hosts, QA, auth, previews and event-only traffic out of AI referrals", () => {
+  const bundle = fixture();
+  bundle.authenticationHosts.push("claude.ai");
+  const sources = [
+    "google / organic", "www.google.com / referral", "bing.com / referral", "openai.com / referral",
+    "chatgpt.com.evil.example / referral", "notchatgpt.com / referral", "chatgpt.com@example.com / referral",
+    "https://chatgpt.com / referral", "chatgpt.com / referral / extra", "chatgpt.com / cpc",
+    "chatgpt.com / internal", "chatgpt.com / (not set)", "claude.ai / referral",
+  ];
+  bundle.sources.landings.data.push(...sources.map(source => session(source, 1)),
+    session("chatgpt.com / referral", 2, { hostname: "preview.example" }),
+    session("gemini.google.com / referral", 0));
+  bundle.sources.events.data.push(event("quiz_start", 2, { session_source_medium: "chatgpt.com / referral" }));
+  const result = summarize(bundle);
+  assert.deepEqual(result.aiLandings, []);
+  assert.equal(result.excluded.sessions, 6);
+  assert.match(render(bundle, result), /не зарегистрировал сессий с распознанными источниками ИИ/);
+});
+test("omits URL parameters and fragments from the rendered tables and embedded inputs", () => {
+  const bundle = fixture();
+  bundle.sources.landings.data.push(session("chatgpt.com / referral", 1, { landing_page: "/blog/sample-film?token=secret-a#secret-b" }));
+  bundle.sources.landings.data.push(session("chatgpt.com?secret-c / referral", 2));
+  bundle.sources.events.data[0].page_path += "#secret-d";
+  bundle.sources.search.data[0].page += "?secret-e";
+  const text = render(bundle);
+  assert.doesNotMatch(text, /secret-/);
+  assert.match(text, /\| ChatGPT \| \/blog\/sample-film \| 1 \|/);
+  assert.match(bundle.sources.landings.data[3].landing_page, /secret-a/);
+});
 test("does not infer article association from an article landing; resumes and comparisons stay distinct", () => {
   const result = summarize(fixture()), article = result.articles[0], cohort = result.cohort.find(row => row.source === "bing / organic");
   assert.equal(article.views, 7); assert.equal(article.organic, 4); assert.equal(article.direct, 6);

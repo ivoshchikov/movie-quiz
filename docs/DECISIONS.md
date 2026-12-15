@@ -1,3 +1,9 @@
+## Search recovery and game discovery — 15 December 2026
+
+Prioritise the existing quiz entry points and high-intent reader questions. Preserve the canonical URLs and refresh time-sensitive guidance in place. Maintain a small curated list of guides after the game controls and review its seasonal choices when the release window ends. Use plain links in the initial HTML. Keep the blog and its artwork out of the home page bundle by validating the small guide list during the build.
+
+Keep samples outside the live question bank, scoring, attempt creation and analytics qualification. Use the existing category names for matching. No static sample can enable an unavailable game. Keep numeric difficulty settings backed by the live source. Keep all existing consent, advertising and authentication boundaries. Named AI referrals are a subset of existing sessions, and a referral alone cannot establish what an assistant recommended.
+
 ## Cloudflare aggregate measurements authorized — 5 December 2026
 
 After seeing that Hard Quiz had no browser RUM data, the owner requested setup of Cloudflare Web Analytics. Configure the free aggregate product for the production domain, including European traffic, and retain its default SPA support. Keep the existing GA4 and first-party counter consent gates and Adsterra restrictions. Do not treat this as authorization to grant those permissions automatically or to add a blocking consent overlay. Source changes and live verification remain separate release steps; the implementation PR records the checks.

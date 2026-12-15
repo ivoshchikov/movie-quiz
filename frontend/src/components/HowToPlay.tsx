@@ -30,7 +30,13 @@ export default function HowToPlay() {
     <article className="hq-panel hq-howto" aria-labelledby="howto-heading">
       <header className="hq-howto-intro">
         <h1 id="howto-heading">How to play</h1>
-        <p>Four ways to play. Choose a mode and get started.</p>
+        <p>Four ways to play. Choose by the clock, the kind of question and whether you want to sign in.</p>
+        <nav className="hq-mode-guide" aria-label="Compare game modes">
+          <Link to="/"><strong>Classic</strong><span>Identify a still or a face from four choices. The timer resets for each question.</span><small>Guest play</small></Link>
+          <Link to="/time-attack"><strong>Time Attack</strong><span>Race one continuous clock. Skipping a question costs three seconds.</span><small>Guest play</small></Link>
+          <Link to="/this-or-that"><strong>This or That</strong><span>Pick your favourites from ten pairs of photos. No timer or wrong answers.</span><small>Guest play</small></Link>
+          <Link to="/daily"><strong>Daily Challenge</strong><span>Answer one shared question per day. A new one arrives at midnight US Central.</span><small>Sign-in required</small></Link>
+        </nav>
         <div className="hq-howto-actions">
           <Link to="/" className="hq-primary">Choose a game <SiteIcon name="arrow" /></Link>
         </div>

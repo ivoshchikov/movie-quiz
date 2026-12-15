@@ -2,7 +2,20 @@
 
 Prepared on 2026-10-15 for the owner's explicit instruction to write and publish this article. This record covers the article only. A prepared branch is not a confirmed publication: the pull request must record successful CI, merge, Vercel production status and live HTTP/browser verification before the release is reported as complete.
 
-## Reader task and search intent
+## 2026-12-15 revision · the real encounter and the fictional dive
+
+The original publication date remains October 15, 2026. The headline and search title now read “Is Whalefall Based on a True Story or a Book?” at the same [canonical URL](https://hard-quiz.com/blog/is-whalefall-based-on-a-book). The December 15 Search Console review identified repeated searches for the true-story question. The opening and first section now answer it before the edition details, preserving the existing fragment IDs. One guide serves both questions.
+
+On December 15, 2026 we checked the following sources.
+
+- [Disney's D23 production account](https://d23.com/behind-the-scenes-of-20th-century-studios-whalefall-a-survival-thriller-with-heart/) traces the premise to footage of kayakers near a humpback. The dive involving a sperm whale belongs to the novel. Avoid suggesting that the kayakers were swallowed, that the fictional diver is a documented survivor, or that expert consultation proves the survival scenario.
+- [Simon & Schuster](https://www.simonandschuster.com/books/Whalefall/Daniel-Kraus/9781665918169) categorizes the book as fiction and confirms the edition details below. [Kraus's book page](https://www.danielkraus.com/books/whalefall/) confirms the August 8, 2023 publication. Warn readers about the publisher's reading guide.
+- [NPR](https://www.ctpublic.org/2023-08-13/author-daniel-kraus-on-his-new-thriller-whalefall) covers the research, chapter headings, title and shifts in time. [The Talks](https://the-talks.com/interview/daniel-kraus/) explains how the writers condensed the flashbacks. Whether a piece of advice sounds like a clue depends on when you hear it. This is our reading-order argument, with a specific comparison readers can make without knowing the ending. [NOAA](https://oceanservice.noaa.gov/facts/whale-fall.html) supports the ecological definition.
+- [20th Century Studios](https://www.20thcenturystudios.com/movies/whalefall) confirms the cast, writing credits, US PG-13 rating, October 16 theatrical opening, runtime of 106 minutes and December 1 digital purchase release. The US listing gave no subscription date. The illustrative 8 p.m. start plus 106 minutes excludes breaks and previews. No playback test or personal viewing is claimed.
+
+The same Hard Quiz cover and share art remain in use. The original October media record below is historical. The [November retirement record](./image-rights-retirement-2026-11-09.json) supersedes the inline still, and the current [poster registry](../../frontend/src/blog/moviePosters.json) intentionally lists no replacement for `whalefall-coast`. No new image is introduced. Validation and deployment evidence for the revision belong with the recovery PR.
+
+## Original October reader task and search intent
 
 - URL: https://hard-quiz.com/blog/is-whalefall-based-on-a-book
 - Headline: Is Whalefall Based on a Book? A Spoiler-Free Guide to the Movie
@@ -13,7 +26,7 @@ Prepared on 2026-10-15 for the owner's explicit instruction to write and publish
 - This complements the 2026 horror watchlist; it does not compete with that page's broad recommendations intent. The yearless URL can remain useful after theatrical release.
 - No screening or full-book reading is claimed. The article identifies its source-based method and AI assistance. No fictional human author, rating or review schema is introduced.
 
-## Fact checks
+## Original fact checks
 
 | Claim | Primary evidence | Editorial handling |
 |---|---|---|
@@ -25,7 +38,7 @@ Prepared on 2026-10-15 for the owner's explicit instruction to write and publish
 
 The article uses original wording and no direct interview quotations. Reading-order advice is editorial advice, not an official prerequisite. Conflicting interviews about the author's personal family experience are not used to label the story autobiographical.
 
-## Images
+## Original October images
 
 The cover is an original code-drawn vector illustration of a book, filmstrip and abstract ocean. It is not a movie still, book-cover reproduction or synthetic portrayal of a real performer. Its visible caption identifies it as an illustration. The article also includes the owner-supplied film frame documented below.
 
