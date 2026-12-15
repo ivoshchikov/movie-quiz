@@ -70,7 +70,14 @@ const ensureDir =
     root: path.dirname(ROOT), publicDir: path.join(ROOT, "public"), ledger,
   });
   const featured = JSON.parse(fs.readFileSync(path.join(ROOT, "src/featuredPostMetadata.json"), "utf8"));
-  if (!posts.some(post => post.slug === featured.slug && post.title === featured.title)) throw new Error("Homepage featured article metadata is out of date");
+  if (!featured.length || new Set(featured.map(item => item.slug)).size !== featured.length) {
+    throw new Error("Homepage guides must have distinct articles");
+  }
+  for (const item of featured) {
+    if (!posts.some(post => post.slug === item.slug && post.title === item.title)) {
+      throw new Error(`Homepage article metadata is out of date for ${item.slug}`);
+    }
+  }
   const sorted = sortBlogPosts(posts);
 
   const escape = (s = "") =>

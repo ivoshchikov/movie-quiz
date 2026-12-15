@@ -21,6 +21,19 @@ for (const entry of publicPages) test(`first response for ${entry.path} has read
       await expect(links.locator(`a[href="${target}"]`)).toBeVisible();
     }
   }
+  if (entry.path === "/") {
+    const guides = page.getByRole("navigation", { name: "From the blog" });
+    for (const slug of ["december-2026-movie-releases", "dune-part-three-what-to-watch-first", "avengers-doomsday-what-to-watch-first", "alternative-christmas-movies", "best-thriller-movies-2026", "is-whalefall-based-on-a-book"]) {
+      await expect(guides.locator(`a[href="/blog/${slug}"]`)).toBeVisible();
+    }
+    await expect(page.getByRole("group", { name: "Sample answers" }).getByRole("button")).toHaveCount(4);
+  }
+  if (entry.path === "/how-to-play") {
+    const guide = page.getByRole("navigation", { name: "Compare game modes" });
+    await expect(guide.getByRole("link")).toHaveCount(4);
+    await expect(guide.getByText("Guest play")).toHaveCount(3);
+    await expect(guide.locator('a[href="/daily"]')).toContainText("Sign-in required");
+  }
   if (entry.path === "/daily") expect(readFileSync("dist/daily.html", "utf8")).not.toContain("correct_answer");
   await context.close();
 });

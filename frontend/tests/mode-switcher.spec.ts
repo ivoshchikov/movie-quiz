@@ -36,7 +36,7 @@ for (const width of [320, 1440]) test(`direct mode links stay passive and open t
   expect(calls.filter(c => /^(quiz_start|daily_begin|time_attack_start|this_that_open|submit_daily_answer)$/.test(c.name))).toEqual([]);
 });
 for (const width of [1440, 768, 390, 320]) for (const theme of ['dark', 'light', 'christmas']) {
-  test(`four equal modes and passive previews in ${theme}, ${width}px`, async ({ page }, info) => {
+  test(`four equal modes and session-free previews in ${theme}, ${width}px`, async ({ page }, info) => {
     const calls = await options(page);
     await page.addInitScript(t => localStorage.setItem('hard-quiz-theme', t), theme);
     await page.setViewportSize({ width, height: 900 });
@@ -49,7 +49,11 @@ for (const width of [1440, 768, 390, 320]) for (const theme of ['dark', 'light',
     for (const name of ['Classic', 'Time Attack', 'This or That', 'Daily']) {
       await modes.getByRole('radio', { name, exact: true }).click();
       await expect(modes.getByRole('radio', { name, exact: true })).toHaveAttribute('aria-checked', 'true');
-      await expect(page.getByRole('figure', { name: new RegExp(`^${name} preview:`) })).toBeVisible();
+      if (name === 'Classic') {
+        await expect(page.getByRole('group', { name: 'Sample answers' })).toBeVisible();
+      } else {
+        await expect(page.getByRole('figure', { name: new RegExp(`^${name} preview:`) })).toBeVisible();
+      }
       await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       expect(calls.filter(c => /^(quiz_start|daily_begin|time_attack_start|this_that_open|submit_daily_answer)$/.test(c.name))).toEqual([]);
