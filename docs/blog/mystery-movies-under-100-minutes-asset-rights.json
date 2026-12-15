@@ -1,0 +1,14 @@
+{
+  "/blog-assets/mystery-movies-under-100-minutes.webp": {
+    "basis": "original_code_artwork",
+    "article": "mystery-movies-under-100-minutes",
+    "sourceCode": "docs/blog/artwork/mystery-movies-under-100-minutes.py",
+    "sha256": "2d4d30bf10b60f4295a127c6abf86a8de09dbcc395016fab9d54c1e598d85ff9"
+  },
+  "/blog-assets/mystery-movies-under-100-minutes-640.webp": {
+    "basis": "original_code_artwork",
+    "article": "mystery-movies-under-100-minutes",
+    "sourceCode": "docs/blog/artwork/mystery-movies-under-100-minutes.py",
+    "sha256": "168fcd9c8fda1d716e107751fa9aa4542a292f78ecd90375f0587caf7ac197dd"
+  }
+}
