@@ -1,0 +1,14 @@
+{
+  "/blog-assets/find-a-movie-you-cant-remember.webp": {
+    "basis": "original_code_artwork",
+    "article": "find-a-movie-you-cant-remember",
+    "sourceCode": "docs/blog/artwork/find-a-movie-you-cant-remember.py",
+    "sha256": "e16c1b4bc943b6e0e9d9c3d986aada86efaaa45063da8203306b9863081bb3f7"
+  },
+  "/blog-assets/find-a-movie-you-cant-remember-640.webp": {
+    "basis": "original_code_artwork",
+    "article": "find-a-movie-you-cant-remember",
+    "sourceCode": "docs/blog/artwork/find-a-movie-you-cant-remember.py",
+    "sha256": "da227f7a979684b10b9983e5aa8c29263427f9c25c9d0534441c1ba8300b5d9f"
+  }
+}
