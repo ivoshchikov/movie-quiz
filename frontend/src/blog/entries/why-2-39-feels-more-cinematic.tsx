@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import type { BlogPost } from "../types";
 import ArticleImage from "../components/ArticleImage";
 import FrameComparison from "../components/FrameComparison";
@@ -68,6 +69,7 @@ const post: BlogPost = {
     <h2 id="when-to-use" tabIndex={-1}>When another ratio works better</h2>
     <p>A tall doorway, a face filling the image or a video meant to be held vertically may need a different shape. Ask which relationship the scene needs to preserve. A wide room may matter in one shot; the height above a person may matter in the next. 16:9 and 1.85:1 leave filmmakers plenty of expressive choices.</p>
     <div className="hq-article-takeaway"><h3>A question for the next film you watch</h3><p>When you notice a wide shot, look at both edges before calling it cinematic. What would disappear in a centered crop, and would losing it change your reading of the scene? That is a more useful test than the presence of black bars.</p></div>
+    <p>If the composition is all you remember, use our <Link to="/blog/find-a-movie-you-cant-remember">guide to finding a movie from a frame or scene</Link> to turn it into a search.</p>
   </>,
 };
 export default post;

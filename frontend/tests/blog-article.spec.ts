@@ -199,8 +199,10 @@ test("related articles use a common topic on movie guides and explainers", async
   await page.goto(url(2));
   await expect(page.getByRole("heading", { name: "Related articles", exact: true })).toBeVisible();
   const related = page.locator(".hq-article-card");
-  await expect(related).toHaveCount(1);
-  await expect(related).toHaveAttribute("href", "/blog/imax-vs-standard-cinema");
+  await expect(related).toHaveCount(2);
+  await expect(related.and(page.locator('a[href="/blog/find-a-movie-you-cant-remember"]'))).toHaveCount(1);
+  await expect(related.and(page.locator('a[href="/blog/imax-vs-standard-cinema"]'))).toHaveCount(1);
+  await expect(page.locator(".hq-article-prose").getByRole("link", { name: "guide to finding a movie from a frame or scene" })).toHaveAttribute("href", "/blog/find-a-movie-you-cant-remember");
 });
 
 test("Back restores an unfragmented article's reading position after a related link", async ({ page }) => {
