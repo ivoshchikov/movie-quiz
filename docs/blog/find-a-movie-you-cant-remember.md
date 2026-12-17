@@ -28,3 +28,7 @@ Original Hard Quiz film-strip drawing implemented with geometric shapes in [the 
 The fixture Cloudflare production-profile build, ESLint, TypeScript, 51 publication tests and 15 Cloudflare production tests passed. `seo:check` found 39 pages and 252 image checks with zero errors. Local HTTP and Chromium without JavaScript confirmed the article title, canonical, indexability, BlogPosting, four-row table, cover decoding, keyboard links and external link attributes at 320, 390 and 1440 pixels. Confirmed incoming links from the blog index and the aspect-ratio guide, and entries in RSS and sitemap. Re-rendered both covers and confirmed byte equality and ledger hashes.
 
 All 71 Playwright scenarios for the blog collection, articles and image rights passed.
+
+## Independent editorial review
+
+Repeated both queries in all three pairs on December 17. BFI, AFI Silver, NFSA and Criterion support the titles and details used here. Streaming offers and playback are outside the article's subject. The reviewer put the entire refined piano query in the article, clarified how to use context when a face looks familiar and explained how to distinguish a remake from another cut of the same film. The verification note identifies the search trials as text searches.
