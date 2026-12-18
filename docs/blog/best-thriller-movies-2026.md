@@ -80,3 +80,9 @@ Validation and release evidence are maintained in the publication PR. Repository
 - Browser checks pass at 1440/768 dark, 390 light, 320 dark and 390 Halloween. No page errors or horizontal overflow; native contents links focus the target; cover decodes at 1200×675 with preserved ratio. Desktop/mobile screenshots and both artwork variants were visually inspected. The comparison uses two columns so descriptions remain readable on narrow screens.
 - Cover: 33,426 bytes, SHA-256 `fef8df0c680a6880eeec2a1d51383bba7dfed2c49363595b10dbb402d892350e`. Social image: 33,188 bytes, SHA-256 `c3b7c708d1b20a12e2028daf0741949632b9740a60bbd94b8ecae6b0b1138bc0`.
 - Local checks use fixture API origins, intercept analytics and avoid creating production game attempts or scores. A successful local check is separate from a confirmed public deployment.
+
+## 18 December 2026 · reader challenge
+
+The finish planner uses the seven existing runtimes and targets the existing film headings. An earlier end means tomorrow. In a 120-minute slot with a ten-minute break, Primetime fits exactly, Apex leaves 12 minutes and The Rip runs five minutes over. A separate clue leaves 100 minutes for Apex. Checked the linked studio and provider material for the clues. Keep the 15 December US availability date.
+
+The original URL, publication date, source links and artwork stay in place. Only the modification date changes. Three first guesses feed a local score, with explanations and a link to the picture quiz. See the 320px reader-round tests in `frontend/tests/discovery.spec.ts` and the generated publication checks.

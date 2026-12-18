@@ -1,3 +1,4 @@
+import CategoryQuestionPreview from "../../components/CategoryQuestionPreview";
 import { Link } from "react-router-dom";
 import type { BlogPost } from "../types";
 import ArticleImage from "../components/ArticleImage";
@@ -21,7 +22,7 @@ const post: BlogPost = {
   seoTitle: "Is Whalefall Based on a True Story or a Book?",
   excerpt: "Jay Gardiner's dive is fictional. A kayaking video inspired Daniel Kraus's novel. Should you read it first if the film cuts so many flashbacks?",
   date: "2026-10-15",
-  modified: "2026-12-15",
+  modified: "2026-12-18",
   tags: ["Streaming & New Releases", "Thriller", "2020s"],
   coverUrl: "https://hard-quiz.com" + coverPath,
   listingCoverUrl: "https://hard-quiz.com" + coverPath,
@@ -57,6 +58,8 @@ const post: BlogPost = {
     <p>According to <ExternalLink href={sources.inspiration}>Disney's D23 account of the film's origins</ExternalLink>, Kraus saw footage of two kayakers who came close to ending up in a humpback whale's mouth. He wondered how far he could take that premise. In the novel, the kayakers give way to a lone scuba diver and the humpback becomes a sperm whale.</p>
     <p>Kraus told <ExternalLink href={sources.npr}>NPR</ExternalLink> he spent about three months interviewing whale scientists and diving experts. The research helped him invent the predicament. The actual footage stops well short of the question that drives the thriller — what could someone do <em>inside</em> a whale?</p>
 
+    <p>Here’s a way to check a clip someone sends you. Look for the boat before you look for the whale. Two people sitting above the water match the starting point Kraus described. A diver already underwater, looking for his father, belongs to Jay’s story. The video can help explain where the idea came from. It can’t tell you how to survive the next scene.</p>
+
     <h2 id="the-book" tabIndex={-1}>Which book is Whalefall based on?</h2>
     <dl className="hq-movie-facts">
       <div><dt>Original novel</dt><dd><em>Whalefall</em> by Daniel Kraus</dd></div>
@@ -86,6 +89,27 @@ const post: BlogPost = {
     <h2 id="title-meaning" tabIndex={-1}>What does “whalefall” mean?</h2>
     <p>A <ExternalLink href={sources.whaleFall}>whale fall, as NOAA explains</ExternalLink>, is the carcass of a whale that sinks to the ocean floor, where it can support a community of organisms. It is a real ecological term.</p>
     <p>In his NPR interview, Kraus connects that process to the things a person leaves behind. It's a useful thought to take into a story about a son who goes diving in search of his father.</p>
+
+    <CategoryQuestionPreview editorial="movie" title="Whalefall fact check" path="/blog/is-whalefall-based-on-a-book#reader-quiz" questions={[
+      {
+        prompt: "What was in the clip that gave Daniel Kraus the idea?",
+        choices: ["A scuba diver", "A research ship", "Two kayakers", "A stranded whale"],
+        answer: "Two kayakers",
+        explanation: "Kraus took the near miss in the video and imagined a much longer ordeal.",
+      },
+      {
+        prompt: "Which whale did the author choose for the novel?",
+        choices: ["A sperm whale", "A humpback", "A blue whale", "A grey whale"],
+        answer: "A sperm whale",
+        explanation: "The humpback belongs to the video. Jay’s fictional dive involves a sperm whale.",
+      },
+      {
+        prompt: "Where would a biologist look for a whale fall?",
+        choices: ["On a beach", "In a deep current", "At the surface", "On the seabed"],
+        answer: "On the seabed",
+        explanation: "The sunken carcass feeds a community on the ocean floor.",
+      },
+    ]} />
 
     <h2>A movie question before your next watch</h2>
     <p>Enjoy recognizing a film from a single image? Try <Link to="/">Hard Quiz's movie and actor quizzes</Link> as a guest, or sign in for the day's shared <Link to="/daily">Daily Challenge</Link>.</p>

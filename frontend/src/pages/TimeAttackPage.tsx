@@ -69,7 +69,7 @@ export function TimeAttackSetup({ embedded = false }: { embedded?: boolean }) {
           onDifficultyChange={key => select(category.id, key)}
         />
         <div className="hq-rule-summary"><span>+2 correct</span><span>−1 wrong</span><span>Skip −3 s</span></div>
-        <p className="hq-mode-warning">One continuous timer, including loading and time away.</p>
+        <p className="hq-mode-warning">One continuous timer, including loading and time away. {category.bank_size.toLocaleString("en-US")} {category.bank_size === 1 ? "question" : "questions"} available.</p>
         {authLoading && <p role="status">Checking account…</p>}
         {authError && <p role="alert">Your sign-in status could not be checked. <button className="hq-inline-action" onClick={retrySession}>Retry sign-in check</button></p>}
         {user && (!profileReady || profileError || !hasNickname) && <p>{profileError ? <button className="hq-inline-action" onClick={retryProfile}>Retry player details</button> : !profileReady ? "Loading player details…" : <button className="hq-inline-action" onClick={chooseNickname}>Choose your nickname to play</button>}</p>}

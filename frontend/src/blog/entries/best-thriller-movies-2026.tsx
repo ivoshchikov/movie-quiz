@@ -1,3 +1,5 @@
+import FinishBy from "../components/FinishBy";
+import CategoryQuestionPreview from "../../components/CategoryQuestionPreview";
 import { Link } from "react-router-dom";
 import type { BlogPost } from "../types";
 import ArticleImage from "../components/ArticleImage";
@@ -43,9 +45,9 @@ const post: BlogPost = {
   slug: "best-thriller-movies-2026",
   title: "Best Thriller Movies of 2026 to Watch Tonight",
   seoTitle: "Best Thriller Movies of 2026 to Watch Tonight",
-  excerpt: "Pick a heist, a chase or a conspiracy. Compare seven 2026 thrillers by the tension they build, when you’ll finish and where to watch in the US.",
+  excerpt: "Set a start time, a deadline and a break to see which of seven 2026 thrillers fit tonight. Compare heists, chases and conspiracies with US viewing links.",
   date: "2026-10-22",
-  modified: "2026-12-15",
+  modified: "2026-12-18",
   tags: ["Streaming & New Releases", "Thriller", "2020s"],
   coverUrl: "https://hard-quiz.com" + coverPath,
   listingCoverUrl: "https://hard-quiz.com" + coverPath,
@@ -103,6 +105,9 @@ const post: BlogPost = {
         ))}</tbody>
       </table>
     </section>
+
+    <FinishBy films={picks} />
+    <p>Ten minutes for the kettle changes the recommendation. In a two-hour window, <em>The Rip</em> misses the deadline by five minutes. <em>Primetime</em> lands exactly on it. If you also want to argue about the ending before bed, give <em>Apex</em> those spare twelve minutes.</p>
 
     <section className="hq-watchlist-entry" aria-labelledby="crime-101">
       <h2 id="crime-101" tabIndex={-1}>The tell in Crime 101</h2>
@@ -186,6 +191,27 @@ const post: BlogPost = {
       <h3>Do I need to watch anything beforehand?</h3>
       <p>All seven stand alone. You can follow <em>Crime 101</em> without reading the novella, and <em>Primetime</em> without watching the original TV show.</p>
     </section>
+
+    <CategoryQuestionPreview editorial="movie" title="Thriller clues" path="/blog/best-thriller-movies-2026#reader-quiz" questions={[
+      {
+        prompt: "A TV host has a sting to stage. Which film puts the audience in the equation?",
+        choices: ["The Weight", "Primetime", "Apex", "Crime 101"],
+        answer: "Primetime",
+        explanation: "Primetime asks who benefits when a sting makes good television.",
+      },
+      {
+        prompt: "Which film strands two colleagues on an island with their office hierarchy in tatters?",
+        choices: ["The Rip", "Disclosure Day", "Send Help", "The Weight"],
+        answer: "Send Help",
+        explanation: "In Send Help, a job title carries very little weight on the beach.",
+      },
+      {
+        prompt: "It’s 8:15 p.m. Which pick ends before ten, with five minutes for a break?",
+        choices: ["Apex", "Primetime", "Send Help", "The Rip"],
+        answer: "Apex",
+        explanation: "There are 105 minutes left. Apex uses 98, leaving two after your break.",
+      },
+    ]} />
 
     <h2>Keep the movie night going</h2>
     <p>For another survival story adapted from a novel, our <Link to="/blog/is-whalefall-based-on-a-book">Whalefall book and movie guide</Link> explains the source material. For a cinema trip, compare the <Link to="/blog/december-2026-movie-releases">December 2026 US releases</Link>.</p>

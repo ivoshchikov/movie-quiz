@@ -1,3 +1,4 @@
+import PairWarmup from "../thisThat/PairWarmup";
 import { useState } from "react";
 import type { GameMode } from "../games/modes";
 import SiteIcon from "./SiteIcon";
@@ -14,16 +15,15 @@ function Photo({ path }: { path: string }) {
 const descriptions: Record<GameMode, string> = {
   classic: "A film still with four answer choices.",
   "time-attack": "A film still, four answer choices and one continuous countdown.",
-  "this-or-that": "An example pair of portraits. Choose the one you prefer.",
+  "this-or-that": "Three practice pairs.",
   daily: "A daily calendar with one mystery question. Today’s question is revealed only after you start.",
 };
 export default function ModePreview({ mode, questionLabel = "Which movie is this?" }: { mode: GameMode; questionLabel?: string }) {
+  if (mode === "this-or-that") return <PairWarmup />;
   return <figure className={`hq-mode-preview hq-preview-${mode}`} aria-label={`${mode === "daily" ? "Daily" : mode === "classic" ? "Classic" : mode === "time-attack" ? "Time Attack" : "This or That"} preview: ${descriptions[mode]}`}>
     <div className="hq-preview-label" aria-hidden="true">Preview</div>
     <div className="hq-preview-scene" aria-hidden="true">
-      {mode === "this-or-that" ? <div className="hq-preview-pair">
-        <div><Photo path="actors/act_00001.webp" /><span>This</span></div><span className="hq-preview-or">or</span><div><Photo path="actors/act_00002.webp" /><span>That</span></div>
-      </div> : mode === "daily" ? <div className="hq-preview-calendar">
+      {mode === "daily" ? <div className="hq-preview-calendar">
         <div className="hq-preview-calendar-top"><SiteIcon name="calendar" /><span>Daily Challenge</span></div>
         <strong>?</strong><span>One question. One attempt.</span>
         <div className="hq-preview-days">{Array.from({ length: 7 }, (_, i) => <span key={i} className={i === 3 ? "is-today" : ""}>{i === 3 ? <SiteIcon name="calendar" /> : "·"}</span>)}</div>

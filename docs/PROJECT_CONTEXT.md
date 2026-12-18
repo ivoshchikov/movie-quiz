@@ -1,3 +1,9 @@
+## Practice, sharing and Classic results — 18 December 2026
+
+The home and category pages offer three practice questions each. This or That has three practice matchups on either board. Four existing guides offer a local reader round and the thriller guide calculates a time budget. These interactions stay on the page. Only the normal start controls enter live games. A result can be shared by the player across all four modes. The message includes a public entry link, never play credentials, private votes or the Daily answer.
+
+Live availability and clock examples use the existing catalogues. The [published comparison](https://hard-quiz.com/how-to-play#quiz-statistics) uses a separate dated snapshot of 4,481 recorded answers. See [method and sources](seo/practice-sources.md). The four original article URLs, dates and artwork stay in place. The home guide list adds the Scrooge comparison. Release evidence belongs in the feature PR.
+
 ## Search recovery and playable examples — 15 December 2026
 
 Classic on the home page shows a public example for the selected category. Each of the four category pages has the same sample as its home selection, including a [licensed TV example](seo/tv-series-sample.md). Changing category clears the sample answer. Only Play enters a timed game. Difficulty values still come from the live catalogue.

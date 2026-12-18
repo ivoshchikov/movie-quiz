@@ -77,3 +77,13 @@
   .hq-howto-actions { flex-direction: column; gap: 8px; }
   .hq-howto-levels th, .hq-howto-levels td { padding-inline: 6px; }
 }
+.hq-findings { border-top: 1px solid var(--hq-border); padding-top: 24px; scroll-margin-top: 24px; }
+.hq-findings-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 30px; margin: 18px 0; font-variant-numeric: tabular-nums; }
+.hq-findings-list li { display: grid; gap: 6px; grid-template-columns: 1fr auto; font-size: 13px; color: var(--hq-muted); }
+.hq-findings-list li > span { grid-column: 1 / -1; }
+.hq-findings-list strong { align-self: center; color: var(--hq-text); font-size: 16px; }
+.hq-findings-list a { display: flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--hq-purple); text-decoration: underline; text-underline-offset: 3px; }
+.hq-hit-track { height: 7px; background: var(--hq-border); border-radius: 8px; overflow: hidden; }
+.hq-hit-track span { display: block; height: 100%; background: var(--hq-purple); border-radius: 8px; }
+.hq-finding-date { font-size: 12px; }
+@media (max-width: 580px) { .hq-findings-list { grid-template-columns: 1fr; } }

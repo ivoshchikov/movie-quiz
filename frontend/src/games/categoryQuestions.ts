@@ -1,7 +1,22 @@
-import type { CategoryQuestion } from "../components/CategoryQuestionPreview";
+export type CategoryQuestion = {
+  prompt: string;
+  image: { src: string; alt: string; width: number; height: number };
+  choices: readonly [string, string, string, string];
+  answer: string;
+  explanation?: string;
+  credit: {
+    name: string;
+    source: string;
+    license: string;
+    licenseUrl?: string;
+    badge?: string;
+    legalCodeUrl?: string;
+    changes: string;
+  };
+};
 
 // Public samples are separate from the questions and scores used by Classic.
-export const categoryQuestions: Partial<Record<string, CategoryQuestion>> = {
+export const categoryQuestions: Record<string, CategoryQuestion> = {
   "movie-quiz": {
     prompt: "Which movie is this?",
     image: {

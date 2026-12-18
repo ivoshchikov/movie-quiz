@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import ShareResult from "../components/ShareResult";
 import { Dialog } from "@headlessui/react";
 import { Link, useLocation } from "react-router-dom";
 import { useAuth } from "../AuthContext";
@@ -61,6 +62,7 @@ export default function TimeAttackPlayPage() {
         <p>Run duration: {attackTime(game.elapsed_ms)}</p><p>Score time: {attackTime(game.score_time_ms!)}. Equal scores use the time to your last accepted answer.</p>
         {game.owner && game.bank_size > 0 ? <><p role="status">Saved with your account.{game.record_outcome === "first" ? " Your first record!" : game.record_outcome === "new" ? " New personal best!" : ""}</p>{game.personal_best && <p>Personal best: {game.personal_best.score} points · {attackTime(game.personal_best.score_time_ms)}</p>}</>
           : !game.owner && <p>Guest result. <Link className="hq-inline-action" to="/login?redirect=%2Ftime-attack">Log in before your next run</Link> to save records. This run stays a guest run.</p>}
+        <ShareResult path={`/time-attack?${query}`} text={`I scored ${game.score} in Hard Quiz Time Attack · ${title} · ${levelName(game.level)}. Race the clock!`} />
         <div className="hq-attack-result-actions"><Link className="hq-primary" to={`/time-attack?${query}`}>Play again <SiteIcon name="arrow" /></Link><Link className="hq-secondary" to="/">Choose another game</Link><Link className="hq-text-action" to={`/leaderboard?mode=time-attack&attack-category=${game.category_id}&level=${game.level}`}>View leaderboard</Link></div>
       </section> : <section className="hq-game hq-attack-game" aria-label="Time Attack game">
         <div className="hq-game-heading"><div><h1>Time Attack</h1><span>{title} · {levelName(game.level)}</span></div><span className="hq-question-number">Question {r?.number ?? "…"}</span></div>

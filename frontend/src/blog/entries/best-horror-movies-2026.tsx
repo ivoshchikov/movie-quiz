@@ -1,3 +1,4 @@
+import CategoryQuestionPreview from "../../components/CategoryQuestionPreview";
 import { Link } from "react-router-dom";
 import type { BlogPost } from "../types";
 import ArticleImage from "../components/ArticleImage";
@@ -23,7 +24,7 @@ const official = {
 const picks = [
   {
     id: "resident-evil", title: "Resident Evil (2026)", mood: "Action and survival horror", preparation: "New story; start here",
-    viewing: <>In theaters. <ExternalLink href={official.residentEvil}>Sony's 2026 film page</ExternalLink></>,
+    viewing: <>In theaters at the October check. <ExternalLink href={official.residentEvil}>Sony's 2026 film page</ExternalLink></>,
   },
   {
     id: "obsession", title: "Obsession", mood: "A wish with a terrible price", preparation: "None",
@@ -57,7 +58,7 @@ const post: BlogPost = {
   seoTitle: "Best Horror Movies of 2026 So Far",
   excerpt: "Seven 2026 horror films compared by where the fear begins: a room, a relationship, a pursuit or a community. Spoiler-free choices and dated US viewing notes.",
   date: "2026-10-12",
-  modified: "2026-11-21",
+  modified: "2026-12-18",
   tags: ["Streaming & New Releases", "Horror", "Thriller", "2020s"],
   coverUrl: "https://hard-quiz.com" + coverPath,
   listingCoverUrl: "https://hard-quiz.com" + coverPath,
@@ -114,6 +115,7 @@ const post: BlogPost = {
 
     <section className="hq-release-index hq-viewing-index" aria-labelledby="where-to-watch">
       <h2 id="where-to-watch" tabIndex={-1}>Where to watch these horror movies in the US</h2>
+      <p>These are the US options we found in October. A theatrical listing records that run. Open the provider link before planning a screening tonight.</p>
       <p>For a subscription movie night, start with <em>Hokum</em> or <em>Send Help</em> on Hulu, or <em>Primate</em> on Paramount+. Peacock also lists <em>Obsession</em> for streaming. <em>Backrooms</em> has digital rental and purchase options; Sony lists <em>The Bone Temple</em> on digital and disc and the new <em>Resident Evil</em> in theaters.</p>
       <table>
         <caption>US viewing options checked October 24, 2026</caption>
@@ -193,6 +195,8 @@ const post: BlogPost = {
       </>)}
     </section>
 
+    <p>Try a house rule for a mixed group. Each person gets one veto before you pick. If someone hates the thought of being unable to leave, crossing out the island in <em>Send Help</em> still leaves you with the endless rooms of <em>Backrooms</em>. Veto the feeling, and you’ll cross out both. For a group that likes a bad decision more than a locked door, we’d keep <em>Obsession</em>.</p>
+
     <h2 id="where-fear-starts" tabIndex={-1}>Decide where you want the fear to begin</h2>
     <p>Compare <em>Hokum</em> and <em>Backrooms</em> if a place is the attraction. An inn with a forbidden room suggests a boundary and a history. Repeated unfamiliar spaces make the boundary itself hard to establish. Choose between investigating a troubled location and losing confidence in a location's ordinary rules.</p>
     <p>Put <em>Obsession</em> beside <em>Send Help</em> for a less comfortable comparison of relationships. A wish tries to secure another person's affection; an island tests whether an old hierarchy can survive new needs. One turns desire into a supernatural problem, while the other gives resentment a survival setting and a comic temperature. The people are a large part of the danger in both invitations.</p>
@@ -209,6 +213,27 @@ const post: BlogPost = {
       <div><h3>Which picks can I stream with a subscription in the US?</h3><p>At the October 24 check, Hulu listed <em>Hokum</em> and the studio confirmed <em>Send Help</em> on Hulu. Paramount+'s viewing guide listed <em>Primate</em>, and Peacock's US listing and announcement identified <em>Obsession</em>. Use the <a href="#where-to-watch">viewing table and official links</a> to check your plan. An offer to rent or buy a film does not mean it is included in a subscription.</p></div>
       <div><h3>Is this a list of low-gore horror movies?</h3><p>No. <em>Primate</em>, <em>Resident Evil</em> and <em>The Bone Temple</em> have US rating advisories that explicitly include gore. A supernatural or psychological premise also does not guarantee mild content. If you have a specific limit, check the film's detailed content advisory before choosing it.</p></div>
     </section>
+
+    <CategoryQuestionPreview editorial="movie" title="Three horror clues" path="/blog/best-horror-movies-2026#reader-quiz" questions={[
+      {
+        prompt: "A doorway in a furniture showroom basement. Which film?",
+        choices: ["Hokum", "Obsession", "Primate", "Backrooms"],
+        answer: "Backrooms",
+        explanation: "Backrooms turns a very ordinary shop into a way out of the ordinary world.",
+      },
+      {
+        prompt: "A wish that works a little too well. Which film?",
+        choices: ["Obsession", "Primate", "Send Help", "Backrooms"],
+        answer: "Obsession",
+        explanation: "Obsession asks what happens when the wish comes true.",
+      },
+      {
+        prompt: "A plane wreck and a boss with little authority left. Which film?",
+        choices: ["Resident Evil", "Send Help", "Hokum", "Primate"],
+        answer: "Send Help",
+        explanation: "The island in Send Help changes who needs whom.",
+      },
+    ]} />
 
     <div className="hq-article-takeaway"><h3>Make it a movie night</h3><p>Choose one film that fits your mood, then see how much movie knowledge sticks: <Link to="/">Hard Quiz's movie and actor quizzes</Link> test recognition from images. You can also explore the <Link to="/daily">Daily Challenge</Link>, or read <Link to="/how-to-play">how the quizzes work</Link> before playing.</p></div>
   </>,
