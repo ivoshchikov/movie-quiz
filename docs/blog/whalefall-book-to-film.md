@@ -71,3 +71,9 @@ Image-addition local validation passed: production build and SEO generation, bot
 ## Maintenance
 
 Recheck viewing availability when an official home-release announcement appears; record the region and source rather than predicting a subscription date. Keep the original publication date; use `modified` only for a substantive update. The book/adaptation answer needs little maintenance. Changes in cinema availability do not require rewriting the evergreen sections. No recurring job or automatic publication schedule is enabled by this release.
+
+## 18 December 2026 · reader challenge
+
+A boat, the number of people and the type of whale help distinguish the source footage from the fictional dive. A matching scene alone cannot authenticate a clip. Rechecked the D23 account, publisher and studio against the book and film clues. No survival outcome or ending is revealed.
+
+The original URL, publication date, source links and artwork stay in place. Only the modification date changes. Three first guesses feed a local score, with explanations and a link to the picture quiz. See the 320px reader-round tests in `frontend/tests/discovery.spec.ts` and the generated publication checks.

@@ -56,3 +56,16 @@
 .hq-category-example-credit a { color: var(--hq-purple); text-decoration: underline; }
 @media(max-width:680px) { .hq-mode-preview.hq-category-example { grid-row: auto; } }
 @media(max-width:620px) { .hq-category-links-grid { grid-template-columns: minmax(0,1fr); } .hq-category-links-grid a { padding: 15px; } .hq-category-page .hq-hero h1 { font-size: 27px; } }
+.hq-bank-note { margin: 10px 0; font-size: 13px; line-height: 1.55; color: var(--hq-muted); }
+.hq-bank-note strong, .hq-snapshot strong { color: var(--hq-text); }
+.hq-warmup-meta { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px; font-size: 12px; font-weight: 600; color: var(--hq-purple); margin-bottom: 6px; }
+.hq-category-example .hq-warmup-next { min-height: 44px; margin: 8px 0 0; width: 100%; }
+.hq-category-example-result a { text-decoration: underline; }
+.hq-category-example h3:focus, .hq-pair-demo h3:focus { outline-offset: 3px; }
+.hq-category-example-answers button[data-answer="correct"] { background: var(--hq-success-soft); border-color: var(--hq-success-border); color: var(--hq-success); }
+.hq-category-example-answers button[data-answer="incorrect"] { background: var(--hq-error-soft); border-color: var(--hq-error-border); color: var(--hq-error); }
+.hq-warmup-clue { display: grid; align-content: center; padding: 18px; border-left: 3px solid var(--hq-purple); background: var(--hq-tint); color: var(--hq-text); line-height: 1.6; min-height: 138px; }
+.hq-category-example-credit { overflow-wrap: anywhere; }
+.hq-snapshot { padding: 18px; font-variant-numeric: tabular-nums; background: var(--hq-surface); border: 1px solid var(--hq-border); border-radius: 12px; }
+.hq-snapshot h2 { margin-bottom: 8px; }
+.hq-snapshot .hq-inline-action { display: inline-block; margin-top: 6px; text-align: left; }

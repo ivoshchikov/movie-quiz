@@ -32,15 +32,15 @@
     "description": "How well do you recognise actors? Play a free actor photo quiz with four name choices. Choose your difficulty and start Classic without an account.",
     "heading": "Actor Quiz: Guess the Actor from a Photo",
     "intro": "You know the face — can you match the name? Identify the actor in a photo from four possible answers. Choose a Classic difficulty and play free as a guest.",
-    "guideHeading": "Put a name to a familiar face",
+    "guideHeading": "Can you recognise an actor out of costume?",
     "paragraphs": [
-      "This actor quiz tests recognition of a person, rather than the title of a film or the name of a character. A face may bring a familiar role to mind, but the answer you need is the actor’s name. Read all four choices before committing.",
-      "Look beyond a hairstyle or a costume you remember from one performance. Expression, facial features and the overall shape of the face can be more useful than trying to recall an entire filmography. Easy gives you more thinking time; all Classic difficulty settings use the same questions in this category."
+      "Picture a man in a suit on a red carpet. Your memory supplies a badge, a partner and half a television series. Useful, until you realise you can name the detective and still have no idea which button to press.",
+      "Try the three photos above with the names covered. Say the name first, then uncover the choices. If you recognise him only once you see the list, that’s a useful distinction. On a timed run, read the names early and let them do some of the work."
     ],
     "tips": [
-      "Separate the actor’s real name from the character you associate with the face.",
-      "Use the four names to test your first impression instead of guessing before you have read the options.",
-      "Choose a difficulty by the time and lives shown in the setup. The timer keeps running while the question loads or you switch tabs."
+      "The warm-up moves from a stage to a close-up and then to an older event photo. See which change costs you a second look.",
+      "If two names bring back the same movie, picture the two actors in the same scene. Which one belongs in this shot?",
+      "For a quick decision without a right answer, try casting a mystery in the This or That warm-up."
     ],
     "questions": [
       { "question": "Do I need to type the actor’s name?", "answer": "No. Each photo comes with four answer buttons. Select the name you think matches the actor before the question deadline." },
@@ -56,15 +56,15 @@
     "description": "Test your recognition with a free actress photo quiz. Match each face to one of four names, choose a Classic difficulty and play without an account.",
     "heading": "Actress Quiz: Guess the Actress from a Photo",
     "intro": "Match a familiar face to the right name in the Actresses category. Each Classic question gives you a photo, four names and a running timer. No account needed.",
-    "guideHeading": "Recognise the person behind the role",
+    "guideHeading": "What if the hair colour stays the same?",
     "paragraphs": [
-      "Remembering a performance and remembering the performer’s name are different challenges. This actress picture quiz asks for the person in the photo, so you do not need to recall a character’s name, an award or a film’s release year.",
-      "If you recognise a role first, use it as a route to the performer’s name, then compare that memory with the four choices. Photos can look different from the screen appearance you remember. This category is separate from Actors, so starting here keeps your Classic run on Actresses."
+      "Two redheads, two microphones and three names that turn up twice. The second photo in the warm-up is a trap for anyone who used the first woman’s hair to settle the question.",
+      "Look at the second picture before reading the choices. Then go back to the first on a replay. Does the smile still look the same? The last photo changes the hairstyle and keeps the convention backdrop. That backdrop does very little to tell you who’s speaking."
     ],
     "tips": [
-      "Focus on facial features rather than relying only on hair colour, makeup or a familiar screen costume.",
-      "Read similar names carefully before choosing. One correct answer earns one point; a mistake or timeout uses a life.",
-      "Use Easy when you want more time to connect a face with a name. Medium and Hard use the same category pool with different limits."
+      "Try a round with a friend. One of you names the actress, the other names a performance that made the face click.",
+      "The game asks only for the name. If the role comes to mind first, Easy gives you longer to make the connection.",
+      "Compare your first guesses with the category figures above. A three-photo warm-up is too short to predict your score."
     ],
     "questions": [
       { "question": "Does this page start the Actresses category?", "answer": "Yes. The setup on this page is fixed to Actresses. Choose your difficulty, then press Play Actresses. To change to another category, use the quiz links below." },

@@ -1,3 +1,9 @@
+## A first round before a timed run — 18 December 2026
+
+Keep first-guess practice scores on the device for the current page view. Let a player correct a guess without changing that score. Pair practice is a local casting exercise. Keep all examples separate from gameplay, daily attempts, public rankings and recorded difficulty metrics. Share at the player's request only, using the system share sheet or a copyable public challenge.
+
+Present the Classic comparison as a dated, reproducible aggregate. Answer rates describe the observed mix of players, questions and levels. The bank size in Play remains live. Refresh figures, conclusions and snapshot date together after a new review. The previous US availability checks keep their separate dates. No changes to ad serving, consent, data collection, scoring, schema or indexation settings.
+
 ## Search recovery and game discovery — 15 December 2026
 
 Prioritise the existing quiz entry points and high-intent reader questions. Preserve the canonical URLs and refresh time-sensitive guidance in place. Maintain a small curated list of guides after the game controls and review its seasonal choices when the release window ends. Use plain links in the initial HTML. Keep the blog and its artwork out of the home page bundle by validating the small guide list during the build.

@@ -15,7 +15,7 @@ import { gameMode } from "../games/modes";
 import ModePreview from "./ModePreview";
 import CategoryQuestionPreview from "./CategoryQuestionPreview";
 import { classicCategories } from "../games/classicCategories";
-import { categoryQuestions } from "../games/categoryQuestions";
+import { warmups } from "../games/warmups";
 import { useReadRequest } from "../hooks/useReadRequest";
 import "../modes.css";
 
@@ -70,6 +70,13 @@ export function ClassicSetup({ fixedCategoryName }: { fixedCategoryName?: string
             {loading ? "Loading…" : error || !category || !level || availability.error ? "Play quiz" : count === 0 ? "Coming soon" : count == null ? "Checking questions…" : `Play ${classicCategoryLabel(category)}`}
             <SiteIcon name="arrow" />
           </button>
+      {canPlay && count && <p className="hq-bank-note">
+        <strong>{count.toLocaleString("en-US")} {count === 1 ? "question" : "questions"}</strong> available
+        {level && Number.isInteger(level.lives) && level.lives > 0 && level.time_limit_secs > 0 && <>
+          {" · "}One miss {level.lives === 1 ? "ends your run" : `leaves ${level.lives - 1} ${level.lives === 2 ? "life" : "lives"}`}.
+          {" "}A correct answer at 25s {level.time_limit_secs > 25 ? "scores a point." : "is too late."}
+        </>}
+      </p>}
       <p className="hq-mode-note">No account needed. <Link className="hq-inline-action" to="/how-to-play#classic">Classic rules</Link></p>
     </div>;
 
@@ -78,16 +85,16 @@ export function ClassicSetup({ fixedCategoryName }: { fixedCategoryName?: string
   // The initial HTML can show the public movie sample before the catalogue arrives.
   // Never infer live category or question IDs from this preview.
   const slug = category ? classicCategories.find(item => item.catalogName === category.name)?.slug : "movie-quiz";
-  const sample = slug && categoryQuestions[slug];
+  const sample = slug && warmups[slug];
   return <>
     <div className="hq-mode-content">
       <header className="hq-mode-heading">
         <h2 id="selected-mode-title">Classic</h2>
-        <p>Pick a category and try a sample. Press Play to start the timed quiz. Each question has four choices.</p>
+        <p>Pick a category and try three warm-up questions. Press Play to start the timed quiz. Each question has four choices.</p>
       </header>
       {controls}
     </div>
-    {sample ? <CategoryQuestionPreview key={slug} question={sample} /> : <ModePreview mode="classic" />}
+    {sample ? <CategoryQuestionPreview key={slug} questions={sample} path={"/" + slug} title={slug.replace(/-/g, " ") + " warm-up"} /> : <ModePreview mode="classic" />}
   </>;
 }
 
@@ -118,6 +125,7 @@ export default function StartScreen() {
       <p>Want a longer look at each face? In Classic, choose Easy for more time per question. All levels use the same questions within a category. Each mistake or timeout costs a life.</p>
       <p>Prefer a sprint? <Link className="hq-inline-action" to="/time-attack">Time Attack</Link> gives you one clock for the whole run. For a game without a timer, pick your favourites from ten pairs of photos in <Link className="hq-inline-action" to="/this-or-that">This or That</Link>.</p>
       <p>Play any of those three as a guest. Sign in for the <Link className="hq-inline-action" to="/daily">Daily Challenge</Link> to tackle the same question as everyone else once a day.</p>
+      <p><Link className="hq-inline-action" to="/how-to-play#quiz-statistics">Which pictures fool the most players?</Link> Compare real answer rates across all four Classic categories.</p>
       <Link className="hq-inline-action" to="/how-to-play">Compare the rules before you play</Link>
     </section>
     <nav className="hq-blog-strip" aria-labelledby="home-guides">

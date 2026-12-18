@@ -1,0 +1,6 @@
+.hq-share { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; column-gap: 10px; font-size: 14px; color: var(--hq-muted); }
+.hq-share button { min-height: 44px; font-weight: 600; }
+.hq-share span:empty { display: none; }
+.hq-share label { display: block; width: 100%; }
+.hq-share textarea { width: 100%; padding: 8px; color: var(--hq-text); background: var(--hq-surface); border: 1px solid var(--hq-control-border); border-radius: 8px; display: block; }
+.hq-share :focus-visible { outline: 2px solid var(--hq-purple); outline-offset: 2px; }

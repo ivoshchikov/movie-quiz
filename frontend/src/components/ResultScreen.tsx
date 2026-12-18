@@ -1,4 +1,6 @@
 import { useEffect, useReducer, useState } from "react";
+import { classicCategories } from "../games/classicCategories";
+import ShareResult from "./ShareResult";
 import { Link, useLocation, useOutletContext } from "react-router-dom";
 import { useAuth } from "../AuthContext";
 import { getPersonalBest } from "../api";
@@ -27,6 +29,7 @@ function ResultCard({ result }: { result: GameResult }) {
   const categoryName = category ? classicCategoryLabel(category) : typeof result.categoryName === "string" ?
     classicCategoryLabel({ id: result.categoryId, name: result.categoryName }) : null;
   const difficultyName = difficulty?.name ?? (typeof result.difficultyName === "string" ? result.difficultyName : null);
+  const shareCategory = classicCategories.find(item => item.catalogName === (category?.name ?? result.categoryName));
   const canReplay = result.categoryId > 0 && result.difficultyId > 0 && (catalog.loading || catalog.error || (!!category && !!difficulty));
   const completed = result.finishReason === "completed";
   const syncing = result.saveStatus === "pending" && isSavingGameResult(result.id);
@@ -92,6 +95,8 @@ function ResultCard({ result }: { result: GameResult }) {
         {canReplay && <Link className="hq-primary" to="/play" state={{ categoryId: result.categoryId, difficultyId: result.difficultyId }}><SiteIcon name="replay" />Play again</Link>}
         <Link className="hq-secondary" to="/">Choose another game</Link>
       </div>
+      <ShareResult path={shareCategory ? "/" + shareCategory.slug : "/"}
+        text={`I scored ${result.score} ${result.score === 1 ? "point" : "points"} in Hard Quiz Classic${shareCategory ? " · " + shareCategory.label : ""}${difficulty ? " · " + difficulty.name : ""}. Can you beat it?`} />
       <div className="hq-result-save" role="status" aria-live="polite" aria-atomic="true">
         <p>{statusText}{failed && <button className="hq-inline-action" onClick={() => { void saveGameResult(result, session); }}>Retry</button>}</p>
         {failed && <p className="hq-result-save-note">{result.deviceStored === false ? "Keep this page open to retry; browser storage is unavailable." : "Your result is kept on this device. We’ll also retry when you’re online."}</p>}

@@ -1,3 +1,4 @@
+import CategoryQuestionPreview from "../../components/CategoryQuestionPreview";
 import { Link } from "react-router-dom";
 import ArticleImage from "../components/ArticleImage";
 import ExternalLink from "../components/ExternalLink";
@@ -21,6 +22,7 @@ const post: BlogPost = {
   seoTitle: "A Christmas Carol Movies: Which Version to Watch?",
   excerpt: "Pick a version of A Christmas Carol by mood, format and time. Compare Alastair Sim, George C. Scott, the Muppets, Jim Carrey, Scrooged and Mickey.",
   date: "2026-12-05",
+  modified: "2026-12-18",
   tags: ["Streaming & New Releases", "Drama", "Animation", "Comedy"],
   coverUrl: `https://hard-quiz.com${cover}`,
   listingCoverUrl: "https://hard-quiz.com/blog-assets/a-christmas-carol-movie-versions-640.webp",
@@ -84,6 +86,29 @@ const post: BlogPost = {
 
     <h2 id="scrooged" tabIndex={-1}>The modern detour</h2>
     <p>In <em>Scrooged</em>, Bill Murray plays a TV executive whose job is to sell the holiday he has little patience for. That makes the office a particularly good place to set a haunting. We’d choose it over Scott for adults who want the miser’s bad behavior played fast and loud. Both take 101 minutes on their linked U.S. listings. The <ExternalLink href={scrooged}>U.S. <em>Scrooged</em> listing</ExternalLink> carries a PG-13 rating and flags violence, language and sexual content.</p>
+
+    <p>For a family vote, give everyone the same 90 minutes. Sim and the Muppets both leave four minutes before the deadline on the editions above. With a ten-minute intermission, neither fits. That’s when we’d put on the 26-minute short and let someone read a favourite passage from Dickens afterwards.</p>
+
+    <CategoryQuestionPreview editorial="actor" title="Name that Scrooge" path="/blog/a-christmas-carol-movie-versions#reader-quiz" questions={[
+      {
+        prompt: "Which actor plays Scrooge opposite the Muppets?",
+        choices: ["Jim Carrey", "Michael Caine", "Alastair Sim", "George C. Scott"],
+        answer: "Michael Caine",
+        explanation: "Look for the 1992 musical. Its standard cut runs 86 minutes.",
+      },
+      {
+        prompt: "Who is the miser in Disney’s 2009 animated feature?",
+        choices: ["George C. Scott", "Michael Caine", "Jim Carrey", "Alastair Sim"],
+        answer: "Jim Carrey",
+        explanation: "Carrey’s film takes 99 minutes. The shorter Disney cartoon came out in 1983.",
+      },
+      {
+        prompt: "You have half an hour before dinner. Which one fits?",
+        choices: ["Mickey’s Christmas Carol", "Scrooged", "The 1951 film", "The 1984 TV film"],
+        answer: "Mickey’s Christmas Carol",
+        explanation: "The short leaves four minutes to set the table.",
+      },
+    ]} />
 
     <h2 id="versions" tabIndex={-1}>Check the edition before you press play</h2>
     <p>Match the year and actor first, then compare the runtime on the version your service offers. The times above come from public listings checked on <time dateTime="2026-12-05">December 5, 2026</time>. They describe those listed editions. Offers and extras can vary by region and device. We checked listings and production sources without testing playback. This source-based guide was prepared with AI assistance.</p>

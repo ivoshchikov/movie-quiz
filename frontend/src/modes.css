@@ -89,3 +89,14 @@
   .hq-mode-heading { margin-bottom: 18px; }
   .hq-mode-details { padding: 16px; }
 }
+.hq-pair-demo { text-align: center; font-size: 14px; }
+.hq-pair-demo h3 { font-weight: 650; }
+.hq-pair-demo .hq-preview-pair { margin-block: 12px; }
+.hq-pair-demo .hq-preview-or { grid-column: 2; grid-row: 1; }
+.hq-pair-demo .hq-preview-pair button { display: grid; grid-template-rows: 1fr auto; height: 100%; overflow: hidden; border: 1px solid var(--hq-control-border); border-radius: 8px; min-height: 50px; color: var(--hq-text); background: var(--hq-surface); }
+.hq-pair-demo .hq-preview-pair button:hover { border-color: var(--hq-purple); background: var(--hq-tint); }
+.hq-pair-demo .hq-preview-pair button span { align-content: center; padding: 6px 3px; font-size: 13px; min-height: 44px; }
+.hq-pair-demo figcaption, .hq-pair-demo details { color: var(--hq-muted); font-size: 12px; }
+.hq-pair-demo summary, .hq-pair-demo .hq-inline-action { margin-inline: auto; min-height: 44px; align-content: center; cursor: pointer; }
+.hq-pair-demo ul { line-height: 2; margin-top: 12px; }
+@media(max-width:680px) { .hq-mode-preview.hq-pair-demo { grid-row: auto; } }

@@ -27,3 +27,9 @@ Original Hard Quiz candle, pocket watch and music sheet still life drawn in Pill
 - The publication registry adds the proposed article with Google status unknown. The local SEO check passed for 32 pages and 233 image checks. All 51 publication tests passed.
 - All 73 selected Chromium tests passed, including blog navigation, metadata, cover fallback, media provenance and the related Knives Out guide.
 - Chromium loaded the generated article with JavaScript disabled at 320, 390 and 1440 px. The comparison table fit the viewport, the responsive WebP decoded, and links preserved their expected targets. The generated index and older Christmas guide link to the new article. Canonical and BlogPosting agree with RSS and sitemap.
+
+## 18 December 2026 · reader challenge
+
+Compare a shared 90-minute slot before and after a ten-minute break. The listed Sim and standard Muppet editions each run 86 minutes. The 26-minute Mickey short leaves four minutes in a half-hour. Retain the distinction between the regular and restored Muppet cuts. The round connects casts and runtimes to the actor game. Cross-checked the existing Disney and Apple listings.
+
+The original URL, publication date, source links and artwork stay in place. Only the modification date changes. Three first guesses feed a local score, with explanations and a link to the picture quiz. See the 320px reader-round tests in `frontend/tests/discovery.spec.ts` and the generated publication checks.
