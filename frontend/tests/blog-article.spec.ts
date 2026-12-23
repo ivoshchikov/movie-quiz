@@ -200,7 +200,7 @@ test("related articles use a common topic on movie guides and explainers", async
   await expect(page.getByRole("heading", { name: "Related articles", exact: true })).toBeVisible();
   const related = page.locator(".hq-article-card");
   await expect(related).toHaveCount(2);
-  await expect(related.and(page.locator('a[href="/blog/find-a-movie-you-cant-remember"]'))).toHaveCount(1);
+  await expect(related.and(page.locator('a[href="/blog/directors-cut-vs-theatrical-cut"]'))).toHaveCount(1);
   await expect(related.and(page.locator('a[href="/blog/imax-vs-standard-cinema"]'))).toHaveCount(1);
   await expect(page.locator(".hq-article-prose").getByRole("link", { name: "guide to finding a movie from a frame or scene" })).toHaveAttribute("href", "/blog/find-a-movie-you-cant-remember");
 });
@@ -391,6 +391,20 @@ test("generated articles are complete without JavaScript, preserve RSS URLs, and
     expect(sitemap).toContain("<loc>https://hard-quiz.com" + url(index) + "</loc><lastmod>2026-11-21</lastmod>");
     await expect(page.locator(".hq-article-sources a").first()).toBeVisible();
   }
+  await page.setViewportSize({ width: 320, height: 900 });
+  const cutsPath = "/blog/directors-cut-vs-theatrical-cut";
+  expect((await page.goto(cutsPath))!.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Director’s Cut vs. Theatrical Cut: Which Version Should You Watch?");
+  await expect(page.getByRole("table").locator("tbody tr")).toHaveCount(3);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://hard-quiz.com" + cutsPath);
+  const cutsJson = await structuredArticle(page);
+  expect(cutsJson).toHaveLength(1);
+  expect(cutsJson[0]).toMatchObject({ datePublished: "2026-12-23", url: "https://hard-quiz.com" + cutsPath });
+  await expect(page.getByAltText(/^Original diagram of two film timelines/)).toHaveAttribute("src", "/blog-assets/directors-cut-vs-theatrical-cut.svg");
+  await expect(page.locator(".hq-article-sources a").first()).toHaveAttribute("target", "_blank");
+  expect(readFileSync(path.resolve("dist/feed.xml"), "utf8")).toContain("https://hard-quiz.com" + cutsPath);
+  expect(readFileSync(path.resolve("dist/sitemap.xml"), "utf8")).toContain("<loc>https://hard-quiz.com" + cutsPath + "</loc>");
+
   const response = await page.goto("/blog/not-a-real-article");
   expect(response!.status()).toBe(404);
   await expect(page.getByRole("heading", { name: "Article not found", exact: true })).toBeVisible();

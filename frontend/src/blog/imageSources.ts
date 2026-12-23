@@ -1,7 +1,7 @@
 import manifest from "./responsiveImages.json";
 import decemberArtwork from "./decemberArtwork.json";
 
-type ImageSources = { src: string; srcSet: string; width: number; height: number };
+type ImageSources = { src: string; srcSet?: string; width: number; height: number };
 const images: Record<string, ImageSources> = { ...manifest, ...decemberArtwork };
 
 /** Keep editorial source URLs intact; serve existing images at display sizes. */

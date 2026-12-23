@@ -1,4 +1,9 @@
 {
+  "https://hard-quiz.com/blog-assets/directors-cut-vs-theatrical-cut.svg": {
+    "src": "/blog-assets/directors-cut-vs-theatrical-cut.svg",
+    "width": 1200,
+    "height": 675
+  },
   "/blog-assets/find-a-movie-you-cant-remember.webp": {
     "src": "/blog-assets/find-a-movie-you-cant-remember.webp",
     "srcSet": "/blog-assets/find-a-movie-you-cant-remember-640.webp 640w, /blog-assets/find-a-movie-you-cant-remember.webp 1200w",
