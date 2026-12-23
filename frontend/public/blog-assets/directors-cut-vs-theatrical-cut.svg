@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <title>Two film edits on a timeline</title>
+  <desc>A short amber sequence has a waveform beneath it. A longer teal sequence has different divisions and a quiet audio track.</desc>
+  <defs>
+    <linearGradient id="desk" x2="1" y2="1">
+      <stop stop-color="#1b2b3c"/>
+      <stop offset="1" stop-color="#101620"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#bfd3df" stroke-opacity=".09"/>
+    </pattern>
+    <pattern id="perforations" width="36" height="22" patternUnits="userSpaceOnUse">
+      <rect x="8" y="6" width="14" height="8" rx="2" fill="#192533" opacity=".8"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#desk)"/>
+  <rect x="86" y="108" width="1028" height="459" rx="29" fill="#121918" stroke="#708291" stroke-width="2"/>
+  <rect x="113" y="136" width="974" height="403" rx="17" fill="#1b2530"/>
+  <rect x="113" y="136" width="974" height="403" rx="17" fill="url(#grid)"/>
+  <path d="M168 170H1029M168 335H1029M168 502H1029" stroke="#516473" stroke-width="2"/>
+  <path d="M199 162v16m94-16v16m94-16v16m94-16v16m94-16v16m94-16v16m94-16v16m94-16v16m94-16v16" stroke="#82939e" stroke-width="2"/>
+  <rect x="196" y="203" width="645" height="74" rx="7" fill="#d9934f"/>
+  <path d="M200 225H839M200 255H839" stroke="#f6bd78" stroke-width="2"/>
+  <rect x="196" y="203" width="645" height="22" fill="url(#perforations)"/>
+  <rect x="196" y="255" width="645" height="22" fill="url(#perforations)"/>
+  <path d="M390 205v70m258-70v70" stroke="#24303e" stroke-width="5"/>
+  <path d="M197 309h26l7-10 7 19 10-28 11 31 12-18 10 6h44l8-13 12 23 10-19 10 9h43l13-23 14 42 13-29 12 10h34l11-12 13 24 11-27 12 15h51l9-10 11 17 10-28 13 34 10-13h34l11-23 12 37 10-26 13 12h49l7-12 13 25 10-26 12 13h34" fill="none" stroke="#ffd19b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="196" y="376" width="808" height="74" rx="7" fill="#69b5a8"/>
+  <path d="M200 398H1000M200 428H1000" stroke="#a1d9c7" stroke-width="2"/>
+  <rect x="196" y="376" width="808" height="22" fill="url(#perforations)"/>
+  <rect x="196" y="428" width="808" height="22" fill="url(#perforations)"/>
+  <path d="M390 378v70m198-70v70m143-70v70m103-70v70" stroke="#24303e" stroke-width="5"/>
+  <path d="M196 477H1004" stroke="#88c9bb" stroke-opacity=".65" stroke-width="2"/>
+  <path d="M588 153V510" stroke="#f5ecd0" stroke-opacity=".54" stroke-width="2" stroke-dasharray="4 7"/>
+  <path d="M580 158h16l-8 12Z" fill="#f5ecd0"/>
+</svg>

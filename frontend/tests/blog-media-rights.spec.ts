@@ -5,6 +5,7 @@ import { mockQuizApi } from "./fixtures";
 const ledger = JSON.parse(readFileSync("../docs/blog/image-rights-ledger.json", "utf8")) as { retiredPublicFiles: string[] };
 const retired = new Set(ledger.retiredPublicFiles);
 const articles: Record<string, number> = {
+  "directors-cut-vs-theatrical-cut": 0,
   "find-a-movie-you-cant-remember": 0,
   "mystery-movies-under-100-minutes": 0,
   "single-location-thrillers": 0,
@@ -25,6 +26,7 @@ const articles: Record<string, number> = {
 };
 
 const lastDates: Record<string, string> = {
+  "directors-cut-vs-theatrical-cut": "2026-12-23",
   "find-a-movie-you-cant-remember": "2026-12-17",
   "mystery-movies-under-100-minutes": "2026-12-15",
   "single-location-thrillers": "2026-12-13",

@@ -3,6 +3,7 @@ import type { BlogPost } from "./types";
 import { estimateReadingMinutes } from "./reading";
 
 // Посты
+import directorsCut from "./entries/directors-cut-vs-theatrical-cut";
 import findMovie from "./entries/find-a-movie-you-cant-remember";
 import shortMysteries from "./entries/mystery-movies-under-100-minutes";
 import singleLocationThrillers from "./entries/single-location-thrillers";
@@ -31,6 +32,7 @@ import why239              from "./entries/why-2-39-feels-more-cinematic";
 
 export const posts: BlogPost[] = [
   // Самый свежий — сверху (в любом случае список на /blog сортируется по дате)
+  directorsCut,
   findMovie,
   shortMysteries,
   singleLocationThrillers,

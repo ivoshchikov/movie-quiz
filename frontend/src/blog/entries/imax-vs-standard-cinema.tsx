@@ -63,6 +63,8 @@ const post: BlogPost = {
     </ul>
     <p>These are format examples from public listings checked on <time dateTime="2026-12-07">December 7, 2026</time>. For the story side of the trip, see <Link to="/blog/dune-part-three-what-to-watch-first">what to watch or read before <em>Dune: Part Three</em></Link>.</p>
 
+    <p>If two listings name different edits of the film, use our <Link to="/blog/directors-cut-vs-theatrical-cut">director’s cut and theatrical cut guide</Link> to choose the version before comparing screens.</p>
+
     <h2 id="decision" tabIndex={-1}>When to pay the upgrade</h2>
     <ol>
       <li><strong>Choose what you want.</strong> For extra picture, ask which ratio this film reaches in this auditorium and whether it changes during the movie. For film projection, check for IMAX 70mm on the showtime.</li>
